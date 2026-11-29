@@ -287,7 +287,7 @@ uint32_t airtimeMs(size_t bytes, const LoraConfig& c) {
     const int de = ts > 16.0 ? 2 : 0;                                // low data rate optimisation
     const double num = 8.0 * double(bytes) - 4.0 * c.sf + 28 + 16;   // explicit header, CRC on
     const double sym = 8 + std::max(0.0, std::ceil(num / (4.0 * (c.sf - de)))) * c.cr;
-    return uint32_t((8 + 4.25 + sym) * ts + 0.999);
+    return uint32_t((c.preamble + 4.25 + sym) * ts + 0.999);
 }
 
 }  // namespace lora
@@ -303,9 +303,11 @@ constexpr size_t kMaxQueue = 16, kMaxSenders = 64;
 constexpr uint32_t kCounterBlock = 256;          // the counter is written to flash once per this many messages
 constexpr uint32_t kSeenBlock = 32;              // ... and a sender's last counter once per this many
 constexpr uint32_t kMinKHz = 903000, kMaxKHz = 927000;  // 500 kHz wide, inside 902-928 MHz
+constexpr int32_t kRelayBudgetMs = 20000;        // the relay's airtime in hand at most
 
 const char* const kUsage =
-    "usage: lora | lora on|off | lora freq MHZ (903-927) | lora sf 7-12 | lora power 2-17 (dBm) | lora test | lora people | lora query | lora heard | lora forget";
+    "usage: lora | lora on|off | lora freq MHZ (903-927) | lora sf 7-12 | lora bw 125|250|500 | lora preset school|ratspeak | lora power 2-17 (dBm)\n"
+    "       lora relay [on|off|PERCENT] | lora test | lora people | lora query | lora heard | lora forget";
 }  // namespace
 
 void LoraLink::begin(IStore* store, LoraRadio* radio, uint32_t seed, PeopleFn people) {
@@ -338,11 +340,19 @@ void LoraLink::load() {
     if (sf >= 7 && sf <= 12) cfg_.sf = uint8_t(sf);
     const std::string p = store_->loadText("lora_pwr");
     if (!p.empty() && std::atoi(p.c_str()) >= 2 && std::atoi(p.c_str()) <= 17) cfg_.powerDbm = int8_t(std::atoi(p.c_str()));
+    const int bw = std::atoi(store_->loadText("lora_bw").c_str());
+    if (bw == 125 || bw == 250 || bw == 500) cfg_.bwHz = uint32_t(bw) * 1000u;
+    const int pre = std::atoi(store_->loadText("lora_pre").c_str());
+    if (pre >= 6 && pre <= 64) cfg_.preamble = uint16_t(pre);
+    const std::string r = store_->loadText("lora_relay");  // "" = on at 10 %, "off", or the percent
+    relayShare_ = r.empty() ? 10 : r == "off" ? 0 : std::max(1, std::min(50, std::atoi(r.c_str())));
 }
 
 void LoraLink::start() {
     fitted_ = radio_ && radio_->begin(cfg_);
     sending_ = false;
+    relayHalf_.len = 0;
+    if (fitted_ && !relay_.ready()) relay_.begin(store_);
 }
 
 // Each message takes the next number. The number in flash runs ahead by a block, so a restart never uses one twice
@@ -527,14 +537,24 @@ void LoraLink::answer(uint16_t room, uint8_t what) {
 void LoraLink::reload() {
     const LoraConfig was = cfg_;
     load();
-    if (on_ && (cfg_.freqHz != was.freqHz || cfg_.sf != was.sf || cfg_.bwHz != was.bwHz || !fitted_)) start();
+    if (on_ && (cfg_.freqHz != was.freqHz || cfg_.sf != was.sf || cfg_.bwHz != was.bwHz || cfg_.preamble != was.preamble || !fitted_)) start();
 }
 
 // Sends the next waiting message once the radio is free. Starts the transmission and returns: it does not wait for it.
 void LoraLink::transmit(const State& st) {
     // Asked every frame while a message is on the air: the driver goes back to receiving when it sees the end.
     if (sending_) sending_ = radio_->busy();
-    if (sending_ || txq_.empty() || frame_ < txAt_) return;
+    if (sending_) return;
+    if (relayHalf_.len) {  // the second half of a long Reticulum packet goes straight after the first
+        relaySend(relayHalf_);
+        relayHalf_.len = 0;
+        return;
+    }
+    if (txq_.empty()) {  // nothing of the school's waits: other people's traffic may use the radio
+        relayTransmit();
+        return;
+    }
+    if (frame_ < txAt_) return;
     lora::Msg m = txq_.front();
     txq_.pop_front();
     m.from = st.room;
@@ -563,12 +583,43 @@ void LoraLink::transmit(const State& st) {
     txAt_ = frame_ + uint32_t(cost) / kFrameMs + 6 + rnd(16);  // its time on the air, a gap for answers, a random wait
 }
 
+// Other people's Reticulum traffic, in the airtime the school leaves: only while none of the school's messages
+// waits, after the same gaps, and up to the relay's own share of the airtime.
+void LoraLink::relayTransmit() {
+    if (!relay_.active() || frame_ < txAt_) return;
+    LoraRelay::Frame a, b;
+    if (!relay_.next(&a, &b)) return;
+    const int32_t cost = int32_t(lora::airtimeMs(a.len, cfg_) + (a.firstOfTwo ? lora::airtimeMs(b.len, cfg_) : 0));
+    if (relayBudgetMs_ < cost) {  // over its share: dropped (Reticulum tries again later)
+        relayOverBudget_++;
+        return;
+    }
+    relayBudgetMs_ -= cost;
+    if (relaySend(a) && a.firstOfTwo) relayHalf_ = b;
+}
+
+bool LoraLink::relaySend(const LoraRelay::Frame& f) {
+    if (!radio_->send(f.data, f.len)) {
+        sendFailed_++;
+        return false;
+    }
+    relaySent_++;
+    sending_ = true;
+    txAt_ = frame_ + lora::airtimeMs(f.len, cfg_) / kFrameMs + 2 + rnd(8);
+    return true;
+}
+
 void LoraLink::receiveOne(const State& st, std::vector<Note>* notes) {
-    uint8_t buf[lora::kMaxBytes + 4];
+    uint8_t buf[256];
     int rssi = 0;
     float snr = 0;
     const int n = radio_->receive(buf, sizeof(buf), &rssi, &snr);
     if (n <= 0) return;
+    if (buf[0] != lora::kMagic) {  // not the school's: Reticulum (RNode framing) or a stranger. Only the relay wants it
+        foreignIn_++;
+        relay_.received(buf, size_t(n), rssi, snr);
+        return;
+    }
     const std::string key = netauth::loadKey(*store_);
     lora::Msg m;
     const lora::Check c = lora::decode(buf, size_t(n), key, &m);
@@ -737,11 +788,21 @@ void LoraLink::receiveOne(const State& st, std::vector<Note>* notes) {
 
 void LoraLink::tick(const State& st, std::vector<Note>* notes) {
     frame_ = st.frame;
-    if (!on_ || !fitted_) return;
+    if (!on_ || !fitted_) {
+        relay_.setActive(false);
+        if (!relayTask_) relay_.work();
+        return;
+    }
     if (frame_ - budgetAt_ >= kSec) {
         budgetAt_ = frame_;
         budgetMs_ = std::min(kBudgetMs, budgetMs_ + 10);
+        relayBudgetMs_ = std::min(kRelayBudgetMs, relayBudgetMs_ + relayShare_ * 10);  // PERCENT of each second
     }
+    // Only the building's radio relays (or the acting office unit while no repeater list is set), and never during
+    // an emergency: then everything the relay has waiting is dropped and the channel is the school's.
+    relay_.setNow(frame_ * kFrameMs);
+    relay_.setActive(st.sender && relayShare_ > 0 && st.emergency == 0);
+    if (!relayTask_) relay_.work();
     receiveOne(st, notes);
     schedule(st);
     scheduleRoom(st);
@@ -752,8 +813,8 @@ std::string LoraLink::status(const State& st) const {
     char b[200];
     std::string t = "LoRa side channel (draft): ";
     t += !on_ ? "off" : fitted_ ? "on, radio answers" : radio_ ? "on, but NO LoRa radio fitted (the chip does not answer)" : "on, but this unit has no LoRa radio";
-    snprintf(b, sizeof(b), "\n  %.3f MHz, %u kHz wide, SF%u, coding 4/%u, %+d dBm; a %u-byte message is %u ms on the air", cfg_.freqHz / 1e6, unsigned(cfg_.bwHz / 1000),
-             unsigned(cfg_.sf), unsigned(cfg_.cr), int(cfg_.powerDbm), unsigned(lora::kMaxBytes), unsigned(lora::airtimeMs(lora::kMaxBytes, cfg_)));
+    snprintf(b, sizeof(b), "\n  %.3f MHz, %u kHz wide, SF%u, coding 4/%u, preamble %u, %+d dBm; a %u-byte message is %u ms on the air", cfg_.freqHz / 1e6, unsigned(cfg_.bwHz / 1000),
+             unsigned(cfg_.sf), unsigned(cfg_.cr), unsigned(cfg_.preamble), int(cfg_.powerDbm), unsigned(lora::kMaxBytes), unsigned(lora::airtimeMs(lora::kMaxBytes, cfg_)));
     t += b;
     if (!st.repeaterMode) {
         t += std::string("\n  this unit ") + (st.sender ? "SENDS the alarms and the heartbeat (it is the acting office)" : "listens (only the acting office unit sends)");
@@ -770,6 +831,11 @@ std::string LoraLink::status(const State& st) const {
              unsigned(overBudget_ + sendFailed_), unsigned(overBudget_), unsigned(sendFailed_));
     t += b;
     snprintf(b, sizeof(b), "; airtime in hand %.1f s", budgetMs_ / 1000.0);
+    t += b;
+    if (cfg_.bwHz < 500000) t += "\n  NOTE: narrower than 500 kHz: check this against the FCC rules before use (see the README)";
+    t += "\n  " + relay_.status();
+    snprintf(b, sizeof(b), "\n    relay share %d %% of the airtime (%s); frames not of the school heard %u, relayed frames sent %u, over its share %u", relayShare_,
+             relayShare_ ? "lora relay N to change" : "OFF: lora relay on", unsigned(foreignIn_), unsigned(relaySent_), unsigned(relayOverBudget_));
     t += b;
     auto ago = [&](uint32_t at) { return " (" + std::to_string((frame_ - at) / kSec) + " s ago)"; };
     t += "\n  last sent: " + (lastTx_.empty() ? std::string("nothing yet") : lastTx_ + ago(lastTxAt_));
@@ -817,6 +883,36 @@ std::string LoraLink::command(const std::vector<std::string>& a, const State& st
         load();
         if (on_) start();
         return status(st) + "\n  every unit must use the same frequency and spreading factor";
+    }
+    if (c == "bw" && a.size() == 3) {
+        const int v = std::atoi(a[2].c_str());
+        if (v != 125 && v != 250 && v != 500) return "the bandwidth must be 125, 250 or 500 (kHz)";
+        store_->saveText("lora_bw", v == 500 ? "" : std::to_string(v));
+        reload();
+        return status(st) + "\n  every unit must use the same bandwidth";
+    }
+    if (c == "preset" && a.size() == 3 && (a[2] == "school" || a[2] == "ratspeak")) {
+        // ratspeak: the settings RatSpeak (T-Deck) and Meshtastic call "Long Fast": 915.0 MHz, 250 kHz, SF11, 4/5, preamble 18.
+        const bool rs = a[2] == "ratspeak";
+        store_->saveText("lora_freq", "");
+        store_->saveText("lora_bw", rs ? "250" : "");
+        store_->saveText("lora_sf", rs ? "11" : "");
+        store_->saveText("lora_pre", rs ? "18" : "");
+        reload();
+        return status(st);
+    }
+    if (c == "relay" && (a.size() == 2 || a.size() == 3)) {
+        if (a.size() == 3) {
+            const int v = std::atoi(a[2].c_str());
+            if (a[2] == "on") store_->saveText("lora_relay", "");
+            else if (a[2] == "off") store_->saveText("lora_relay", "off");
+            else if (v >= 1 && v <= 50) store_->saveText("lora_relay", std::to_string(v));
+            else return "usage: lora relay [on|off|PERCENT]   (1-50 % of the airtime; on = 10 %)";
+            load();
+        }
+        char b[160];
+        snprintf(b, sizeof(b), "\n  relay share %d %% of the airtime%s", relayShare_, relayShare_ ? "" : " (OFF)");
+        return relay_.status() + b;
     }
     if (c == "test" && a.size() == 2) {
         if (const char* e = needRadio()) return e;

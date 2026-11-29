@@ -50,6 +50,7 @@
 #include <vector>
 
 #include "Hal.h"
+#include "LoraRelay.h"
 
 namespace ic {
 namespace lora {
@@ -157,6 +158,11 @@ public:
     const LoraConfig& config() const { return cfg_; }
     void tick(const State& st, std::vector<Note>* notes);
     void reload();                                 // the school's radio settings changed (from the office)
+    // The Reticulum relay (LoraRelay.h). With a task of its own, that task calls relayWork(); without one, tick() does.
+    void relayOwnTask(bool on) { relayTask_ = on; }
+    void relayWork() { relay_.work(); }
+    const LoraRelay& relay() const { return relay_; }
+    uint32_t relaySent() const { return relaySent_; }
     void answer(uint16_t room, uint8_t what);      // the building's radio tells a cut-off unit (ANSWER)
     // Units heard saying "I am the building's radio" (a signed heartbeat): room -> frame last heard.
     const std::map<uint16_t, uint32_t>& repeatersHeard() const { return heardRep_; }
@@ -182,6 +188,8 @@ private:
     void schedule(const State& st);
     void scheduleRoom(const State& st);
     void transmit(const State& st);
+    void relayTransmit();
+    bool relaySend(const LoraRelay::Frame& f);
     void receiveOne(const State& st, std::vector<Note>* notes);
     bool fresh(uint16_t from, uint32_t counter);
     std::string status(const State& st) const;
@@ -216,6 +224,14 @@ private:
     uint32_t roomNext_ = 0;
     bool roomAcked_ = false;
     std::map<uint16_t, uint32_t> heardRep_;
+
+    // Other people's Reticulum traffic, relayed by the building's radio in the airtime the school leaves.
+    LoraRelay relay_;
+    bool relayTask_ = false;
+    int relayShare_ = 10;           // percent of the airtime it may use (0 = it does not relay)
+    int32_t relayBudgetMs_ = 0;
+    LoraRelay::Frame relayHalf_;    // the second half of a long packet, sent straight after the first
+    uint32_t relaySent_ = 0, relayOverBudget_ = 0, foreignIn_ = 0;
 
     // A receiver's answers.
     struct AckDone {

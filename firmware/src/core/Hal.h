@@ -143,10 +143,11 @@ public:
 // LoRa radio (RFM95 / SX1276), optional: a slow long-range side channel for alarms (LoraLink.h).
 struct LoraConfig {
     uint32_t freqHz = 915000000;
-    uint32_t bwHz = 500000;  // 500 kHz wide (see the FCC note in the README)
+    uint32_t bwHz = 500000;  // 125, 250 or 500 kHz wide (see the FCC note in the README)
     uint8_t sf = 9;          // spreading factor, 7-12
     uint8_t cr = 5;          // coding rate 4/5
     int8_t powerDbm = 17;    // 2-17
+    uint16_t preamble = 8;   // symbols (RatSpeak and RNodes on the "Long Fast" settings use 18)
 };
 // The core calls this from the audio thread, so nothing here may take more than a millisecond or two:
 // send() starts the transmission and returns, busy() tells when it is over.

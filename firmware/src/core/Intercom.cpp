@@ -48,7 +48,7 @@ constexpr uint32_t kEvacuateSoundFrames = 5 * 60 * 50;   // ... or 5 min (evacua
 constexpr uint32_t kEmergencyRgb = 0xC00000;
 const char* const kEmergencyNames[] = {"clear", "lockdown", "evacuate", "shelter"};
 // R3.2
-const char* const kSchoolKeys[] = {"features", "office", "zones", "quiet", "sched", "selfcheck", "conwatch", "ntp", "officeuid", "lorarep", "lora_freq", "lora_sf"};  // the same on every unit
+const char* const kSchoolKeys[] = {"features", "office", "zones", "quiet", "sched", "selfcheck", "conwatch", "ntp", "officeuid", "lorarep", "lora_freq", "lora_sf", "lora_bw", "lora_pre", "lora_relay"};  // the same on every unit
 const char kSyncSep = '\x1f';
 constexpr size_t kSiteMax = 200000, kSitePiece = 420;
 uint16_t hash16(const std::string& t) {
@@ -108,6 +108,8 @@ const char* kHelp =
     "  lora test|people     send one test message / the people list now\n"
     "  lora query|heard     a unit outside: ask the office for the people list / show the last one heard\n"
     "  lora repeater [ROOMS|off]  the building's radio: the first of these rooms that is online (any unit with a radio after them)\n"
+    "  lora relay [on|off|N]  the building's radio also relays other people's Reticulum traffic, in N % of the airtime (10)\n"
+    "  lora bw 125|250|500, lora preset school|ratspeak  radio settings; ratspeak = the T-Decks' 915 MHz, 250 kHz, SF11\n"
     "  help                 this list\n"
     "  get [key]            show tuning parameters\n"
     "  set key value ...    change parameters now (not saved)\n"

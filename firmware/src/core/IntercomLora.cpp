@@ -124,9 +124,9 @@ std::string Intercom::loraRepText() const {
 }
 
 std::string Intercom::loraCommand(const std::vector<std::string>& a) {
-    const bool school = a.size() >= 2 && (a[1] == "repeater" ? a.size() >= 3 : (a[1] == "freq" || a[1] == "sf") && a.size() == 3);
+    const bool school = a.size() >= 2 && (a[1] == "repeater" || a[1] == "relay" ? a.size() >= 3 : (a[1] == "freq" || a[1] == "sf" || a[1] == "bw" || a[1] == "preset") && a.size() == 3);
     if (school && !offices_.empty() && !iAmOffice())
-        return "set this on an office unit: the repeater list, frequency and spreading factor are the same on every unit (the office sends them to all)";
+        return "set this on an office unit: the repeater list, relay and radio settings are the same on every unit (the office sends them to all)";
     if (a.size() >= 2 && a[1] == "repeater") {
         if (a.size() == 2) return loraRepText();
         std::string v;

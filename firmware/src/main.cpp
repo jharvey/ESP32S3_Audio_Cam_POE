@@ -22,6 +22,8 @@
 #include <driver/spi_master.h>
 #include <esp_camera.h>
 #include <esp_heap_caps.h>
+
+#include "core/rns/RnsCrypto.h"
 #include <esp_netif.h>
 #include <esp_ota_ops.h>
 #include <esp_system.h>
@@ -561,7 +563,8 @@ Board gBoard;
 // No interrupt: DIO0 is on U22 P14 (board::kLoraIrqBit), which the panel task reads only every 30 ms, so this
 // driver reads the radio's own interrupt flags over SPI instead (the core asks once per 20 ms audio frame).
 // Each access is a few bytes at 4 MHz. Only begin() is slow (an 11 ms reset): it runs at start or on "lora on".
-// Only the 500 kHz bandwidth is set up here (narrower ones need other register fixes from the SX1276 errata).
+// 125, 250 and 500 kHz (errata 2.1 is applied for each; 2.3 is only for bandwidths under 62.5 kHz). Frames up to 255
+// bytes: the school's messages are short, other people's Reticulum frames are not.
 class Sx1276 : public ic::LoraRadio {
 public:
     bool begin(const ic::LoraConfig& c) override {
@@ -603,16 +606,22 @@ public:
         wr(0x0F, 0x00);
         const int cr = c.cr < 5 ? 5 : c.cr > 8 ? 8 : c.cr;
         const int sf = c.sf < 7 ? 7 : c.sf > 12 ? 12 : c.sf;
-        wr(0x1D, uint8_t(0x90 | (cr - 4) << 1));  // RegModemConfig1: 500 kHz, coding rate, explicit header
-        wr(0x1E, uint8_t(sf << 4 | 0x04));        // RegModemConfig2: spreading factor, CRC on
-        wr(0x26, 0x04);                           // RegModemConfig3: automatic gain (symbols are under 16 ms at 500 kHz)
-        wr(0x20, 0x00);                           // preamble: 8 symbols
-        wr(0x21, 0x08);
+        const int bw = c.bwHz <= 125000 ? 7 : c.bwHz <= 250000 ? 8 : 9;  // 125, 250, 500 kHz
+        const bool ldro = double(1u << sf) * 1000.0 / (c.bwHz <= 125000 ? 125000.0 : c.bwHz <= 250000 ? 250000.0 : 500000.0) > 16.0;
+        wr(0x1D, uint8_t(bw << 4 | (cr - 4) << 1));       // RegModemConfig1: bandwidth, coding rate, explicit header
+        wr(0x1E, uint8_t(sf << 4 | 0x04));                // RegModemConfig2: spreading factor, CRC on
+        wr(0x26, uint8_t(0x04 | (ldro ? 0x08 : 0)));      // RegModemConfig3: automatic gain; low data rate mode for symbols over 16 ms
+        wr(0x20, uint8_t(c.preamble >> 8));               // preamble length, symbols
+        wr(0x21, uint8_t(c.preamble));
         wr(0x39, 0x12);                           // sync word: private network (not LoRaWAN)
         wr(0x31, uint8_t((rd(0x31) & 0xF8) | 0x03));  // RegDetectOptimize for SF7-12
         wr(0x37, 0x0A);                           // RegDetectionThreshold for SF7-12
-        wr(0x36, 0x02);                           // SX1276 errata 2.1: better sensitivity at 500 kHz, 862-1020 MHz
-        wr(0x3A, 0x64);
+        if (bw == 9) {
+            wr(0x36, 0x02);  // SX1276 errata 2.1: better sensitivity at 500 kHz, 862-1020 MHz
+            wr(0x3A, 0x64);
+        } else {
+            wr(0x36, 0x03);  // ... and for the other bandwidths (the chip picks 0x3A itself)
+        }
         ok_ = true;
         listen();
         return true;
@@ -663,7 +672,7 @@ public:
     }
 
 private:
-    static constexpr size_t kBuf = 64;
+    static constexpr size_t kBuf = 256;
     void listen() {
         wr(0x40, 0x00);  // DIO0 = receive done
         wr(0x12, 0xFF);
@@ -987,6 +996,17 @@ void setup() {
     esp_task_wdt_reconfigure(&wdt);
     xTaskCreatePinnedToCore(audioTask, "audio", 16384, nullptr, 20, nullptr, 1);
     xTaskCreatePinnedToCore(panelTask, "panel", 4096, nullptr, 2, nullptr, 0);
+    // The Reticulum relay (LoraRelay.h): on core 0, away from audio. It does nothing unless this unit is the building's radio.
+    intercom.loraRelayOwnTask();
+    xTaskCreatePinnedToCore(
+        [](void*) {
+            for (;;) {
+                gIntercom->loraRelayWork();
+                vTaskDelay(pdMS_TO_TICKS(10));
+            }
+        },
+        "rns", 12288, nullptr, 3, nullptr, 0);
+    Serial.printf("Reticulum relay: %s\n", ic::rns::crypto::available() ? "libsodium found" : "NO libsodium in this build: the relay stays off");
 
     static const char* kHeaders[] = {"Authorization", "X-Intercom"};
     gHttp.collectHeaders(kHeaders, 2);

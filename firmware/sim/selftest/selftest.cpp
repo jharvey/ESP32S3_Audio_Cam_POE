@@ -2970,6 +2970,152 @@ static void testLora() {
     g_clock0 = clock0;
 }
 
+#if __has_include(<sodium.h>)
+#include <sodium.h>
+// Another person's Reticulum device (a phone with Sideband, a T-Deck) announcing itself: RNode frames, as on the air.
+struct RnsDevice {
+    uint8_t xprv[32], edsk[64], pub[64], hash[16];
+    uint8_t seq = 3;
+    RnsDevice() {
+        randombytes_buf(xprv, 32);
+        crypto_scalarmult_base(pub, xprv);
+        uint8_t edpub[32];
+        crypto_sign_keypair(edpub, edsk);
+        memcpy(pub + 32, edpub, 32);
+        uint8_t h[32];
+        crypto_hash_sha256(h, pub, 64);
+        memcpy(hash, h, 16);
+    }
+    std::vector<std::vector<uint8_t>> announce(uint64_t emitted, size_t appBytes) {
+        uint8_t nh[32];
+        const std::string name = "lxmf.delivery";
+        crypto_hash_sha256(nh, reinterpret_cast<const uint8_t*>(name.data()), name.size());
+        std::vector<uint8_t> dm(nh, nh + 10);
+        dm.insert(dm.end(), hash, hash + 16);
+        uint8_t dh[32];
+        crypto_hash_sha256(dh, dm.data(), dm.size());
+        std::vector<uint8_t> dest(dh, dh + 16), blob(5), app(appBytes, 'x');
+        randombytes_buf(blob.data(), 5);
+        for (int i = 4; i >= 0; i--) blob.push_back(uint8_t(emitted >> (8 * i)));
+        std::vector<uint8_t> m = dest;
+        m.insert(m.end(), pub, pub + 64);
+        m.insert(m.end(), nh, nh + 10);
+        m.insert(m.end(), blob.begin(), blob.end());
+        m.insert(m.end(), app.begin(), app.end());
+        uint8_t sig[64];
+        crypto_sign_detached(sig, nullptr, m.data(), m.size(), edsk);
+        std::vector<uint8_t> p = {0x01, 0x00};  // announce, one header, no hops yet
+        p.insert(p.end(), dest.begin(), dest.end());
+        p.push_back(0x00);
+        p.insert(p.end(), pub, pub + 64);
+        p.insert(p.end(), nh, nh + 10);
+        p.insert(p.end(), blob.begin(), blob.end());
+        p.insert(p.end(), sig, sig + 64);
+        p.insert(p.end(), app.begin(), app.end());
+        seq = uint8_t((seq + 1) & 15);
+        std::vector<std::vector<uint8_t>> f;
+        const uint8_t hdr = uint8_t(seq << 4 | (p.size() > 254 ? 1 : 0));
+        for (size_t at = 0; at < p.size(); at += 254) {
+            std::vector<uint8_t> fr = {hdr};
+            fr.insert(fr.end(), p.begin() + long(at), p.begin() + long(std::min(p.size(), at + 254)));
+            f.push_back(fr);
+        }
+        return f;
+    }
+};
+
+// The building's radio relays other people's Reticulum traffic, in the airtime the school leaves.
+static void testLoraRelay() {
+    using lora::Type;
+    printf("LoRa: the building's radio relays other people's Reticulum traffic\n");
+    const int64_t clock0 = g_clock0;
+    g_clock0 = 1795451390;
+    const std::string key = "school-network-key-1";
+    Bus bus;
+    Air air;
+    FakeRadio rO(&air), rA(&air), rC(&air);
+    g_radio = &rO;
+    FakeUnit ofc(&bus, {104, 0}, 120);
+    g_radio = &rA;
+    FakeUnit a(&bus, {210, 0}, 130);
+    g_radio = &rC;
+    FakeUnit c(&bus, {101, 0}, 150);
+    g_radio = nullptr;
+    std::vector<FakeUnit*> all = {&ofc, &a, &c};
+    auto run = [&](int frames) {
+        for (int k = 0; k < frames; k++)
+            for (auto* u : all) u->step();
+    };
+    // Frames each radio sent that are not the school's (Reticulum frames), from index `from` on.
+    auto foreign = [](const FakeRadio& r, size_t from) {
+        std::vector<std::vector<uint8_t>> v;
+        for (size_t i = from; i < r.sentLog.size(); i++)
+            if (!r.sentLog[i].empty() && r.sentLog[i][0] != lora::kMagic) v.push_back(r.sentLog[i]);
+        return v;
+    };
+    auto hear = [&](const std::vector<std::vector<uint8_t>>& frames) {  // every radio hears the outside device
+        for (FakeRadio* r : {&rO, &rA, &rC})
+            for (const auto& f : frames) r->rx.push_back(f);
+    };
+    for (auto* u : all) {
+        u->ic->command("netkey " + key);
+        u->ic->command("office 104");
+        u->ic->command("lora on");
+    }
+    ofc.ic->command("lora repeater 210");
+    run(1500);
+    CHECK(a.ic->loraRepeater() && a.ic->lora().relay().ready() && a.ic->lora().relay().active() && !c.ic->lora().relay().active() && !ofc.ic->lora().relay().active(),
+          "the relay is ready on every unit with a radio, but only the building's radio (room 210) relays");
+    RnsDevice phone;
+    size_t a0 = rA.sentLog.size(), c0 = rC.sentLog.size(), o0 = rO.sentLog.size();
+    hear(phone.announce(1800000000, 20));
+    run(200);
+    {
+        const auto fa = foreign(rA, a0);
+        CHECK(!fa.empty() && fa[0].size() > 150 && (fa[0][2] & 0x7f) == 1 && foreign(rC, c0).empty() && foreign(rO, o0).empty(),
+              "a phone's announce is passed on by the building's radio only (%zu frames, %zu bytes, hops %u)", fa.size(), fa.empty() ? size_t(0) : fa[0].size(),
+              fa.empty() ? 0u : unsigned(fa[0][2]));
+        CHECK(a.ic->command("lora relay").find("announces checked") != std::string::npos && a.ic->lora().relay().heard() >= 1, "lora relay shows what it did:\n%s",
+              a.ic->command("lora relay").c_str());
+    }
+    // A long announce (a name and more in its app data): two frames, sent back to back.
+    a0 = rA.sentLog.size();
+    hear(phone.announce(1800000100, 160));
+    run(200);
+    {
+        bool pair = false;
+        for (size_t i = a0; i + 1 < rA.sentLog.size(); i++)
+            pair = pair || (rA.sentLog[i][0] != lora::kMagic && (rA.sentLog[i][0] & 1) && rA.sentLog[i + 1][0] == rA.sentLog[i][0] && rA.sentLog[i].size() == 255);
+        CHECK(pair, "a long one goes out as two frames, one straight after the other");
+    }
+    // An emergency: the channel is the school's.
+    ofc.ic->command("emergency lockdown all", CmdSource::Web);
+    run(100);
+    a0 = rA.sentLog.size();
+    hear(phone.announce(1800000200, 20));
+    run(500);
+    CHECK(foreign(rA, a0).empty() && !a.ic->lora().relay().active() && rA.count(key, Type::Emergency, 1) >= 1,
+          "during an emergency nothing of anyone else's is relayed; the school's alarm goes out");
+    ofc.ic->command("emergency clear all", CmdSource::Web);
+    run(600);
+    a0 = rA.sentLog.size();
+    hear(phone.announce(1800000300, 20));
+    run(200);
+    CHECK(!foreign(rA, a0).empty() && a.ic->lora().relay().active(), "after the all clear it relays again");
+    // The office switches the relay off for the whole school.
+    CHECK(c.ic->command("lora relay off").find("office unit") != std::string::npos, "only an office unit can switch the relay");
+    ofc.ic->command("lora relay off");
+    run(1500);
+    a0 = rA.sentLog.size();
+    hear(phone.announce(1800000400, 20));
+    run(300);
+    CHECK(a.kv["lora_relay"] == "off" && !a.ic->lora().relay().active() && foreign(rA, a0).empty(), "lora relay off on the office unit: the building's radio stops relaying");
+    g_clock0 = clock0;
+}
+#else
+static void testLoraRelay() { printf("LoRa relay: not tested (no libsodium)\n"); }
+#endif
+
 // The building's radio (repeater): one at a time, from the office's list; a cut-off room's call by radio.
 static void testLoraRepeater() {
     using lora::Type;
@@ -3094,6 +3240,7 @@ static void testLoraRepeater() {
 int main() {
     testLora();
     testLoraRepeater();
+    testLoraRelay();
     testBootLightTest();
     testTuning();
     testAutoTune();

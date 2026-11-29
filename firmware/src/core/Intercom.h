@@ -264,6 +264,9 @@ public:
     bool emergencyByRadio() const { return emergByRadio_; }
     // The building's radio (LoRa repeater): one unit at a time, chosen from the office's list ("lora repeater").
     bool loraRepeater() const { return loraRepeater_; }
+    // The Reticulum relay's own task (main.cpp) calls this every 10 ms; without one, the audio tick does it.
+    void loraRelayOwnTask() { lora_.relayOwnTask(true); }
+    void loraRelayWork() { lora_.relayWork(); }
     uint16_t loraRepeaterRoom() const { return loraRepRoom_; }  // the emergency shown here was heard by radio (no network link)
     // Talkers heard since start, for tests: (unit key, frames played).
     const std::vector<std::pair<uint32_t, uint32_t>>& heard() const { return heard_; }
