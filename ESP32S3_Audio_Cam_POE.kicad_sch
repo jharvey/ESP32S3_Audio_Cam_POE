@@ -38964,6 +38964,17 @@
 		)
 		(uuid "d5e88fe4-1967-40ad-9918-47e90e6d7391")
 	)
+	(text "SY6288 decoupling (staged here until laid out):\ntop row = IN, behind the TST link; bottom row = OUT"
+		(exclude_from_sim no)
+		(at 298.45 441.96 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d64a81f3-b4f4-4e1e-adea-f9cfe6ba6510")
+	)
 	(text "Z=(35+j10)R"
 		(exclude_from_sim no)
 		(at 121.158 119.634 0)
@@ -39151,12 +39162,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "01cd5075-523e-4912-b902-f464a674ccde")
-	)
-	(junction
-		(at 516.89 372.11)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "025b1c9c-5829-4ccd-b430-d90ea763c19a")
 	)
 	(junction
 		(at 200.66 377.19)
@@ -39441,12 +39446,6 @@
 		(uuid "47a9b3ed-0ffa-43c8-bdb7-5cc5001edd6a")
 	)
 	(junction
-		(at 510.54 345.44)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "47ea40fc-e5b2-46f9-81d5-c8a08d0f8d43")
-	)
-	(junction
 		(at 495.3 27.94)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -39553,12 +39552,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "5ba2972f-2d25-4d37-8fe0-1cb664885328")
-	)
-	(junction
-		(at 405.13 375.92)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5bc01073-ddd9-496a-9449-efb2bf17ab22")
 	)
 	(junction
 		(at 217.17 123.19)
@@ -39789,12 +39782,6 @@
 		(uuid "90810c95-e143-4156-8167-d72074d38656")
 	)
 	(junction
-		(at 444.5 356.87)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "91d4384d-21a6-4e36-8fbb-60834ce32635")
-	)
-	(junction
 		(at 200.66 374.65)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -39939,12 +39926,6 @@
 		(uuid "aadddb39-8c7e-4a77-9454-0a5d57b3cb99")
 	)
 	(junction
-		(at 396.24 341.63)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "ae0c1e77-0f93-4582-ad76-cb9ecd8ccfde")
-	)
-	(junction
 		(at 345.44 224.79)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -40027,6 +40008,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "c691e855-a941-4992-add7-94cc6cbf2272")
+	)
+	(junction
+		(at 405.13 375.92)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "c77a52a5-5db5-4de5-92be-f031f048c3b0")
 	)
 	(junction
 		(at 72.39 52.07)
@@ -40131,12 +40118,6 @@
 		(uuid "e0c21620-7ec2-4520-b72c-867cb6acace9")
 	)
 	(junction
-		(at 396.24 316.23)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "e4e7d5b3-a5eb-4181-8678-af6969842768")
-	)
-	(junction
 		(at 58.42 39.37)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -40213,12 +40194,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "fb650eb1-8f07-430c-a4d0-246363da9026")
-	)
-	(junction
-		(at 396.24 368.3)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "fbd1eaf4-4730-4034-8fef-fd22b71e4967")
 	)
 	(junction
 		(at 514.35 204.47)
@@ -40800,6 +40775,16 @@
 	)
 	(wire
 		(pts
+			(xy 396.24 308.61) (xy 396.24 316.23)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0e80f426-65ef-4d33-ac88-0ebd416c145d")
+	)
+	(wire
+		(pts
 			(xy 367.03 76.2) (xy 367.03 78.74)
 		)
 		(stroke
@@ -40900,6 +40885,16 @@
 	)
 	(wire
 		(pts
+			(xy 361.95 462.28) (xy 367.03 462.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "13cbdd3c-7d45-4356-9789-4eb434d99a1e")
+	)
+	(wire
+		(pts
 			(xy 260.35 247.65) (xy 265.43 247.65)
 		)
 		(stroke
@@ -40937,6 +40932,16 @@
 			(type default)
 		)
 		(uuid "14187537-cc40-4937-994e-2f4536d1b4b5")
+	)
+	(wire
+		(pts
+			(xy 332.74 181.61) (xy 334.01 181.61)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1445cad5-a573-4184-867f-36cd80c1f8ed")
 	)
 	(wire
 		(pts
@@ -41047,6 +41052,16 @@
 			(type default)
 		)
 		(uuid "17564ef6-d5d7-49ee-9f33-0d3a6c477688")
+	)
+	(wire
+		(pts
+			(xy 300.99 462.28) (xy 306.07 462.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17591703-6671-432f-b09f-5892c060a3b1")
 	)
 	(polyline
 		(pts
@@ -41390,7 +41405,7 @@
 	)
 	(wire
 		(pts
-			(xy 405.13 383.54) (xy 393.7 383.54)
+			(xy 397.51 375.92) (xy 386.08 375.92)
 		)
 		(stroke
 			(width 0)
@@ -41640,6 +41655,16 @@
 	)
 	(wire
 		(pts
+			(xy 415.29 336.55) (xy 417.83 336.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29bf8164-bb72-488d-825b-7b7c16ae0bdc")
+	)
+	(wire
+		(pts
 			(xy 175.26 68.58) (xy 226.06 68.58)
 		)
 		(stroke
@@ -41790,6 +41815,16 @@
 	)
 	(wire
 		(pts
+			(xy 341.63 447.04) (xy 346.71 447.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2eea4154-ca37-40f0-a198-f86d6f2ba2b9")
+	)
+	(wire
+		(pts
 			(xy 535.94 246.38) (xy 535.94 250.19)
 		)
 		(stroke
@@ -41910,6 +41945,26 @@
 	)
 	(wire
 		(pts
+			(xy 421.64 363.22) (xy 424.18 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "339bac69-aff8-4f60-b6c8-a8ddd9df1c35")
+	)
+	(wire
+		(pts
+			(xy 510.54 337.82) (xy 510.54 345.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "339c11af-4950-40e4-91d0-9b08bfc72162")
+	)
+	(wire
+		(pts
 			(xy 308.61 104.14) (xy 321.31 104.14)
 		)
 		(stroke
@@ -41990,16 +42045,6 @@
 	)
 	(wire
 		(pts
-			(xy 396.24 375.92) (xy 405.13 375.92)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "36ffa8ec-4edc-4250-a696-c0de608c432e")
-	)
-	(wire
-		(pts
 			(xy 345.44 240.03) (xy 318.77 240.03)
 		)
 		(stroke
@@ -42057,6 +42102,16 @@
 			(type default)
 		)
 		(uuid "386b0451-2328-4e18-bd2d-0ff1c842f0c7")
+	)
+	(wire
+		(pts
+			(xy 396.24 334.01) (xy 396.24 341.63)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "386bb2ae-6a0f-4bc2-bc70-e92984b5ec95")
 	)
 	(wire
 		(pts
@@ -42700,6 +42755,16 @@
 	)
 	(wire
 		(pts
+			(xy 510.54 311.15) (xy 510.54 318.77)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4af9dea2-041f-454d-86c6-e2a9cd807e1a")
+	)
+	(wire
+		(pts
 			(xy 373.38 129.54) (xy 378.46 129.54)
 		)
 		(stroke
@@ -42860,16 +42925,6 @@
 	)
 	(wire
 		(pts
-			(xy 396.24 316.23) (xy 400.05 316.23)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "4f65aa62-79b2-4915-9c75-eab7b7f41729")
-	)
-	(wire
-		(pts
 			(xy 490.22 99.06) (xy 490.22 101.6)
 		)
 		(stroke
@@ -42917,6 +42972,16 @@
 			(type default)
 		)
 		(uuid "50df79bd-70d8-4256-b859-b3ac07c5a543")
+	)
+	(wire
+		(pts
+			(xy 361.95 447.04) (xy 367.03 447.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5159dd95-960a-41bd-b136-ee87dea5bbd5")
 	)
 	(wire
 		(pts
@@ -43380,6 +43445,16 @@
 	)
 	(wire
 		(pts
+			(xy 341.63 462.28) (xy 346.71 462.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "648957f5-5bb5-4325-a94e-a3b4e0de37d7")
+	)
+	(wire
+		(pts
 			(xy 455.93 204.47) (xy 467.36 204.47)
 		)
 		(stroke
@@ -43790,6 +43865,16 @@
 	)
 	(wire
 		(pts
+			(xy 382.27 447.04) (xy 387.35 447.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7030bef8-6b9b-49a9-b590-c5add3316e76")
+	)
+	(wire
+		(pts
 			(xy 287.02 63.5) (xy 287.02 71.12)
 		)
 		(stroke
@@ -43907,16 +43992,6 @@
 			(type default)
 		)
 		(uuid "72e30018-1501-46ea-ba86-ba08b6ab8285")
-	)
-	(wire
-		(pts
-			(xy 396.24 368.3) (xy 400.05 368.3)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "731f428a-1f88-4830-911b-e06966a33d41")
 	)
 	(wire
 		(pts
@@ -44087,6 +44162,16 @@
 			(type default)
 		)
 		(uuid "77fc6a5f-b28d-42c4-bf27-20fdb40e9eac")
+	)
+	(wire
+		(pts
+			(xy 422.91 447.04) (xy 427.99 447.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "78bd1b8b-ce11-4e05-8c98-355038f69223")
 	)
 	(wire
 		(pts
@@ -44347,6 +44432,16 @@
 			(type default)
 		)
 		(uuid "7fe37bba-8003-4bde-b08b-2bc2b1f4aa0e")
+	)
+	(wire
+		(pts
+			(xy 300.99 447.04) (xy 306.07 447.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7fe9dcc9-42fe-4760-9953-1cc337e76278")
 	)
 	(wire
 		(pts
@@ -44850,6 +44945,16 @@
 	)
 	(wire
 		(pts
+			(xy 402.59 447.04) (xy 407.67 447.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8e284280-5adf-473b-baf5-ffcefd973a8a")
+	)
+	(wire
+		(pts
 			(xy 287.02 400.05) (xy 284.48 400.05)
 		)
 		(stroke
@@ -44967,6 +45072,16 @@
 			(type default)
 		)
 		(uuid "918bf941-d8fb-4a39-ac59-456afdf536f1")
+	)
+	(wire
+		(pts
+			(xy 529.59 340.36) (xy 532.13 340.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "92d34594-e7e8-404a-b2a8-38e3318d4ae6")
 	)
 	(wire
 		(pts
@@ -45380,6 +45495,16 @@
 	)
 	(wire
 		(pts
+			(xy 414.02 363.22) (xy 407.67 363.22)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9fd04ef8-63dc-4182-bfbe-7953b3fff793")
+	)
+	(wire
+		(pts
 			(xy 205.74 379.73) (xy 215.9 379.73)
 		)
 		(stroke
@@ -45690,6 +45815,16 @@
 	)
 	(wire
 		(pts
+			(xy 422.91 462.28) (xy 427.99 462.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a9415393-3993-431e-95e9-63b4101eecdd")
+	)
+	(wire
+		(pts
 			(xy 194.31 73.66) (xy 226.06 73.66)
 		)
 		(stroke
@@ -45807,16 +45942,6 @@
 			(type default)
 		)
 		(uuid "ade4e69a-8dc4-473a-ba1f-4f40641022b8")
-	)
-	(wire
-		(pts
-			(xy 396.24 341.63) (xy 400.05 341.63)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "aee18f34-8647-47a1-9717-54f2b4307639")
 	)
 	(wire
 		(pts
@@ -45960,6 +46085,16 @@
 	)
 	(wire
 		(pts
+			(xy 382.27 462.28) (xy 387.35 462.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b43cbe18-f0e6-4055-8711-8e615e51a4f6")
+	)
+	(wire
+		(pts
 			(xy 388.62 158.75) (xy 406.4 158.75)
 		)
 		(stroke
@@ -46037,16 +46172,6 @@
 			(type default)
 		)
 		(uuid "b6871c8d-8a32-4dbd-806e-eeb1aa404574")
-	)
-	(wire
-		(pts
-			(xy 510.54 318.77) (xy 514.35 318.77)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b715d65a-84bb-4d01-b7fe-3a5a776903ac")
 	)
 	(wire
 		(pts
@@ -46177,6 +46302,16 @@
 			(type default)
 		)
 		(uuid "b9929ab2-5913-4afa-ab63-593838f8f219")
+	)
+	(wire
+		(pts
+			(xy 529.59 313.69) (xy 532.13 313.69)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b99cc925-08ac-448d-9861-0dd1b382b97a")
 	)
 	(wire
 		(pts
@@ -46317,6 +46452,16 @@
 			(type default)
 		)
 		(uuid "bc3af6f3-10c4-4304-8d6d-77daf13d43ce")
+	)
+	(wire
+		(pts
+			(xy 321.31 462.28) (xy 326.39 462.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bc69a3c8-a482-4ec3-8f8d-b24ef3c88649")
 	)
 	(wire
 		(pts
@@ -46890,6 +47035,16 @@
 	)
 	(wire
 		(pts
+			(xy 535.94 367.03) (xy 538.48 367.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d1b2d718-32e0-4024-9802-b2c83e77de07")
+	)
+	(wire
+		(pts
 			(xy 50.8 279.4) (xy 48.26 279.4)
 		)
 		(stroke
@@ -47190,6 +47345,16 @@
 	)
 	(wire
 		(pts
+			(xy 441.96 349.25) (xy 441.96 356.87)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dca203a0-4006-43d0-9620-1d325ecfbd8d")
+	)
+	(wire
+		(pts
 			(xy 425.45 58.42) (xy 448.31 58.42)
 		)
 		(stroke
@@ -47307,6 +47472,16 @@
 			(type default)
 		)
 		(uuid "e16c4def-2cbe-4734-93f1-613ee38bc3be")
+	)
+	(wire
+		(pts
+			(xy 509.27 372.11) (xy 516.89 372.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e2256b7b-0949-4d58-95c5-112eebea75a3")
 	)
 	(wire
 		(pts
@@ -47460,6 +47635,16 @@
 	)
 	(wire
 		(pts
+			(xy 321.31 447.04) (xy 326.39 447.04)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e67c2f7d-d4cb-4623-ab12-793672c6e258")
+	)
+	(wire
+		(pts
 			(xy 407.67 241.3) (xy 400.05 241.3)
 		)
 		(stroke
@@ -47577,16 +47762,6 @@
 			(type default)
 		)
 		(uuid "ec3776c4-1229-445b-bc19-a494c723efc6")
-	)
-	(wire
-		(pts
-			(xy 510.54 345.44) (xy 514.35 345.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ec3a403b-6d25-485d-86a6-2e7f594dab41")
 	)
 	(wire
 		(pts
@@ -47827,6 +48002,16 @@
 			(type default)
 		)
 		(uuid "f1aeb67a-6cc1-4573-beb9-d11c5be0aacc")
+	)
+	(wire
+		(pts
+			(xy 463.55 351.79) (xy 466.09 351.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f1c62841-7351-4e7f-a056-fcf2c49e840a")
 	)
 	(wire
 		(pts
@@ -48210,6 +48395,16 @@
 	)
 	(wire
 		(pts
+			(xy 415.29 311.15) (xy 417.83 311.15)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fa0cd9eb-e9bb-4dfb-a206-add1a9d9bec6")
+	)
+	(wire
+		(pts
 			(xy 353.06 53.34) (xy 339.09 53.34)
 		)
 		(stroke
@@ -48220,16 +48415,6 @@
 	)
 	(wire
 		(pts
-			(xy 516.89 372.11) (xy 520.7 372.11)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fae72a25-6695-419d-9c93-2fc84d63598f")
-	)
-	(wire
-		(pts
 			(xy 173.99 177.8) (xy 201.93 177.8)
 		)
 		(stroke
@@ -48237,6 +48422,16 @@
 			(type default)
 		)
 		(uuid "fc100b32-d70f-4b70-bc7c-e018dc03ffb4")
+	)
+	(wire
+		(pts
+			(xy 402.59 462.28) (xy 407.67 462.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "fc3dee71-2189-4cae-b241-813695440e6b")
 	)
 	(wire
 		(pts
@@ -48297,16 +48492,6 @@
 			(type default)
 		)
 		(uuid "fdfa3d19-db4c-4bf2-aaec-c29d04854d93")
-	)
-	(wire
-		(pts
-			(xy 444.5 356.87) (xy 448.31 356.87)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "fe81980d-dc94-4594-986e-f6e1bf53cff8")
 	)
 	(wire
 		(pts
@@ -49458,6 +49643,16 @@
 		)
 		(uuid "07f87311-54d0-4005-bc19-c98ca1b32f1b")
 	)
+	(label "Q7.OUT"
+		(at 410.21 341.63 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "09a2de10-d311-48f1-9ce0-9f3f268c1bef")
+	)
 	(label "LORA_CS"
 		(at 182.88 170.18 0)
 		(effects
@@ -49628,6 +49823,26 @@
 		)
 		(uuid "1d02c44c-e791-4333-bac2-affd0f709997")
 	)
+	(label "Q2.IN"
+		(at 306.07 447.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1d294c3d-96b2-48ee-bcfe-f530146eec08")
+	)
+	(label "W_BR_P"
+		(at 416.56 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1e32491c-d98a-45b9-a0b0-0af39fbeccbe")
+	)
 	(label "W_TD_P"
 		(at 378.46 63.5 0)
 		(effects
@@ -49667,6 +49882,16 @@
 			(justify right bottom)
 		)
 		(uuid "2017ae08-40ba-482a-bc1e-699d1fe3c2c3")
+	)
+	(label "W_TAP12"
+		(at 387.35 43.18 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "202fa6e3-f501-4a9b-a437-646795470b40")
 	)
 	(label "SPK.DIN"
 		(at 182.88 177.8 0)
@@ -49928,6 +50153,16 @@
 		)
 		(uuid "306f8b10-6ba5-4754-95bb-2f6e933c2947")
 	)
+	(label "Q6.IN"
+		(at 387.35 447.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "30b447bf-27e8-4aa3-b1cf-b39e3a3344f9")
+	)
 	(label "7SEG.SEG4"
 		(at 334.01 245.11 0)
 		(effects
@@ -50037,6 +50272,16 @@
 			(justify left bottom)
 		)
 		(uuid "39ee142e-082e-4310-bbfb-2b8593fd9d57")
+	)
+	(label "Q7.IN"
+		(at 407.67 336.55 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3a64c5d6-e2e7-4505-b553-842e1392f7df")
 	)
 	(label "SPK.OutN"
 		(at 524.51 182.88 180)
@@ -50298,6 +50543,16 @@
 		)
 		(uuid "4dd960e6-95ac-4327-97c0-2ee09cc57bcb")
 	)
+	(label "Q4.IN"
+		(at 521.97 340.36 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4e210ade-55dd-454f-8785-beebf2905032")
+	)
 	(label "W_RD_P"
 		(at 378.46 38.1 0)
 		(effects
@@ -50378,6 +50633,16 @@
 		)
 		(uuid "5039c4ca-4179-4d30-99d0-077964638a53")
 	)
+	(label "Q6.IN"
+		(at 407.67 363.22 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "508df216-f576-4e45-b87e-c5cedd11bd02")
+	)
 	(label "PMU.IRQ"
 		(at 88.9 340.36 0)
 		(effects
@@ -50387,6 +50652,16 @@
 			(justify left bottom)
 		)
 		(uuid "51ad5abd-1e41-45ab-94b1-83b99d44819d")
+	)
+	(label "Q4.IN"
+		(at 346.71 447.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "526340bf-fe13-40b0-9e24-734daf197500")
 	)
 	(label "LED.DIN"
 		(at 400.05 281.94 0)
@@ -50448,6 +50723,16 @@
 		)
 		(uuid "5591bdd4-0a62-46aa-9948-77bf22ae06bc")
 	)
+	(label "Q7.OUT"
+		(at 407.67 462.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "560e94fb-a8b9-4cc3-a4e8-3d5c8b2a85b8")
+	)
 	(label "PMU.Va2"
 		(at 261.62 351.79 180)
 		(effects
@@ -50467,6 +50752,16 @@
 			(justify right bottom)
 		)
 		(uuid "564b0ded-1660-4f31-9ba3-ff8b680fc037")
+	)
+	(label "Q6.OUT"
+		(at 410.21 368.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "577309a8-5af9-4525-83a2-87acbea627b5")
 	)
 	(label "PMU.Va4"
 		(at 214.63 397.51 180)
@@ -50618,6 +50913,16 @@
 		)
 		(uuid "5e8b9de0-9bef-45cc-80b7-576bf7f3adcd")
 	)
+	(label "Q8.OUT"
+		(at 427.99 462.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "605291fa-1896-4fc0-a54e-6fb53ded4155")
+	)
 	(label "RC.VDD"
 		(at 466.09 356.87 180)
 		(effects
@@ -50758,6 +51063,16 @@
 		)
 		(uuid "6c5861b8-66a9-4b4d-8f26-4d620cc34865")
 	)
+	(label "Q5.OUT"
+		(at 367.03 462.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "715899be-7686-48c6-8e01-7dc96a826b93")
+	)
 	(label "EXP.PWM14"
 		(at 236.22 443.23 0)
 		(effects
@@ -50869,6 +51184,16 @@
 		)
 		(uuid "77bba914-4e87-4069-aef0-b45007dcaea1")
 	)
+	(label "Q8.IN"
+		(at 427.99 447.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "781ad249-b2c0-49a4-aa8c-003d64b9d435")
+	)
 	(label "PMU.Vo3"
 		(at 281.94 354.33 180)
 		(effects
@@ -50958,6 +51283,16 @@
 			(justify left bottom)
 		)
 		(uuid "7c700e38-8fea-4fac-92bf-304cd711460f")
+	)
+	(label "W_TERM"
+		(at 516.89 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "7ce65db1-9cc1-42e9-b9f1-d70bdfbb8c78")
 	)
 	(label "FLASH_QSPI_nCS"
 		(at 248.92 149.86 0)
@@ -51109,6 +51444,16 @@
 		)
 		(uuid "85a9ace1-77ff-449e-9c9a-fbdfc6c3b257")
 	)
+	(label "Q3.OUT"
+		(at 524.51 318.77 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "86a51121-7724-43f7-9921-9b29e25cdc97")
+	)
 	(label "7SEG.GRID2"
 		(at 387.35 250.19 180)
 		(effects
@@ -51208,6 +51553,16 @@
 			(justify left bottom)
 		)
 		(uuid "8e5472ed-6e1b-407f-b925-622480a2538e")
+	)
+	(label "Q3.IN"
+		(at 326.39 447.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "90a1945c-7890-4334-8112-6a246516a5c2")
 	)
 	(label "SD.CLK"
 		(at 341.63 144.78 0)
@@ -51369,6 +51724,16 @@
 		)
 		(uuid "9a063e14-31f8-457a-b9bf-d3ec424a05ca")
 	)
+	(label "Q6.OUT"
+		(at 387.35 462.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9ad2f75a-a03f-409f-b192-de14fead2164")
+	)
 	(label "OSC_IN"
 		(at 15.24 114.3 0)
 		(effects
@@ -51460,6 +51825,16 @@
 		)
 		(uuid "a290ace9-07a8-47e7-90d8-e9485b25cc38")
 	)
+	(label "Q3.IN"
+		(at 521.97 313.69 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a305d7ad-26ca-4612-91f2-9a6700fd5bb2")
+	)
 	(label "EXP.INT"
 		(at 162.56 251.46 180)
 		(effects
@@ -51469,6 +51844,16 @@
 			(justify right bottom)
 		)
 		(uuid "a40e831f-e730-4aaa-a437-8ef33a059220")
+	)
+	(label "Q5.IN"
+		(at 367.03 447.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a4e4ce01-6870-4707-9fb0-0789ded66960")
 	)
 	(label "RADAR.TX"
 		(at 182.88 167.64 0)
@@ -51529,6 +51914,16 @@
 			(justify right bottom)
 		)
 		(uuid "a9d44bdc-54ea-4e34-b664-012e9304246c")
+	)
+	(label "Q4.OUT"
+		(at 346.71 462.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "a9d793da-7f68-46ad-b3b1-fbe5f7fce9a6")
 	)
 	(label "CAM.PWR"
 		(at 88.9 347.98 0)
@@ -51630,6 +52025,26 @@
 		)
 		(uuid "b085e271-6bac-4c35-8b50-14483c17ba53")
 	)
+	(label "Q8.IN"
+		(at 407.67 311.15 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b1a4a1b6-d4c3-4762-895d-bccaa762b57c")
+	)
+	(label "Q2.IN"
+		(at 455.93 351.79 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b343ba64-0b23-4acd-9082-4939d3b2e09f")
+	)
 	(label "CAM.PWR"
 		(at 113.03 72.39 0)
 		(effects
@@ -51689,6 +52104,16 @@
 			(justify left bottom)
 		)
 		(uuid "b75d8cd5-28fd-4f68-b50b-93d5ed37eaf7")
+	)
+	(label "Q7.IN"
+		(at 407.67 447.04 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "b78e19a8-a411-455d-89c0-67db39984c7b")
 	)
 	(label "SPK.MIC"
 		(at 529.59 214.63 180)
@@ -51810,6 +52235,16 @@
 		)
 		(uuid "be4a9652-5b58-4006-8022-437e3f4ad6bf")
 	)
+	(label "Q8.OUT"
+		(at 410.21 316.23 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bea647ed-6f91-42c1-8342-482b26522054")
+	)
 	(label "7SEG.SEG7"
 		(at 334.01 252.73 0)
 		(effects
@@ -51850,6 +52285,16 @@
 		)
 		(uuid "c0223a25-c5e7-474b-942a-52d7589c038e")
 	)
+	(label "LORA_CS"
+		(at 334.01 181.61 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c03be41d-f3e1-4333-8789-18d2ed7268cf")
+	)
 	(label "CAM.D3"
 		(at 179.07 76.2 0)
 		(effects
@@ -51859,6 +52304,16 @@
 			(justify left bottom)
 		)
 		(uuid "c042ef1a-095a-4cd0-86f8-fff2aafbbaaf")
+	)
+	(label "W_TERM2"
+		(at 532.13 63.5 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c198813c-2766-4eab-913c-8c3f72727e51")
 	)
 	(label "W_VN"
 		(at 476.25 58.42 0)
@@ -51879,6 +52334,16 @@
 			(justify left bottom)
 		)
 		(uuid "c3118d5a-7c92-4141-b8d3-cd2ef9ab3e60")
+	)
+	(label "Q4.OUT"
+		(at 524.51 345.44 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c44ebdad-c046-47aa-a606-4d6ad3294d79")
 	)
 	(label "ETH.MOSI"
 		(at 287.02 53.34 0)
@@ -51929,6 +52394,16 @@
 			(justify left bottom)
 		)
 		(uuid "c8968221-cd22-4c65-953e-9ae6806c8c46")
+	)
+	(label "RC.VDD"
+		(at 306.07 462.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "c8b0b511-f85e-4f96-8a22-af65fc7d407f")
 	)
 	(label "SPK.OutP"
 		(at 504.19 204.47 0)
@@ -51990,6 +52465,16 @@
 		)
 		(uuid "cf31bf00-a723-40a1-a19e-ded70a984f1b")
 	)
+	(label "Q5.OUT"
+		(at 530.86 372.11 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cf8354b3-ac7c-4645-899b-6d12933fb9eb")
+	)
 	(label "RF1-ANT"
 		(at 147.32 121.92 0)
 		(effects
@@ -52050,6 +52535,16 @@
 		)
 		(uuid "d38f9078-25a6-4f85-97f8-eeda3eaaf22b")
 	)
+	(label "W_BR_N"
+		(at 401.32 83.82 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d3e92266-84cc-4e93-8628-053234e0b5e5")
+	)
 	(label "CAM.VSYNC"
 		(at 182.88 182.88 0)
 		(effects
@@ -52109,6 +52604,16 @@
 			(justify left bottom)
 		)
 		(uuid "da748a8f-a5c7-47c0-91dd-b41c7d0db28a")
+	)
+	(label "Q5.IN"
+		(at 528.32 367.03 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "da922eae-a990-435a-b33f-372041d3b0da")
 	)
 	(label "EXP.PWM11"
 		(at 213.36 443.23 0)
@@ -52329,6 +52834,16 @@
 			(justify right bottom)
 		)
 		(uuid "e781586a-50d3-4da9-bec8-b9353abbc0b4")
+	)
+	(label "W_TAP13"
+		(at 387.35 48.26 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "e7a30f4e-bb0d-4934-b45b-51b2db789052")
 	)
 	(label "DIO3"
 		(at 370.205 195.58 180)
@@ -52570,6 +53085,16 @@
 		)
 		(uuid "f8947049-e8f2-4df1-adc8-39bce2519e2a")
 	)
+	(label "Q3.OUT"
+		(at 326.39 462.28 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "f949f3a2-869c-46f5-9e75-ddccb08a7ad5")
+	)
 	(label "USB_PRT_D+"
 		(at 53.34 49.53 180)
 		(effects
@@ -52581,7 +53106,7 @@
 		(uuid "fded85af-6586-41c1-ae8f-223627f19aa7")
 	)
 	(label "MISC.OUT1"
-		(at 393.7 383.54 0)
+		(at 386.08 375.92 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -54000,6 +54525,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 422.91 469.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "05113989-4677-4100-9275-1595e0087ca6")
+		(property "Reference" "#PWR0398"
+			(at 422.91 476.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 422.91 473.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 422.91 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 422.91 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 422.91 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ae1993a8-ca66-481a-9942-be6cf47d0bcd")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0398")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Resistors:0402,100kΩ")
 		(at 444.5 360.68 0)
 		(unit 1)
@@ -54531,6 +55135,85 @@
 	)
 	(symbol
 		(lib_id "power:Earth")
+		(at 422.91 454.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "07dc3707-7684-4cc8-9810-f2986ba64256")
+		(property "Reference" "#PWR0397"
+			(at 422.91 461.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 422.91 458.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 422.91 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 422.91 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 422.91 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c594850a-9155-4d06-a569-bff8b7d99ee4")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0397")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
 		(at 38.1 109.22 270)
 		(unit 1)
 		(body_style 1)
@@ -54610,7 +55293,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0603,0Ω")
-		(at 441.96 353.06 180)
+		(at 459.74 351.79 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -54620,7 +55303,7 @@
 		(dnp no)
 		(uuid "08f0977b-ace1-4caa-892b-a83d6306f30e")
 		(property "Reference" "TST-R17"
-			(at 439.42 353.06 90)
+			(at 461.01 349.25 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -54630,7 +55313,7 @@
 			)
 		)
 		(property "Value" "0Ω"
-			(at 441.96 353.06 90)
+			(at 459.74 351.79 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -54640,7 +55323,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0603"
-			(at 443.738 353.06 90)
+			(at 461.518 351.79 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54651,7 +55334,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 441.96 353.06 0)
+			(at 459.74 351.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54662,7 +55345,7 @@
 			)
 		)
 		(property "Description" "100mW Thick Film Resistors 75V ±1% 0Ω 0603 Chip Resistor - Surface Mount ROHS"
-			(at 441.96 353.06 0)
+			(at 459.74 351.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -54673,7 +55356,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 441.96 353.06 0)
+			(at 459.74 351.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55247,7 +55930,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 407.67 363.22 0)
+		(at 424.18 363.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -55257,7 +55940,7 @@
 		(dnp no)
 		(uuid "0a6b2e0e-84d6-4289-930d-9442b2b26cfd")
 		(property "Reference" "#PWR0353"
-			(at 407.67 363.22 0)
+			(at 424.18 363.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55268,7 +55951,7 @@
 			)
 		)
 		(property "Value" "Vdrive"
-			(at 407.67 363.22 0)
+			(at 428.498 361.95 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -55278,7 +55961,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 407.67 363.22 0)
+			(at 424.18 363.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55289,7 +55972,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 407.67 363.22 0)
+			(at 424.18 363.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -55300,7 +55983,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 407.67 363.22 0)
+			(at 424.18 363.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -57694,6 +58377,96 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 422.91 466.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "14338a3a-2f45-4589-83cd-8bd7eeb9b9c0")
+		(property "Reference" "C123"
+			(at 427.99 464.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 427.99 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 422.91 464.312 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 422.91 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 422.91 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 422.91 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b83d9011-5ee1-4d90-a62a-6f7b8ceae764")
+		)
+		(pin "2"
+			(uuid "28790a91-3685-4ed7-80fa-58a1d5a066ab")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C123")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Resistors:0402,1kΩ")
 		(at 525.78 383.54 0)
 		(unit 1)
@@ -59020,6 +59793,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 341.63 469.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1770f5a1-8367-42f9-a069-af5d59b76b79")
+		(property "Reference" "#PWR0390"
+			(at 341.63 476.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 341.63 473.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 341.63 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 341.63 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 341.63 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "cf66e6f4-2082-4b00-a79f-7126e370c48d")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0390")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Regulator_Switching:TLV62568DBV")
 		(at 43.18 224.79 0)
 		(unit 1)
@@ -59219,6 +60071,85 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "R83")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 300.99 469.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "1907615c-d34c-4bc6-afbe-bb190eb62f0e")
+		(property "Reference" "#PWR0386"
+			(at 300.99 476.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 300.99 473.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 300.99 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "71c265c1-7425-4c8c-b129-fffba2b1e4e3")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0386")
 					(unit 1)
 				)
 			)
@@ -59815,7 +60746,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0402,1kΩ")
-		(at 405.13 379.73 0)
+		(at 401.32 375.92 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -59823,21 +60754,19 @@
 		(on_board yes)
 		(in_pos_files yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "1b5cd176-3ad6-48b2-a30b-894da1bc232b")
 		(property "Reference" "R77"
-			(at 407.67 379.7299 0)
+			(at 398.78 373.126 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
 		(property "Value" "1kΩ"
-			(at 405.13 379.73 90)
+			(at 401.32 375.92 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -59847,7 +60776,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0402"
-			(at 403.352 379.73 90)
+			(at 401.32 374.142 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59858,7 +60787,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010030_UNI-ROYAL-Uniroyal-Elec-0402WGF1004TCE_C26083.pdf"
-			(at 405.13 379.73 0)
+			(at 401.32 375.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59869,7 +60798,7 @@
 			)
 		)
 		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 1kΩ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 405.13 379.73 0)
+			(at 401.32 375.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -59880,7 +60809,7 @@
 			)
 		)
 		(property "LCSC" "C11702"
-			(at 405.13 379.73 0)
+			(at 401.32 375.92 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -60501,6 +61430,84 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "D12")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 321.31 447.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "1de467ca-25a2-407f-b482-7db6d8412953")
+		(property "Reference" "#FLG17"
+			(at 321.31 445.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 317.246 443.484 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 321.31 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 321.31 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 321.31 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b7e7671a-c24f-445d-911e-a3113c71e319")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#FLG17")
 					(unit 1)
 				)
 			)
@@ -61221,6 +62228,189 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 321.31 466.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "204156ad-b116-4345-b363-369cf97fb7ce")
+		(property "Reference" "C113"
+			(at 326.39 464.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 326.39 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 321.31 464.312 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 321.31 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 321.31 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 321.31 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ae3be3f4-137e-4e93-8bfd-9e1e2e1adf36")
+		)
+		(pin "2"
+			(uuid "bbb2c492-2c25-46cb-b916-c5e811438480")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C113")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Capacitors:0805,10uF")
+		(at 300.99 466.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2152b05d-651a-46e8-87da-28bffeaa2755")
+		(property "Reference" "C111"
+			(at 306.07 464.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10uF"
+			(at 306.07 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0805"
+			(at 299.212 466.09 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL21A106KAYNNNE_C15850.pdf"
+			(at 300.99 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "50V 10uF X5R ±10% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 300.99 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C440198"
+			(at 300.99 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "2"
+			(uuid "fd8dcd2d-0867-4489-b1be-37ed47a5a469")
+		)
+		(pin "1"
+			(uuid "26e0eb28-f6fb-406b-8b90-1150d0556fe8")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C111")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:Earth")
 		(at 184.15 402.59 270)
 		(unit 1)
@@ -61502,6 +62692,96 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "U18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 382.27 466.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "228ad5a5-4625-46d3-894d-1df0d33c4e76")
+		(property "Reference" "C119"
+			(at 387.35 464.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 387.35 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 382.27 464.312 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 382.27 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 382.27 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 382.27 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "c7904f9c-0c1b-4526-83bc-adea00321996")
+		)
+		(pin "2"
+			(uuid "f5ea13bc-68a2-46f0-a24e-578779c99202")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C119")
 					(unit 1)
 				)
 			)
@@ -63918,6 +65198,84 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "JP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 402.59 447.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "3158308e-a030-4f19-a281-35510915b0da")
+		(property "Reference" "#FLG21"
+			(at 402.59 445.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 398.526 443.484 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 402.59 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 402.59 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 402.59 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2b6f214d-5027-4a2e-9c8c-e84d1c2a3e33")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#FLG21")
 					(unit 1)
 				)
 			)
@@ -68348,6 +69706,186 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCPCB-Resistors:0402,0Ω")
+		(at 212.09 328.93 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "461c3603-2ce2-491e-a65a-46dccef78bf7")
+		(property "Reference" "R114"
+			(at 212.09 326.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0Ω"
+			(at 212.09 331.47 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:R_0402"
+			(at 212.09 328.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF0000TCE_C17168.pdf"
+			(at 212.09 328.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "62.5mW Thick Film Resistors 50V ±800ppm/°C ±1% 0Ω 0402 Chip Resistor - Surface Mount ROHS"
+			(at 212.09 328.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 212.09 328.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "580e27db-6c2f-4692-813b-8e84d5f3280d")
+		)
+		(pin "2"
+			(uuid "a3066d22-4aa4-4f8b-80b1-d1bbd12c5608")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "R114")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 341.63 466.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "46205902-5ede-4d98-bf3d-47bc3404b34b")
+		(property "Reference" "C115"
+			(at 346.71 464.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 346.71 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 341.63 464.312 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 341.63 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 341.63 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 341.63 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1f733f7a-b30a-4c78-a772-c290f2207050")
+		)
+		(pin "2"
+			(uuid "5ac2a08e-0c7d-4ed0-a7a8-3e5870e0f47a")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C115")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:Earth")
 		(at 337.82 182.88 270)
 		(unit 1)
@@ -69546,8 +71084,86 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 382.27 447.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "4c15c330-9641-4f55-8634-ff3bd083ad03")
+		(property "Reference" "#FLG20"
+			(at 382.27 445.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 378.206 443.484 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 382.27 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 382.27 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 382.27 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "df96c7e1-2ad6-4dbf-847a-9e49938d6372")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#FLG20")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Resistors:0603,0Ω")
-		(at 510.54 314.96 180)
+		(at 525.78 313.69 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -69557,7 +71173,7 @@
 		(dnp no)
 		(uuid "4d3a0005-c197-4531-bfc4-0a2340ac0f7f")
 		(property "Reference" "TST-R22"
-			(at 508 314.96 90)
+			(at 530.86 316.23 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -69567,7 +71183,7 @@
 			)
 		)
 		(property "Value" "0Ω"
-			(at 510.54 314.96 90)
+			(at 525.78 313.69 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -69577,7 +71193,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0603"
-			(at 512.318 314.96 90)
+			(at 527.558 313.69 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -69588,7 +71204,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 510.54 314.96 0)
+			(at 525.78 313.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -69599,7 +71215,7 @@
 			)
 		)
 		(property "Description" "100mW Thick Film Resistors 75V ±1% 0Ω 0603 Chip Resistor - Surface Mount ROHS"
-			(at 510.54 314.96 0)
+			(at 525.78 313.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -69610,7 +71226,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 510.54 314.96 0)
+			(at 525.78 313.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -70512,6 +72128,85 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "R41")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 321.31 454.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "4fc7a871-8a05-4aa9-8c2a-eb318ccf79bc")
+		(property "Reference" "#PWR0387"
+			(at 321.31 461.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 321.31 458.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 321.31 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 321.31 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 321.31 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7b2e447d-b452-4caa-8537-30dfe6f116e7")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0387")
 					(unit 1)
 				)
 			)
@@ -73458,6 +75153,96 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 361.95 450.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "5e14913b-3568-4a3a-a813-d6493aa2e75d")
+		(property "Reference" "C116"
+			(at 367.03 449.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 367.03 452.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 361.95 449.072 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 361.95 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 361.95 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 361.95 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "53a25852-1ec5-4fe8-9d46-8e38edba8605")
+		)
+		(pin "2"
+			(uuid "9042b475-44f5-4d9a-9fc7-71c5ca8b9f64")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C116")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Resistors:0402,220kΩ")
 		(at 69.85 228.6 90)
 		(unit 1)
@@ -73720,7 +75505,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0603,0Ω")
-		(at 396.24 364.49 180)
+		(at 417.83 363.22 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -73730,7 +75515,7 @@
 		(dnp no)
 		(uuid "5f9927ec-6315-402e-b951-d85b89156e19")
 		(property "Reference" "TST-R30"
-			(at 393.7 364.49 90)
+			(at 418.846 361.188 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -73740,7 +75525,7 @@
 			)
 		)
 		(property "Value" "0Ω"
-			(at 396.24 364.49 90)
+			(at 417.83 363.22 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -73750,7 +75535,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0603"
-			(at 398.018 364.49 90)
+			(at 419.608 363.22 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73761,7 +75546,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 396.24 364.49 0)
+			(at 417.83 363.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73772,7 +75557,7 @@
 			)
 		)
 		(property "Description" "100mW Thick Film Resistors 75V ±1% 0Ω 0603 Chip Resistor - Surface Mount ROHS"
-			(at 396.24 364.49 0)
+			(at 417.83 363.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -73783,7 +75568,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 396.24 364.49 0)
+			(at 417.83 363.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74633,6 +76418,84 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 300.99 447.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "63aed8b4-1ddd-493a-ab28-6f960c552a71")
+		(property "Reference" "#FLG16"
+			(at 300.99 445.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 296.926 443.484 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 300.99 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "295f9d9c-5f37-4317-8bec-a3f9b38ca99c")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#FLG16")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 504.19 223.52 0)
 		(unit 1)
@@ -75382,6 +77245,85 @@
 	)
 	(symbol
 		(lib_id "power:Earth")
+		(at 402.59 454.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "674c288e-0ba4-4d74-8087-4e880a0fb7c3")
+		(property "Reference" "#PWR0395"
+			(at 402.59 461.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 402.59 458.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 402.59 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 402.59 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 402.59 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "450e6365-190d-43fc-88d6-3ea6095d3f5b")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0395")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
 		(at 378.46 210.82 0)
 		(unit 1)
 		(body_style 1)
@@ -75472,7 +77414,7 @@
 		(dnp no)
 		(uuid "680fc13b-f580-4bfa-9f7f-0af0f95ce7cd")
 		(property "Reference" "Q6"
-			(at 404.876 362.712 90)
+			(at 399.542 366.776 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -75482,7 +77424,7 @@
 			)
 		)
 		(property "Value" "SY6288AAAC"
-			(at 405.13 364.49 90)
+			(at 405.13 369.57 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -76841,6 +78783,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 402.59 469.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "6dab5fa3-d6cd-4e93-bb9f-91b711f5065e")
+		(property "Reference" "#PWR0396"
+			(at 402.59 476.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 402.59 473.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 402.59 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 402.59 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 402.59 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6b097177-a5de-4537-b70d-8760be653148")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0396")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Resistors:0402,10kΩ")
 		(at 415.29 372.11 0)
 		(mirror y)
@@ -77280,6 +79301,85 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 321.31 469.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "706a7f8b-3cc1-485b-9715-a5bc20a47e18")
+		(property "Reference" "#PWR0388"
+			(at 321.31 476.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 321.31 473.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 321.31 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 321.31 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 321.31 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ed4ab693-0d66-47b7-9360-02bcf896b8ea")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0388")
 					(unit 1)
 				)
 			)
@@ -77846,6 +79946,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 361.95 469.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7390e17e-e7f2-41cd-a14b-5b86fdce7117")
+		(property "Reference" "#PWR0392"
+			(at 361.95 476.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 361.95 473.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 361.95 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 361.95 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 361.95 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "10cae7dc-22fa-470d-a435-1ecfd8f59f19")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0392")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:+3V3")
 		(at 162.56 287.02 0)
 		(unit 1)
@@ -78014,7 +80193,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0603,0Ω")
-		(at 513.08 372.11 90)
+		(at 532.13 367.03 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -78024,7 +80203,7 @@
 		(dnp no)
 		(uuid "74d68b6c-a22e-4f24-9252-bf09f0321ff2")
 		(property "Reference" "TST-R24"
-			(at 515.112 369.824 90)
+			(at 537.21 369.57 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -78034,7 +80213,7 @@
 			)
 		)
 		(property "Value" "0Ω"
-			(at 513.08 372.11 90)
+			(at 532.13 367.03 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -78044,7 +80223,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0603"
-			(at 513.08 373.888 90)
+			(at 532.13 368.808 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78055,7 +80234,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 513.08 372.11 0)
+			(at 532.13 367.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78066,7 +80245,7 @@
 			)
 		)
 		(property "Description" "100mW Thick Film Resistors 75V ±1% 0Ω 0603 Chip Resistor - Surface Mount ROHS"
-			(at 513.08 372.11 0)
+			(at 532.13 367.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78077,7 +80256,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 513.08 372.11 0)
+			(at 532.13 367.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78458,6 +80637,174 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "C18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 361.95 447.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "75e762fd-459a-4df2-b5b6-214e43ff86a7")
+		(property "Reference" "#FLG19"
+			(at 361.95 445.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 357.886 443.484 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 361.95 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 361.95 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 361.95 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "73a0fdb0-501b-495f-bf7f-3f1ca2076156")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#FLG19")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 321.31 450.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "75f80e0b-7a1b-4850-a05e-24f37eeefd13")
+		(property "Reference" "C112"
+			(at 326.39 449.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 326.39 452.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 321.31 449.072 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 321.31 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 321.31 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 321.31 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "67a6fdd2-29e2-452a-b3a2-bf77cc262b70")
+		)
+		(pin "2"
+			(uuid "990a2d63-67dd-40e4-b812-b32540f4088a")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C112")
 					(unit 1)
 				)
 			)
@@ -78973,7 +81320,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 521.97 313.69 0)
+		(at 532.13 313.69 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -78983,7 +81330,7 @@
 		(dnp no)
 		(uuid "7937757e-a7fb-4613-8973-4280137342c4")
 		(property "Reference" "#PWR0347"
-			(at 521.97 313.69 0)
+			(at 532.13 313.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78994,7 +81341,7 @@
 			)
 		)
 		(property "Value" "Vdrive"
-			(at 521.97 313.69 0)
+			(at 532.13 313.69 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -79004,7 +81351,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 521.97 313.69 0)
+			(at 532.13 313.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -79015,7 +81362,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 521.97 313.69 0)
+			(at 532.13 313.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -79026,7 +81373,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 521.97 313.69 0)
+			(at 532.13 313.69 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -79043,6 +81390,96 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "#PWR0347")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Resistors:0402,10kΩ")
+		(at 328.93 181.61 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7937b8d1-b7ea-4476-9d15-8bb8e6ce6f3e")
+		(property "Reference" "R115"
+			(at 328.93 179.07 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10kΩ"
+			(at 328.93 181.61 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:R_0402"
+			(at 330.708 181.61 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0402WGF1002TCE_C25744.pdf"
+			(at 328.93 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 10kΩ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 328.93 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C25744"
+			(at 328.93 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a221ab65-d64f-469d-9071-b418ff81f70c")
+		)
+		(pin "2"
+			(uuid "8bbf549b-5200-4b56-ab36-8b7b44bdb8bf")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "R115")
 					(unit 1)
 				)
 			)
@@ -79280,6 +81717,85 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "TP132")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 341.63 454.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "7bdacf00-1341-405c-97b0-c23bdb47b98d")
+		(property "Reference" "#PWR0389"
+			(at 341.63 461.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 341.63 458.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 341.63 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 341.63 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 341.63 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d731b049-f91e-4aad-862a-fd9d088ed9c1")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0389")
 					(unit 1)
 				)
 			)
@@ -79907,6 +82423,96 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "#PWR0139")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 402.59 466.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "7e6399bf-ae09-426c-9222-b23a97116642")
+		(property "Reference" "C121"
+			(at 407.67 464.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 407.67 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 402.59 464.312 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 402.59 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 402.59 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 402.59 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b6e6dc90-aa93-44ef-914b-fccd73c244e6")
+		)
+		(pin "2"
+			(uuid "9f295e10-86d8-4908-9623-66dc45ad4189")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C121")
 					(unit 1)
 				)
 			)
@@ -82232,7 +84838,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 407.67 336.55 0)
+		(at 417.83 336.55 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -82242,7 +84848,7 @@
 		(dnp no)
 		(uuid "8aa6e7dd-bf7f-4998-aaf2-d32bcf4e5e68")
 		(property "Reference" "#PWR0355"
-			(at 407.67 336.55 0)
+			(at 417.83 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -82253,7 +84859,7 @@
 			)
 		)
 		(property "Value" "Vdrive"
-			(at 407.67 336.55 0)
+			(at 417.83 336.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -82263,7 +84869,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 407.67 336.55 0)
+			(at 417.83 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -82274,7 +84880,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 407.67 336.55 0)
+			(at 417.83 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -82285,7 +84891,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 407.67 336.55 0)
+			(at 417.83 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -86278,6 +88884,174 @@
 		)
 	)
 	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 341.63 447.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a02bce11-8de2-4e4a-aee0-ccd576ea6d77")
+		(property "Reference" "#FLG18"
+			(at 341.63 445.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 337.566 443.484 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 341.63 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 341.63 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 341.63 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d5c4557e-181c-4836-bb16-75bedb2770d6")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#FLG18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 382.27 450.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a0923c7d-a6e0-4490-b8dd-280bf15fb2ba")
+		(property "Reference" "C118"
+			(at 387.35 449.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 387.35 452.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 382.27 449.072 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 382.27 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 382.27 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 382.27 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f4a49392-8bf9-464e-9d24-4708b31b978e")
+		)
+		(pin "2"
+			(uuid "7ffa355b-8040-4879-a27b-499fa3b0e7e0")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C118")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:Earth")
 		(at 81.28 246.38 0)
 		(unit 1)
@@ -86707,6 +89481,96 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 422.91 450.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a407505a-1099-405d-903d-c408df6724b8")
+		(property "Reference" "C122"
+			(at 427.99 449.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 427.99 452.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 422.91 449.072 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 422.91 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 422.91 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 422.91 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "540f0939-ba06-47c9-b631-a2c495abc234")
+		)
+		(pin "2"
+			(uuid "60c7a4cc-8ca1-4f81-8f7a-e80859ff8749")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C122")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Resistors:0402,1MΩ")
 		(at 271.78 63.5 90)
 		(unit 1)
@@ -86798,7 +89662,7 @@
 	)
 	(symbol
 		(lib_id "power:Earth")
-		(at 396.24 360.68 270)
+		(at 405.13 383.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -86809,7 +89673,7 @@
 		(fields_autoplaced yes)
 		(uuid "a4c59178-43aa-469e-84a8-b6f31663094d")
 		(property "Reference" "#PWR0168"
-			(at 392.43 360.68 0)
+			(at 405.13 387.35 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -86820,7 +89684,8 @@
 			)
 		)
 		(property "Value" "COM"
-			(at 400.05 360.6799 90)
+			(at 407.67 384.8099 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -86831,7 +89696,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 396.24 360.68 0)
+			(at 405.13 383.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -86842,7 +89707,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 396.24 360.68 0)
+			(at 405.13 383.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -86853,7 +89718,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 396.24 360.68 0)
+			(at 405.13 383.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -89502,7 +92367,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 528.32 367.03 0)
+		(at 538.48 367.03 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -89512,7 +92377,7 @@
 		(dnp no)
 		(uuid "afb96a51-8485-4d57-926e-95201410170f")
 		(property "Reference" "#PWR0351"
-			(at 528.32 367.03 0)
+			(at 538.48 367.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -89523,7 +92388,7 @@
 			)
 		)
 		(property "Value" "Vdrive"
-			(at 528.32 367.03 0)
+			(at 538.48 367.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -89533,7 +92398,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 528.32 367.03 0)
+			(at 538.48 367.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -89544,7 +92409,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 528.32 367.03 0)
+			(at 538.48 367.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -89555,7 +92420,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 528.32 367.03 0)
+			(at 538.48 367.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -92962,7 +95827,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0402,100kΩ")
-		(at 396.24 372.11 0)
+		(at 405.13 379.73 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -92973,18 +95838,18 @@
 		(fields_autoplaced yes)
 		(uuid "bbd189ff-ffb5-4156-9d9d-a2c34706180f")
 		(property "Reference" "R8"
-			(at 398.78 372.1099 0)
+			(at 407.67 379.7299 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
+				(justify right)
 			)
 		)
 		(property "Value" "100kΩ"
-			(at 396.24 372.11 90)
+			(at 405.13 379.73 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -92994,7 +95859,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0402"
-			(at 394.462 372.11 90)
+			(at 406.908 379.73 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93005,7 +95870,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0402WGF1005TCE_C26082.pdf"
-			(at 396.24 372.11 0)
+			(at 405.13 379.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93016,7 +95881,7 @@
 			)
 		)
 		(property "Description" "62.5mW Thick Film Resistors 50V ±1% ±200ppm/°C 10MΩ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 396.24 372.11 0)
+			(at 405.13 379.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93027,7 +95892,7 @@
 			)
 		)
 		(property "LCSC" "C25741"
-			(at 396.24 372.11 0)
+			(at 405.13 379.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93551,7 +96416,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0603,0Ω")
-		(at 396.24 312.42 180)
+		(at 411.48 311.15 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -93561,7 +96426,7 @@
 		(dnp no)
 		(uuid "bd6c89c3-339f-439c-bf24-0eb35981d181")
 		(property "Reference" "TST-R32"
-			(at 393.7 312.42 90)
+			(at 416.56 313.69 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -93571,7 +96436,7 @@
 			)
 		)
 		(property "Value" "0Ω"
-			(at 396.24 312.42 90)
+			(at 411.48 311.15 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -93581,7 +96446,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0603"
-			(at 398.018 312.42 90)
+			(at 413.258 311.15 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93592,7 +96457,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 396.24 312.42 0)
+			(at 411.48 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93603,7 +96468,7 @@
 			)
 		)
 		(property "Description" "100mW Thick Film Resistors 75V ±1% 0Ω 0603 Chip Resistor - Surface Mount ROHS"
-			(at 396.24 312.42 0)
+			(at 411.48 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93614,7 +96479,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 396.24 312.42 0)
+			(at 411.48 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93814,7 +96679,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 407.67 311.15 0)
+		(at 417.83 311.15 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -93824,7 +96689,7 @@
 		(dnp no)
 		(uuid "c0b3ced6-e034-4e57-a75f-0c6a9f935e0d")
 		(property "Reference" "#PWR0357"
-			(at 407.67 311.15 0)
+			(at 417.83 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93835,7 +96700,7 @@
 			)
 		)
 		(property "Value" "Vdrive"
-			(at 407.67 311.15 0)
+			(at 417.83 311.15 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -93845,7 +96710,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 407.67 311.15 0)
+			(at 417.83 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93856,7 +96721,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 407.67 311.15 0)
+			(at 417.83 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -93867,7 +96732,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 407.67 311.15 0)
+			(at 417.83 311.15 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -94053,6 +96918,85 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "#PWR0177")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 361.95 454.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c0ff60b1-fe85-4892-bfd6-58ca0665cc30")
+		(property "Reference" "#PWR0391"
+			(at 361.95 461.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 361.95 458.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 361.95 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 361.95 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 361.95 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7643fcff-7572-4485-923e-5c16fcb1c31a")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0391")
 					(unit 1)
 				)
 			)
@@ -95279,6 +98223,162 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 382.27 469.9 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "c6defd53-5ed7-4377-82b2-ad114746844a")
+		(property "Reference" "#PWR0394"
+			(at 382.27 476.25 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 382.27 473.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 382.27 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 382.27 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 382.27 469.9 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2f2a8391-af98-4da4-9d0b-5f908816beb9")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0394")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:+3V3")
+		(at 325.12 181.61 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "c733ec37-eb07-4b91-aed1-7d1d3d0f3cba")
+		(property "Reference" "#PWR384"
+			(at 328.93 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "+3V3"
+			(at 325.12 177.165 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 325.12 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 325.12 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"+3V3\""
+			(at 325.12 181.61 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "08748658-164a-4f9c-bcc1-26e4cd125d04")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR384")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Project:SY6288")
 		(at 519.43 347.98 270)
 		(mirror x)
@@ -95391,7 +98491,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 521.97 340.36 0)
+		(at 532.13 340.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -95401,7 +98501,7 @@
 		(dnp no)
 		(uuid "c7829ed7-68ae-4b87-b82b-1ca84bc8a0c9")
 		(property "Reference" "#PWR0349"
-			(at 521.97 340.36 0)
+			(at 532.13 340.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -95412,7 +98512,7 @@
 			)
 		)
 		(property "Value" "Vdrive"
-			(at 521.97 340.36 0)
+			(at 532.13 340.36 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -95422,7 +98522,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 521.97 340.36 0)
+			(at 532.13 340.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -95433,7 +98533,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 521.97 340.36 0)
+			(at 532.13 340.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -95444,7 +98544,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 521.97 340.36 0)
+			(at 532.13 340.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -97231,6 +100331,96 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 402.59 450.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cf45a740-f9f4-46c4-b3f3-11c292d768fd")
+		(property "Reference" "C120"
+			(at 407.67 449.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 407.67 452.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 402.59 449.072 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 402.59 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 402.59 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 402.59 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9fcc628c-cab5-4ed4-b336-a0d5b5dafd03")
+		)
+		(pin "2"
+			(uuid "1f8c7028-28af-4e6e-b382-ad8d266c1f74")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C120")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:Earth")
 		(at 533.4 347.98 0)
 		(unit 1)
@@ -97304,6 +100494,84 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "#PWR0126")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:PWR_FLAG")
+		(at 422.91 447.04 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "cfcea0db-95c1-4153-a22c-bb1c426f96a4")
+		(property "Reference" "#FLG22"
+			(at 422.91 445.135 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 418.846 443.484 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 422.91 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 422.91 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 422.91 447.04 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d6df5a5a-1adf-4a07-8b97-f0f9a49841ac")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#FLG22")
 					(unit 1)
 				)
 			)
@@ -97721,6 +100989,96 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "R18")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 341.63 450.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d1787c9c-79bf-47c9-9527-6af9d22d3b42")
+		(property "Reference" "C114"
+			(at 346.71 449.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 346.71 452.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 341.63 449.072 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 341.63 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 341.63 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 341.63 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "2ae7c666-7c0f-4743-b68c-d0e931317daa")
+		)
+		(pin "2"
+			(uuid "9c419b10-909f-41e2-ae6d-153082dae817")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C114")
 					(unit 1)
 				)
 			)
@@ -98711,6 +102069,96 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "C13")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 300.99 450.85 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d510951f-07b2-4373-99b7-8e7a17a5688c")
+		(property "Reference" "C110"
+			(at 306.07 449.58 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 306.07 452.12 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 300.99 449.072 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 300.99 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 300.99 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 300.99 450.85 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "1208c1f4-f42f-4f93-a74f-ea542321797d")
+		)
+		(pin "2"
+			(uuid "4ed8b969-0961-4e73-add6-87ba19530ae9")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C110")
 					(unit 1)
 				)
 			)
@@ -99726,6 +103174,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 382.27 454.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "d97a3a22-0687-4d20-adda-a7c622ea6d31")
+		(property "Reference" "#PWR0393"
+			(at 382.27 461.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 382.27 458.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 382.27 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 382.27 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 382.27 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "40785925-4212-4aca-a590-6b3f9f800eb6")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0393")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Resistors:0603,0Ω")
 		(at 438.15 194.31 90)
 		(unit 1)
@@ -100160,6 +103687,96 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCPCB-Capacitors:0402,1uF")
+		(at 361.95 466.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dc504533-8abd-45b5-bd5a-866d38c972e7")
+		(property "Reference" "C117"
+			(at 367.03 464.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1uF"
+			(at 367.03 467.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:C_0402"
+			(at 361.95 464.312 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_Samsung-Electro-Mechanics-CL05A105KA5NQNC_C52923.pdf"
+			(at 361.95 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "25V 1uF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS"
+			(at 361.95 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C52923"
+			(at 361.95 466.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "eaa0d299-b2eb-4b82-b7f5-38ee6aadb433")
+		)
+		(pin "2"
+			(uuid "dda8c040-09f6-4f3a-a648-cc0f8eeca7f2")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "C117")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Capacitors:0402,2.2uF")
 		(at 200.66 394.97 90)
 		(unit 1)
@@ -100421,7 +104038,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0603,0Ω")
-		(at 396.24 337.82 180)
+		(at 411.48 336.55 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -100431,7 +104048,7 @@
 		(dnp no)
 		(uuid "ddae5cd0-f3a4-4f2c-9f93-dc739a3bfe9f")
 		(property "Reference" "TST-R31"
-			(at 393.7 337.82 90)
+			(at 416.56 339.09 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -100441,7 +104058,7 @@
 			)
 		)
 		(property "Value" "0Ω"
-			(at 396.24 337.82 90)
+			(at 411.48 336.55 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -100451,7 +104068,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0603"
-			(at 398.018 337.82 90)
+			(at 413.258 336.55 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -100462,7 +104079,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 396.24 337.82 0)
+			(at 411.48 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -100473,7 +104090,7 @@
 			)
 		)
 		(property "Description" "100mW Thick Film Resistors 75V ±1% 0Ω 0603 Chip Resistor - Surface Mount ROHS"
-			(at 396.24 337.82 0)
+			(at 411.48 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -100484,7 +104101,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 396.24 337.82 0)
+			(at 411.48 336.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -101627,7 +105244,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0603,0Ω")
-		(at 510.54 341.63 180)
+		(at 525.78 340.36 90)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -101637,7 +105254,7 @@
 		(dnp no)
 		(uuid "e3f4da61-788e-434a-a528-f5dc562f1029")
 		(property "Reference" "TST-R23"
-			(at 508 341.63 90)
+			(at 530.86 342.9 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -101647,7 +105264,7 @@
 			)
 		)
 		(property "Value" "0Ω"
-			(at 510.54 341.63 90)
+			(at 525.78 340.36 90)
 			(show_name no)
 			(do_not_autoplace yes)
 			(effects
@@ -101657,7 +105274,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0603"
-			(at 512.318 341.63 90)
+			(at 527.558 340.36 90)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -101668,7 +105285,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0603WAF0000T5E_C21189.pdf"
-			(at 510.54 341.63 0)
+			(at 525.78 340.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -101679,7 +105296,7 @@
 			)
 		)
 		(property "Description" "100mW Thick Film Resistors 75V ±1% 0Ω 0603 Chip Resistor - Surface Mount ROHS"
-			(at 510.54 341.63 0)
+			(at 525.78 340.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -101690,7 +105307,7 @@
 			)
 		)
 		(property "LCSC" "C21189"
-			(at 510.54 341.63 0)
+			(at 525.78 340.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -105281,6 +108898,85 @@
 		)
 	)
 	(symbol
+		(lib_id "power:Earth")
+		(at 300.99 454.66 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "f3532eb3-3224-412f-b9a1-6c75e78ab2c7")
+		(property "Reference" "#PWR0385"
+			(at 300.99 461.01 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 300.99 458.47 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 300.99 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 300.99 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 300.99 454.66 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "068929a8-f5a8-4a5a-ae46-e0447945d88a")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0385")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Extended:PJ-316C-6A_SMD_3.5mm_Audio_Connectors_(Headphones)_C707223")
 		(at 532.13 209.55 0)
 		(mirror y)
@@ -107113,6 +110809,96 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCPCB-Resistors:0402,0Ω")
+		(at 207.01 318.77 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "fa295f20-c9b9-43d2-9072-58a8a39c3850")
+		(property "Reference" "R113"
+			(at 207.01 316.23 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0Ω"
+			(at 207.01 321.31 0)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:R_0402"
+			(at 207.01 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF0000TCE_C17168.pdf"
+			(at 207.01 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "62.5mW Thick Film Resistors 50V ±800ppm/°C ±1% 0Ω 0402 Chip Resistor - Surface Mount ROHS"
+			(at 207.01 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C17168"
+			(at 207.01 318.77 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "ec2aed92-eed0-4f6d-89ed-34aac2676bce")
+		)
+		(pin "2"
+			(uuid "031aff5a-a935-4a05-948e-a16b53323cb9")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "R113")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "power:Earth")
 		(at 196.85 394.97 270)
 		(unit 1)
@@ -107285,7 +111071,7 @@
 	)
 	(symbol
 		(lib_id "power:VBUS")
-		(at 455.93 351.79 0)
+		(at 466.09 351.79 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -107295,7 +111081,7 @@
 		(dnp no)
 		(uuid "fb3706c5-98e1-428a-9e17-4d3fea96a447")
 		(property "Reference" "#PWR0359"
-			(at 455.93 351.79 0)
+			(at 466.09 351.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -107306,7 +111092,7 @@
 			)
 		)
 		(property "Value" "Vdrive"
-			(at 455.93 351.79 0)
+			(at 466.09 351.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -107316,7 +111102,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 455.93 351.79 0)
+			(at 466.09 351.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -107327,7 +111113,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 455.93 351.79 0)
+			(at 466.09 351.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -107338,7 +111124,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"VBUS\""
-			(at 455.93 351.79 0)
+			(at 466.09 351.79 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -107650,7 +111436,7 @@
 	)
 	(symbol
 		(lib_id "power:Earth")
-		(at 402.59 363.22 0)
+		(at 402.59 363.22 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -108446,433 +112232,6 @@
 				)
 			)
 		)
-	)
-	(symbol
-		(lib_id "JLCPCB-Resistors:0402,0Ω")
-		(at 207.01 318.77 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "fa295f20-c9b9-43d2-9072-58a8a39c3850")
-		(property "Reference" "R113"
-			(at 207.01 316.23 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0Ω"
-			(at 207.01 321.31 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "JLCPCB:R_0402"
-			(at 207.01 318.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF0000TCE_C17168.pdf"
-			(at 207.01 318.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "62.5mW Thick Film Resistors 50V ±800ppm/°C ±1% 0Ω 0402 Chip Resistor - Surface Mount ROHS"
-			(at 207.01 318.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C17168"
-			(at 207.01 318.77 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ec2aed92-eed0-4f6d-89ed-34aac2676bce")
-		)
-		(pin "2"
-			(uuid "031aff5a-a935-4a05-948e-a16b53323cb9")
-		)
-		(instances
-			(project "ESP32S3_Audio_Cam_POE"
-				(path "/c5870406-763b-471e-b639-251ff1f3739e"
-					(reference "R113")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "JLCPCB-Resistors:0402,0Ω")
-		(at 212.09 328.93 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "461c3603-2ce2-491e-a65a-46dccef78bf7")
-		(property "Reference" "R114"
-			(at 212.09 326.39 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "0Ω"
-			(at 212.09 331.47 0)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "JLCPCB:R_0402"
-			(at 212.09 328.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010216_UNI-ROYAL-Uniroyal-Elec-0402WGF0000TCE_C17168.pdf"
-			(at 212.09 328.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "62.5mW Thick Film Resistors 50V ±800ppm/°C ±1% 0Ω 0402 Chip Resistor - Surface Mount ROHS"
-			(at 212.09 328.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C17168"
-			(at 212.09 328.93 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "580e27db-6c2f-4692-813b-8e84d5f3280d")
-		)
-		(pin "2"
-			(uuid "a3066d22-4aa4-4f8b-80b1-d1bbd12c5608")
-		)
-		(instances
-			(project "ESP32S3_Audio_Cam_POE"
-				(path "/c5870406-763b-471e-b639-251ff1f3739e"
-					(reference "R114")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "W_BR_P"
-		(at 416.56 83.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1e32491c-d98a-45b9-a0b0-0af39fbeccbe")
-	)
-	(label "W_BR_N"
-		(at 401.32 83.82 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "d3e92266-84cc-4e93-8628-053234e0b5e5")
-	)
-	(label "W_TERM"
-		(at 516.89 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "7ce65db1-9cc1-42e9-b9f1-d70bdfbb8c78")
-	)
-	(label "W_TERM2"
-		(at 532.13 63.5 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c198813c-2766-4eab-913c-8c3f72727e51")
-	)
-	(label "W_TAP12"
-		(at 387.35 43.18 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "202fa6e3-f501-4a9b-a437-646795470b40")
-	)
-	(label "W_TAP13"
-		(at 387.35 48.26 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "e7a30f4e-bb0d-4934-b45b-51b2db789052")
-	)
-	(symbol
-		(lib_id "JLCPCB-Resistors:0402,10kΩ")
-		(at 328.93 181.61 90)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "7937b8d1-b7ea-4476-9d15-8bb8e6ce6f3e")
-		(property "Reference" "R115"
-			(at 328.93 179.07 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10kΩ"
-			(at 328.93 181.61 90)
-			(show_name no)
-			(do_not_autoplace yes)
-			(effects
-				(font
-					(size 0.8 0.8)
-				)
-			)
-		)
-		(property "Footprint" "JLCPCB:R_0402"
-			(at 330.708 181.61 90)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2411221126_UNI-ROYAL-Uniroyal-Elec-0402WGF1002TCE_C25744.pdf"
-			(at 328.93 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 10kΩ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 328.93 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25744"
-			(at 328.93 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "a221ab65-d64f-469d-9071-b418ff81f70c")
-		)
-		(pin "2"
-			(uuid "8bbf549b-5200-4b56-ab36-8b7b44bdb8bf")
-		)
-		(instances
-			(project "ESP32S3_Audio_Cam_POE"
-				(path "/c5870406-763b-471e-b639-251ff1f3739e"
-					(reference "R115")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:+3V3")
-		(at 325.12 181.61 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c733ec37-eb07-4b91-aed1-7d1d3d0f3cba")
-		(property "Reference" "#PWR384"
-			(at 328.93 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 325.12 177.165 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 325.12 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 325.12 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 325.12 181.61 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "08748658-164a-4f9c-bcc1-26e4cd125d04")
-		)
-		(instances
-			(project "ESP32S3_Audio_Cam_POE"
-				(path "/c5870406-763b-471e-b639-251ff1f3739e"
-					(reference "#PWR384")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(label "LORA_CS"
-		(at 334.01 181.61 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c03be41d-f3e1-4333-8789-18d2ed7268cf")
-	)
-	(wire
-		(pts
-			(xy 332.74 181.61) (xy 334.01 181.61)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1445cad5-a573-4184-867f-36cd80c1f8ed")
 	)
 	(sheet_instances
 		(path "/"
