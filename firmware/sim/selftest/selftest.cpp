@@ -2925,7 +2925,7 @@ static void testLora() {
     run(400);
     // The made-up messages above used very high counters; the real office unit's counter is far below them.
     for (auto* u : {&stand, &room, &mob}) u->ic->command("lora forget");
-    CHECK(mob.kv["lora_freq"].empty() && mob.kv["office"] == "104 105 110" && mob.ic->lora().config().sf == 9, "no radio message changed a setting");
+    CHECK(mob.kv["lora_freq"] == ofc.kv["lora_freq"] && mob.kv["office"] == "104 105 110" && mob.ic->lora().config().sf == 9, "no radio message changed a setting");
 
     // ---- a call for help ----
     const int helpBefore = rOfc.count(key, Type::Help);
@@ -2970,8 +2970,130 @@ static void testLora() {
     g_clock0 = clock0;
 }
 
+// The building's radio (repeater): one at a time, from the office's list; a cut-off room's call by radio.
+static void testLoraRepeater() {
+    using lora::Type;
+    printf("LoRa: the building's radio (repeater), its backups, and calls by radio from a cut-off room\n");
+    auto has = [](FakeUnit& u, const char* text) {
+        for (const auto& e : u.ic->events())
+            if (e.text.find(text) != std::string::npos) return true;
+        return false;
+    };
+    const int64_t clock0 = g_clock0;
+    g_clock0 = 1795451390;
+    const std::string key = "school-network-key-1";
+    Bus bus;
+    Air air;
+    FakeRadio rO(&air), rA(&air), rB(&air), rC(&air), rD(&air);
+    g_radio = &rO;
+    FakeUnit ofc(&bus, {104, 0}, 120);
+    g_radio = &rA;
+    FakeUnit a(&bus, {210, 0}, 130);  // first on the list: high up by an outside wall
+    g_radio = &rB;
+    FakeUnit b(&bus, {112, 0}, 140);  // the backup
+    g_radio = &rC;
+    FakeUnit c(&bus, {101, 0}, 150);
+    g_radio = &rD;
+    FakeUnit d(&bus, {102, 0}, 160);  // a classroom that will be cut off from the network
+    g_radio = nullptr;
+    std::vector<FakeUnit*> all = {&ofc, &a, &b, &c, &d};
+    auto run = [&](int frames) {
+        for (int k = 0; k < frames; k++)
+            for (auto* u : all) u->step();
+    };
+    for (auto* u : all) {
+        u->ic->command("netkey " + key);
+        u->ic->command("office 104");
+        u->ic->command("feature lockdown on");
+        u->ic->command("feature reason on");
+        u->ic->command("lora on");
+    }
+    run(600);
+    CHECK(c.ic->command("lora repeater 210 112").find("office unit") != std::string::npos && c.ic->command("lora freq 920").find("office unit") != std::string::npos,
+          "the repeater list and the frequency are set on an office unit only");
+    CHECK(ofc.ic->command("lora repeater 210 112 999 0").find("usage") != std::string::npos, "a bad room number is refused");
+    CHECK(ofc.ic->command("lora repeater 210 112").find("repeater list: 210 112") != std::string::npos, "lora repeater 210 112 on the office unit");
+    run(1500);
+    CHECK(c.kv["lorarep"] == "210 112" && d.kv["lorarep"] == "210 112", "the office sends the list to every unit with the other school settings");
+    CHECK(a.ic->loraRepeater() && !b.ic->loraRepeater() && !ofc.ic->loraRepeater() && !c.ic->loraRepeater() && ofc.ic->loraRepeaterRoom() == 210 && d.ic->loraRepeaterRoom() == 210,
+          "room 210, first on the list, is the building's radio; every unit knows it");
+    const size_t o0 = rO.sentLog.size();
+    const int s0 = rA.count(key, Type::Status);
+    run(6000);  // two minutes
+    CHECK(rO.sentLog.size() == o0 && rA.count(key, Type::Status) >= s0 + 2 && c.ic->command("lora").find("the building's radio is room 210") != std::string::npos &&
+              a.ic->command("lora").find("THE BUILDING'S RADIO") != std::string::npos,
+          "only the building's radio sends: a heartbeat every minute (%d); the office unit's radio is quiet", rA.count(key, Type::Status) - s0);
+
+    // ---- its radio fails: the next on the list takes over ----
+    a.ic->command("lora off");
+    run(500);
+    CHECK(!a.ic->loraRepeater() && b.ic->loraRepeater() && has(b, "room 112 is now the building's radio") && ofc.ic->loraRepeaterRoom() == 112,
+          "room 210's radio is off: within 10 s room 112 is the building's radio");
+
+    // ---- a classroom cut off from the network calls for help by radio ----
+    d.eth = false;
+    run(700);
+    d.ic->command("callofc help");
+    run(300);
+    {
+        bool byRadio = false;
+        for (const auto& w : ofc.ic->callQueue()) byRadio = byRadio || (w.room == 102 && w.byRadio && w.urgent);
+        CHECK(byRadio && ofc.ic->officeAlert() == 102 && has(ofc, "room 102: CALL FOR HELP BY RADIO") && has(b, "radio, room 102: NO NETWORK LINK here; CALLING FOR HELP"),
+              "the call reaches the office through the building's radio: on the list as a call by radio, and the office unit rings");
+    }
+    CHECK(has(d, "room 112, the building's radio, has this unit's message") && d.ic->command("lora").find("the building's radio has it") != std::string::npos,
+          "the cut-off room hears that the building's radio has its call");
+    run(9000);  // three minutes: the room repeats it, the building's radio keeps it on the list
+    {
+        bool still = false;
+        for (const auto& w : c.ic->callQueue()) still = still || (w.room == 102 && w.byRadio);
+        CHECK(still && rD.count(key, Type::Room) <= 8, "three minutes later the call is still on every list (the room repeats it once a minute: %d messages)", rD.count(key, Type::Room));
+    }
+    ofc.ic->command("send 102 callofc off", CmdSource::Web);  // "Help is on the way: close this call"
+    run(400);
+    CHECK(!d.ic->callingOffice() && has(d, "the office closed this room's call (heard by radio)") && ofc.ic->callQueue().empty() && c.ic->callQueue().empty(),
+          "the office closes the call: the building's radio tells the room, and the call leaves every list");
+    run(1500);
+    CHECK(ofc.ic->callQueue().empty() && ofc.ic->officeAlert() == 0, "... and it does not come back");
+
+    // ---- the red button in the cut-off room ----
+    d.held = uint8_t(1u << kBtnRed);
+    run(5);
+    d.held = 0;
+    run(300);
+    CHECK(ofc.ic->emergency() == Intercom::Emergency::Lockdown && c.ic->emergency() == Intercom::Emergency::Lockdown && a.ic->emergency() == Intercom::Emergency::Lockdown &&
+              has(b, "the red button in room 102, heard by radio"),
+          "its red button reaches every unit by radio and the building's radio: lockdown everywhere");
+    ofc.ic->command("emergency clear all", CmdSource::Web);
+    d.ic->command("emergency clear");
+    run(600);
+    CHECK(ofc.ic->emergency() == Intercom::Emergency::None && b.ic->emergency() == Intercom::Emergency::None, "the office ends it as always");
+
+    // ---- the best one is back, then cut off from the network: it stays the building's radio ----
+    a.ic->command("lora on");
+    run(500);
+    CHECK(a.ic->loraRepeater() && !b.ic->loraRepeater(), "room 210's radio is back: it is the building's radio again, room 112 steps back");
+    a.eth = false;
+    run(3000);
+    CHECK(a.ic->loraRepeater() && !b.ic->loraRepeater() && b.ic->loraRepeaterRoom() == 210 && rA.count(key, Type::Status) > 0,
+          "room 210 loses its network link but its radio still works: it stays the building's radio (heard on the air), nobody else starts");
+
+    // ---- the whole network is down and room 210 is gone: the backup takes over by radio ----
+    a.ic->command("lora off");
+    for (auto* u : all) u->eth = false;
+    run(2000);
+    CHECK(!b.ic->loraRepeater() && !c.ic->loraRepeater(), "nobody takes over at once");
+    run(12000);  // four minutes
+    CHECK(b.ic->loraRepeater() && has(b, "chosen by radio") && !c.ic->loraRepeater() && !ofc.ic->loraRepeater() && !d.ic->loraRepeater(),
+          "after a few minutes without a heartbeat, room 112 (next on the list) takes over by radio; nobody else does");
+    run(30000);  // ten more minutes
+    CHECK(b.ic->loraRepeater() && !c.ic->loraRepeater() && !ofc.ic->loraRepeater() && !d.ic->loraRepeater() && rB.overlap == 0, "ten minutes on, still only one building's radio");
+    g_clock0 = clock0;
+}
+
 int main() {
     testLora();
+    testLoraRepeater();
     testBootLightTest();
     testTuning();
     testAutoTune();

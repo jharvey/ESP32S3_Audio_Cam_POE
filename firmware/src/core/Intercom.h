@@ -190,7 +190,8 @@ public:
     };
     bool feature(Feature f) const { return (features_ & f) != 0; }
     uint8_t features() const { return features_; }
-    uint8_t statusFlags2() const { return uint8_t((dnd() ? kStatus2Dnd : 0) | (silentHelp() ? kStatus2Silent : 0) | (emergMine_ ? kStatus2Red : 0)); }
+    uint8_t statusFlags2() const { return uint8_t((dnd() ? kStatus2Dnd : 0) | (silentHelp() ? kStatus2Silent : 0) | (emergMine_ ? kStatus2Red : 0) |
+                                                          (lora_.on() && lora_.fitted() ? kStatus2Lora : 0)); }
     uint16_t officeRoom() const { return office_; }
     uint16_t officeStandIn() const { return office2_; }
     // The office units in order (up to 4): the first one that is online and has the current settings acts as the office.
@@ -248,6 +249,8 @@ public:
         uint16_t room;
         bool urgent, silent;
         uint32_t since;
+        bool byRadio = false;   // heard by radio: the room has no network link (see IntercomLora.cpp)
+        uint32_t radioAt = 0;   // ... last heard; taken off the list after 3 minutes without
     };
     std::vector<Waiting> callQueue() const;  // rooms waiting for the office: silent help first, then help, then longest wait
     struct Zone {
@@ -258,7 +261,10 @@ public:
     bool inZone(uint16_t zone, uint16_t room) const;
     // LoRa side channel (draft, LoraLink.h): alarms by radio for a person outside. Off until "lora on".
     const LoraLink& lora() const { return lora_; }
-    bool emergencyByRadio() const { return emergByRadio_; }  // the emergency shown here was heard by radio (no network link)
+    bool emergencyByRadio() const { return emergByRadio_; }
+    // The building's radio (LoRa repeater): one unit at a time, chosen from the office's list ("lora repeater").
+    bool loraRepeater() const { return loraRepeater_; }
+    uint16_t loraRepeaterRoom() const { return loraRepRoom_; }  // the emergency shown here was heard by radio (no network link)
     // Talkers heard since start, for tests: (unit key, frames played).
     const std::vector<std::pair<uint32_t, uint32_t>>& heard() const { return heard_; }
 
@@ -305,6 +311,28 @@ private:
     LoraLink lora_;
     bool emergByRadio_ = false;
     uint32_t loraLinkAt_ = 0;  // the network link came back at this frame while a radio alarm was shown
+    std::vector<uint16_t> loraRep_;  // the repeater list, best first (school setting "lorarep")
+    bool loraRepeater_ = false;      // this unit is the building's radio now
+    uint16_t loraRepRoom_ = 0;       // the building's radio, as far as this unit knows
+    uint32_t loraOnNetAt_ = 0;       // this unit last had a network link (a cut-off unit waits before it takes over)
+    uint16_t loraRedRoom_ = 0;       // the lockdown here was started by a cut-off room's red button, heard by radio
+    struct RadioCall {
+        uint16_t room;
+        uint8_t flags;
+        uint32_t sentAt, closedAt, answeredAt;
+    };
+    std::vector<RadioCall> radioCalls_;  // the building's radio: cut-off rooms it heard, passed on to the network
+    bool loraCutOff() const;
+    bool loraSender() const;
+    void loadLoraRep();
+    unsigned loraRank(uint16_t room) const;
+    void loraElect();
+    std::string loraCommand(const std::vector<std::string>& a);
+    std::string loraRepText() const;
+    void loraHeardRoom(uint16_t room, uint8_t flags);
+    void applyRadioCall(uint16_t room, uint8_t flags);
+    void closeRadioCall(uint16_t room);
+    void ringForCall(uint16_t room);
     LoraLink::State loraState() const;
     std::vector<lora::PeopleEntry> loraPeople() const;
     void loraTick();

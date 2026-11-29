@@ -48,7 +48,7 @@ constexpr uint32_t kEvacuateSoundFrames = 5 * 60 * 50;   // ... or 5 min (evacua
 constexpr uint32_t kEmergencyRgb = 0xC00000;
 const char* const kEmergencyNames[] = {"clear", "lockdown", "evacuate", "shelter"};
 // R3.2
-const char* const kSchoolKeys[] = {"features", "office", "zones", "quiet", "sched", "selfcheck", "conwatch", "ntp", "officeuid"};  // the same on every unit
+const char* const kSchoolKeys[] = {"features", "office", "zones", "quiet", "sched", "selfcheck", "conwatch", "ntp", "officeuid", "lorarep", "lora_freq", "lora_sf"};  // the same on every unit
 const char kSyncSep = '\x1f';
 constexpr size_t kSiteMax = 200000, kSitePiece = 420;
 uint16_t hash16(const std::string& t) {
@@ -107,6 +107,7 @@ const char* kHelp =
     "  lora freq|sf|power N radio settings: MHz 903-927 (915), spreading factor 7-12 (9), power 2-17 dBm (17)\n"
     "  lora test|people     send one test message / the people list now\n"
     "  lora query|heard     a unit outside: ask the office for the people list / show the last one heard\n"
+    "  lora repeater [ROOMS|off]  the building's radio: the first of these rooms that is online (any unit with a radio after them)\n"
     "  help                 this list\n"
     "  get [key]            show tuning parameters\n"
     "  set key value ...    change parameters now (not saved)\n"
@@ -616,6 +617,8 @@ std::string Intercom::syncCommand(const std::vector<std::string>& a, const std::
     }
     loadFeatures();
     loadSelfCheck();
+    loadLoraRep();
+    lora_.reload();
     syncHash_ = schoolHash();
     if (rev) {
         setSyncRev(rev);
@@ -725,6 +728,7 @@ void Intercom::begin() {
     logf("unit %s, ip %s, group %u, id %08lx, aec %s, %s tuning: %s", u, ip, unsigned(group()), (unsigned long)opt_.unitUid,
          aec_.name(), saved.empty() ? "default" : "saved", params_.toString().c_str());
     lora_.begin(hal_.store, hal_.lora, opt_.unitUid ^ unit_.room, [this] { return loraPeople(); });
+    loadLoraRep();
 }
 
 void Intercom::applyParams() {
@@ -1058,6 +1062,15 @@ std::string Intercom::command(const std::string& line, CmdSource src) {
         if (a.size() < 3) return "usage: send <all|room> <command ...>";
         std::string cmd;
         for (size_t i = 2; i < a.size(); i++) cmd += (i > 2 ? " " : "") + a[i];
+        if (cmd == "callofc off") {  // the office page closes a call: a room cut off from the network is told by radio
+            const int r = std::atoi(a[1].c_str());
+            for (const Waiting& w : waiting_)
+                if (w.room == r && w.byRadio) {
+                    sendSigned("all", "radiocall " + a[1] + " closed");
+                    closeRadioCall(uint16_t(r));
+                    break;
+                }
+        }
         return sendSigned(a[1], cmd);
     }
     if (c == "shutter") {  // closed | open | flag | auto: move the camera shutter by hand (to set it up); "auto" gives it back
@@ -1302,7 +1315,16 @@ std::string Intercom::command(const std::string& line, CmdSource src) {
     }
     if (c == "sync" || c == "syncrev") return syncCommand(a, line);
     if (c == "siteget") return siteGet(a);
-    if (c == "lora") return lora_.command(a, loraState());  // LoRa side channel (IntercomLora.cpp)
+    if (c == "lora") return loraCommand(a);  // LoRa side channel (IntercomLora.cpp)
+    if (c == "radiocall") {  // from the building's radio, over the network: a cut-off room's call, heard by radio
+        if (src == CmdSource::Web) return "radiocall comes from the building's radio";
+        const int room = a.size() == 3 ? std::atoi(a[1].c_str()) : 0;
+        const int f = a.size() == 3 ? std::atoi(a[2].c_str()) : -1;
+        if (room < 1 || room > 999 || (a[2] != "closed" && (f < 0 || f > 15))) return "usage: radiocall ROOM FLAGS|closed";
+        if (a[2] == "closed") closeRadioCall(uint16_t(room));
+        else applyRadioCall(uint16_t(room), uint8_t(f));
+        return "ok";
+    }
     if (c == "radar") {  // what the people sensor sees right now
         const RadarState r = radar();
         const std::string pin = !radarOutAt_ ? std::string() : std::string("; OUT pin ") + (radarOutHigh_ ? "high" : "low") + (radarOutLow_ ? "" : " (never low yet: not taken as a sensor)");
@@ -1743,18 +1765,13 @@ void Intercom::receive() {
                 while (w < waiting_.size() && waiting_[w].room != s.from.room) w++;
                 if (wants && w == waiting_.size() && waiting_.size() < 64) {
                     waiting_.push_back(Waiting{s.from.room, false, false, frame_});
-                    // The office's units (the office unit, its stand-in, and units sharing the office's room) call for attention.
-                    if (office_ && (iAmOffice() || (group() == office_ && !isOffice(unit_.room)))) {
-                        ofcAlertRoom_ = s.from.room;
-                        ofcAlertUntil_ = frame_ + kOfficeRingFrames;
-                        ofcAlertNext_ = frame_;
-                        helpAlertNext_ = frame_ + kHelpAgainFrames;
-                    }
+                    ringForCall(s.from.room);
                 }
                 if (w < waiting_.size()) {
                     if (!wants) {
                         waiting_.erase(waiting_.begin() + long(w));
                     } else {
+                        waiting_[w].byRadio = false;  // it is back on the network
                         waiting_[w].urgent = (s.flags & kStatusUrgent) != 0;
                         waiting_[w].silent = (s.flags2 & kStatus2Silent) != 0;
                     }
@@ -2234,6 +2251,16 @@ void Intercom::quietConsole(unsigned minutes, const char* how) {
     conQuietUntil_ = frame_ + minutes * 60000u / kFrameMs;
     event(EventKind::Info, unit_.room, "office unit %u: the office page is still not open; its chirp is quiet for %u min (%s)", unsigned(unit_.room), minutes, how);
     startSound(Sound::Chime);  // heard: the unit took it
+}
+
+// The office's units (the office unit, its stand-in, and units sharing the office's room) call for attention.
+void Intercom::ringForCall(uint16_t room) {
+    if (office_ && (iAmOffice() || (group() == office_ && !isOffice(unit_.room)))) {
+        ofcAlertRoom_ = room;
+        ofcAlertUntil_ = frame_ + kOfficeRingFrames;
+        ofcAlertNext_ = frame_;
+        helpAlertNext_ = frame_ + kHelpAgainFrames;
+    }
 }
 
 bool Intercom::canAnswer() const { return callLast_ && frame_ - callLast_ < kAnswerFrames; }

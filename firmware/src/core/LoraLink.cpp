@@ -15,7 +15,7 @@ namespace lora {
 namespace {
 
 const char* const kKinds[] = {"all clear", "lockdown", "evacuate", "shelter"};
-const char* const kTypeNames[] = {"?", "EMERGENCY", "HELP", "PEOPLE", "STATUS", "ACK", "QUERY", "TEST"};
+const char* const kTypeNames[] = {"?", "EMERGENCY", "HELP", "PEOPLE", "STATUS", "ACK", "QUERY", "TEST", "ROOM", "ANSWER"};
 
 void put16(uint8_t* p, uint16_t v) {
     p[0] = uint8_t(v);
@@ -94,7 +94,8 @@ size_t encode(const Msg& m, const std::string& key, uint8_t* out) {
             out[n++] = m.battery;
             out[n++] = m.helpWaiting;
             put16(out + n, m.uptimeMin);
-            n += 2;
+            out[n + 2] = m.flags;
+            n += 3;
             break;
         case Type::Ack:
             put16(out + n, m.ackRoom);
@@ -109,6 +110,15 @@ size_t encode(const Msg& m, const std::string& key, uint8_t* out) {
         case Type::Test:
             put32(out + n, m.uptimeS);
             n += 4;
+            break;
+        case Type::Room:
+            out[n++] = m.flags;
+            out[n++] = m.peopleCode;
+            break;
+        case Type::Answer:
+            put16(out + n, m.ansRoom);
+            out[n + 2] = m.ansWhat;
+            n += 3;
             break;
     }
     if (!key.empty()) {
@@ -165,7 +175,7 @@ Check decode(const uint8_t* buf, size_t len, const std::string& key, Msg* m) {
             }
             break;
         case Type::Status:
-            if (n != 8 || p[2] > 3) return Check::Malformed;
+            if (n != 9 || p[2] > 3) return Check::Malformed;
             m->online = p[0];
             m->offline = p[1];
             m->kind = p[2];
@@ -173,6 +183,7 @@ Check decode(const uint8_t* buf, size_t len, const std::string& key, Msg* m) {
             m->battery = p[4];
             m->helpWaiting = p[5];
             m->uptimeMin = get16(p + 6);
+            m->flags = p[8];
             break;
         case Type::Ack:
             if (n != 8) return Check::Malformed;
@@ -188,6 +199,16 @@ Check decode(const uint8_t* buf, size_t len, const std::string& key, Msg* m) {
         case Type::Test:
             if (n != 4) return Check::Malformed;
             m->uptimeS = get32(p);
+            break;
+        case Type::Room:
+            if (n != 2 || p[0] > 15) return Check::Malformed;
+            m->flags = p[0];
+            m->peopleCode = p[1];
+            break;
+        case Type::Answer:
+            if (n != 3) return Check::Malformed;
+            m->ansRoom = get16(p);
+            m->ansWhat = p[2];
             break;
         default:
             return Check::Malformed;
@@ -230,14 +251,33 @@ std::string describe(const Msg& m) {
                      m.kind ? (std::string("EMERGENCY ") + kKinds[m.kind & 3]).c_str() : "no emergency", unsigned(m.helpWaiting), m.power ? "BATTERY" : "PoE");
             t = b;
             if (m.battery != 255) t += " (battery " + std::to_string(m.battery) + " %)";
-            return t + ", running " + std::to_string(m.uptimeMin) + " min";
+            t += ", running " + std::to_string(m.uptimeMin) + " min";
+            if (m.flags & kStatusRepeater) t += (m.flags & kStatusLinked) ? "; it is the building's radio" : "; it is the building's radio, WITHOUT a network link";
+            return t;
         case Type::Ack:
-            snprintf(b, sizeof(b), "got the %s message of room %u (signal there %d dBm)", kTypeNames[m.ackType < 8 ? m.ackType : 0], unsigned(m.ackRoom), int(m.ackRssi));
+            snprintf(b, sizeof(b), "got the %s message of room %u (signal there %d dBm)", kTypeNames[m.ackType < 10 ? m.ackType : 0], unsigned(m.ackRoom), int(m.ackRssi));
             return b;
         case Type::Query:
             return m.what == 1 ? "asks for the people list" : "asks for something this firmware does not know";
         case Type::Test:
             return "test message (running " + std::to_string(m.uptimeS) + " s)";
+        case Type::Room: {
+            PeopleEntry pe;
+            pe.room = m.from;
+            pe.code = m.peopleCode & 7;
+            pe.quiet = (m.peopleCode >> 3) & 7;
+            t = "NO NETWORK LINK here; ";
+            if (m.flags & kRoomRed) t += "ITS RED BUTTON STARTED A LOCKDOWN; ";
+            if (m.flags & kRoomSilent) t += "SILENT HELP CALL; ";
+            else if ((m.flags & kRoomCalling) && (m.flags & kRoomUrgent)) t += "CALLING FOR HELP; ";
+            else if (m.flags & kRoomCalling) t += "calling the office; ";
+            else if (!(m.flags & kRoomRed)) t += "no call any more; ";
+            const std::string pt = peopleText(pe);
+            return t + "people: " + pt.substr(pt.find(": ") + 2);
+        }
+        case Type::Answer:
+            snprintf(b, sizeof(b), "to room %u: %s", unsigned(m.ansRoom), m.ansWhat == kAnswerClosed ? "the office closed the call, help is on the way" : "?");
+            return b;
     }
     return "?";
 }
@@ -255,7 +295,7 @@ uint32_t airtimeMs(size_t bytes, const LoraConfig& c) {
 namespace {
 constexpr uint32_t kSec = 1000 / kFrameMs;       // frames in a second
 constexpr int kFastSends = 7;                    // at 0, 10 ... 60 s; then one a minute
-constexpr uint32_t kFastGap = 10 * kSec, kSlowGap = 60 * kSec, kHeartbeat = 300 * kSec;
+constexpr uint32_t kFastGap = 10 * kSec, kSlowGap = 60 * kSec, kHeartbeat = 300 * kSec, kRepeaterBeat = 60 * kSec;
 constexpr int kPeopleAfter = 3;                  // a people list follows each of the first 3 emergency messages
 constexpr int kClearSends = 3;
 constexpr int32_t kBudgetMs = 10000;             // airtime allowance: 10 s in hand, 1 % comes back
@@ -373,7 +413,7 @@ void LoraLink::schedule(const State& st) {
     }
     if (!wasSender_) {
         wasSender_ = true;
-        statusNext_ = frame_ + 10 * kSec;
+        statusNext_ = frame_ + (st.repeaterMode ? 2 * kSec + rnd(2 * kSec) : 10 * kSec);  // the building's radio says so soon
     }
     if (st.emergency != emKind_) {
         if (st.emergency) emSends_ = clearLeft_ = 0;
@@ -427,7 +467,8 @@ void LoraLink::schedule(const State& st) {
     }
 
     if (frame_ >= statusNext_) {  // the heartbeat: the receiver also sees from it that the link is alive
-        statusNext_ = frame_ + kHeartbeat;
+        // The building's radio sends it every minute: a unit that hears none for a few minutes takes over (IntercomLora.cpp).
+        statusNext_ = frame_ + (st.repeaterMode ? kRepeaterBeat : kHeartbeat);
         lora::Msg m;
         m.type = lora::Type::Status;
         m.online = st.online;
@@ -437,8 +478,56 @@ void LoraLink::schedule(const State& st) {
         m.battery = st.battery;
         m.helpWaiting = uint8_t(std::min<size_t>(st.help.size(), 255));
         m.uptimeMin = uint16_t(std::min<uint32_t>(st.uptimeS / 60, 65535));
+        m.flags = uint8_t((st.repeaterMode ? lora::kStatusRepeater : 0) | (st.linkUp ? lora::kStatusLinked : 0));
         queue(m);
     }
+}
+
+// A unit cut off from the network sends its own red button and call for help: at once, then every 10 s until the
+// building's radio answers (at most a minute), then once a minute while it lasts. When it ends, "no call" goes out twice.
+// When the network link is back the unit says nothing more by radio: its status reaches the office over the network.
+void LoraLink::scheduleRoom(const State& st) {
+    if (!st.cutOff) {
+        roomFlags_ = 0;
+        roomClearLeft_ = 0;
+        return;
+    }
+    if (st.mine != roomFlags_) {
+        if (st.mine) roomSends_ = 0;
+        roomClearLeft_ = st.mine ? 0 : 2;
+        roomFlags_ = st.mine;
+        roomNext_ = frame_;
+        roomAcked_ = false;
+    }
+    if (!(roomFlags_ || roomClearLeft_) || frame_ < roomNext_) return;
+    lora::Msg m;
+    m.type = lora::Type::Room;
+    m.flags = roomFlags_;
+    m.peopleCode = st.minePeople;
+    queue(m, true);
+    if (roomFlags_) {
+        roomSends_++;
+        roomNext_ = frame_ + (roomSends_ < kFastSends && !roomAcked_ ? kFastGap : kSlowGap);
+    } else {
+        roomClearLeft_--;
+        roomNext_ = frame_ + kFastGap;
+    }
+}
+
+void LoraLink::answer(uint16_t room, uint8_t what) {
+    if (!on_ || !fitted_) return;
+    lora::Msg m;
+    m.type = lora::Type::Answer;
+    m.ansRoom = room;
+    m.ansWhat = what;
+    queue(m, true);
+    queue(m);  // twice: the cut-off unit may miss one
+}
+
+void LoraLink::reload() {
+    const LoraConfig was = cfg_;
+    load();
+    if (on_ && (cfg_.freqHz != was.freqHz || cfg_.sf != was.sf || cfg_.bwHz != was.bwHz || !fitted_)) start();
 }
 
 // Sends the next waiting message once the radio is free. Starts the transmission and returns: it does not wait for it.
@@ -454,7 +543,7 @@ void LoraLink::transmit(const State& st) {
     const std::string key = netauth::loadKey(*store_);
     const size_t n0 = lora::encode(m, key, buf);
     const int32_t cost = int32_t(lora::airtimeMs(n0, cfg_));
-    const bool alarm = m.type == lora::Type::Emergency || m.type == lora::Type::Help;
+    const bool alarm = m.type == lora::Type::Emergency || m.type == lora::Type::Help || m.type == lora::Type::Room || m.type == lora::Type::Answer;
     // Airtime budget: alarms may overdraw it by as much again; everything else waits for airtime in hand.
     if (alarm ? budgetMs_ <= -kBudgetMs : budgetMs_ < cost) {
         overBudget_++;
@@ -551,7 +640,43 @@ void LoraLink::receiveOne(const State& st, std::vector<Note>* notes) {
 
     switch (m.type) {
         case lora::Type::Ack:
-            if (st.sender && m.ackRoom == st.room) note(false, m.from, "radio: room " + std::to_string(m.from) + " " + lora::describe(m) + mark);
+            if (m.ackRoom == st.room && m.ackType == uint8_t(lora::Type::Room) && c == lora::Check::Ok && roomFlags_ && !roomAcked_) {
+                roomAcked_ = true;
+                note(false, m.from, "radio: room " + std::to_string(m.from) + ", the building's radio, has this unit's message" + sig);
+            } else if (st.sender && m.ackRoom == st.room) {
+                note(false, m.from, "radio: room " + std::to_string(m.from) + " " + lora::describe(m) + mark);
+            }
+            return;
+        case lora::Type::Status:
+            if (c == lora::Check::Ok && (m.flags & lora::kStatusRepeater)) {
+                if (heardRep_.size() >= kMaxSenders && !heardRep_.count(m.from)) heardRep_.clear();
+                heardRep_[m.from] = frame_ ? frame_ : 1;
+            }
+            break;
+        case lora::Type::Room: {
+            // A cut-off unit about itself. Only the sender takes it (and only signed with our key): it answers, and the
+            // unit passes it on (IntercomLora.cpp).
+            if (!st.sender || c != lora::Check::Ok) {
+                if (st.sender) note(false, m.from, what + sig);
+                return;
+            }
+            Note* nn = nullptr;
+            if (changed(m.flags | 0x100u)) nn = note((m.flags & (lora::kRoomRed | lora::kRoomUrgent | lora::kRoomSilent)) != 0, m.from, what + sig);
+            if (!nn) {
+                notes->push_back(Note());
+                nn = &notes->back();
+            }
+            nn->call = true;
+            nn->callRoom = m.from;
+            nn->callFlags = m.flags;
+            ack(m.flags);
+            return;
+        }
+        case lora::Type::Answer:
+            if (c == lora::Check::Ok && m.ansRoom == st.room && st.cutOff && changed(m.ansWhat | uint32_t(m.counter) << 8)) {
+                Note* nn = note(false, m.from, what + sig);
+                if (nn) nn->answer = m.ansWhat;
+            }
             return;
         case lora::Type::Query:
             if (st.sender && trusted && m.what == 1 && frame_ >= queryAt_) {
@@ -619,6 +744,7 @@ void LoraLink::tick(const State& st, std::vector<Note>* notes) {
     }
     receiveOne(st, notes);
     schedule(st);
+    scheduleRoom(st);
     transmit(st);
 }
 
@@ -629,7 +755,14 @@ std::string LoraLink::status(const State& st) const {
     snprintf(b, sizeof(b), "\n  %.3f MHz, %u kHz wide, SF%u, coding 4/%u, %+d dBm; a %u-byte message is %u ms on the air", cfg_.freqHz / 1e6, unsigned(cfg_.bwHz / 1000),
              unsigned(cfg_.sf), unsigned(cfg_.cr), int(cfg_.powerDbm), unsigned(lora::kMaxBytes), unsigned(lora::airtimeMs(lora::kMaxBytes, cfg_)));
     t += b;
-    t += std::string("\n  this unit ") + (st.sender ? "SENDS the alarms and the heartbeat (it is the acting office)" : "listens (only the acting office unit sends)");
+    if (!st.repeaterMode) {
+        t += std::string("\n  this unit ") + (st.sender ? "SENDS the alarms and the heartbeat (it is the acting office)" : "listens (only the acting office unit sends)");
+    } else if (st.sender) {
+        t += "\n  this unit is THE BUILDING'S RADIO (the repeater): it SENDS the alarms and the heartbeat";
+    } else {
+        t += "\n  this unit listens; the building's radio is " + (st.repeaterRoom ? "room " + std::to_string(st.repeaterRoom) : std::string("not known (none heard)"));
+    }
+    if (st.cutOff && roomFlags_) t += roomAcked_ ? "\n  it sends its own call by radio; the building's radio has it" : "\n  it sends its own call by radio; NO ANSWER from the building's radio yet";
     if (!st.linkUp) t += "; it has no network link, so it shows what it hears";
     t += std::string("\n  messages are ") + (netauth::loadKey(*store_).empty() ? "NOT SIGNED (no network key set: netkey)" : "signed with the network key");
     snprintf(b, sizeof(b), "\n  sent %u, received %u, refused %u (wrong signature %u, old or repeated %u, damaged or foreign %u), not sent %u (airtime limit %u, radio %u)",

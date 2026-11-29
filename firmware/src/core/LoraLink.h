@@ -2,7 +2,10 @@
 //
 // A slow, long-range radio link (RFM95 / SX1276, 915 MHz) beside the network. It tells a person outside
 // (parking lot, playground) about alarms when the network or the building's power is in trouble.
-// Only the acting office unit sends the broadcast messages, so 35 units do not talk over each other.
+// One unit sends the broadcast messages, so 35 units do not talk over each other: the building's radio (the
+// repeater, see "lora repeater" in IntercomLora.cpp), or, while no repeater list is set, the acting office unit.
+// A unit cut off from the network (no Ethernet, no WiFi) sends its own red button and call for help by radio (ROOM);
+// the building's radio answers it and passes it on to the network.
 //
 // Nothing that arrives by radio can change a setting, and nothing that arrives by radio can start, change
 // or clear an emergency on a unit that has a network link. Radio input is shown, logged and acknowledged.
@@ -28,9 +31,15 @@
 //                3 = 15 min, 4 = 1 hour, 5 = over 4 hours, 7 = nobody since the sensor started); up to 20
 //   STATUS    4: units online u8 | units offline u8 | emergency kind u8 | power u8 (0 PoE, 1 battery)
 //                | battery percent u8 (255 = no battery) | help calls waiting u8 | minutes running u16
+//                | flags u8: bit 0 the sender is the building's radio (repeater), bit 1 it has a network link
 //   ACK       5: "I got it": sender room of the message u16 | its counter u32 | its type u8 | signal i8 (dBm)
 //   QUERY     6: what u8 (1 = send the people list now)
 //   TEST      7: seconds running u32
+//   ROOM      8: from a unit cut off from the network, about itself: flags u8 (bit 0 calling the office,
+//                bit 1 help needed, bit 2 silent help call, bit 3 its red button started a lockdown) | people u8
+//                (bits 0-2 count code, bits 3-5 how long empty, as in PEOPLE)
+//   ANSWER    9: from the building's radio to a cut-off unit: room u16 | what u8 (2 = the office closed the
+//                call: help is on the way)
 #pragma once
 #include <cstddef>
 #include <cstdint>
@@ -50,7 +59,10 @@ constexpr size_t kHeaderBytes = 8, kSigBytes = 8, kMaxBytes = 60;
 constexpr uint8_t kFlagSigned = 0x80;
 constexpr size_t kMaxHelp = 8, kMaxPeople = 20;
 
-enum class Type : uint8_t { Emergency = 1, Help = 2, People = 3, Status = 4, Ack = 5, Query = 6, Test = 7 };
+enum class Type : uint8_t { Emergency = 1, Help = 2, People = 3, Status = 4, Ack = 5, Query = 6, Test = 7, Room = 8, Answer = 9 };
+constexpr uint8_t kStatusRepeater = 1, kStatusLinked = 2;                          // STATUS flags
+constexpr uint8_t kRoomCalling = 1, kRoomUrgent = 2, kRoomSilent = 4, kRoomRed = 8;  // ROOM flags
+constexpr uint8_t kAnswerClosed = 2;
 
 struct HelpEntry {
     uint16_t room = 0;
@@ -86,6 +98,10 @@ struct Msg {
     int8_t ackRssi = 0;
     uint8_t what = 0;              // Query: 1 = the people list
     uint32_t uptimeS = 0;          // Test
+    uint8_t flags = 0;             // Status: kStatus* bits. Room: kRoom* bits
+    uint8_t peopleCode = 0;        // Room: bits 0-2 count code, bits 3-5 how long empty
+    uint16_t ansRoom = 0;          // Answer
+    uint8_t ansWhat = 0;
 };
 
 // Writes the message into out (kMaxBytes); signed when key is not empty. Returns its size.
@@ -105,8 +121,13 @@ public:
     struct State {
         uint32_t frame = 0;
         uint16_t room = 0;
-        bool sender = false;   // this unit may send the broadcast messages (it is the acting office)
+        bool sender = false;   // this unit sends the broadcast messages (the building's radio, or the acting office)
+        bool repeaterMode = false;  // a repeater list is set: the sender is the building's radio
+        uint16_t repeaterRoom = 0;  // ... which is this room, as far as this unit knows (0 = none)
         bool linkUp = true;    // it has a network link
+        bool cutOff = false;   // ... and it has had none for 10 s: it sends its own state by radio (ROOM)
+        uint8_t mine = 0;      // this unit's own state, lora::kRoom* bits
+        uint8_t minePeople = 0;
         uint8_t emergency = 0;
         uint16_t origin = 0;
         uint32_t emergencyS = 0;
@@ -122,6 +143,10 @@ public:
         int alarm = -1;        // a signed, new EMERGENCY message: its kind (0 = all clear). -1 = none
         uint16_t from = 0;     // ... and who sent it
         bool chime = false;    // a new call for help heard by a unit without a network link
+        bool call = false;     // the sender heard a ROOM message (signed): callRoom's state is callFlags
+        uint16_t callRoom = 0;
+        uint8_t callFlags = 0;
+        uint8_t answer = 0;    // an ANSWER for this cut-off unit (signed): lora::kAnswer*
     };
     using PeopleFn = std::function<std::vector<lora::PeopleEntry>()>;
 
@@ -131,6 +156,10 @@ public:
     bool fitted() const { return fitted_; }
     const LoraConfig& config() const { return cfg_; }
     void tick(const State& st, std::vector<Note>* notes);
+    void reload();                                 // the school's radio settings changed (from the office)
+    void answer(uint16_t room, uint8_t what);      // the building's radio tells a cut-off unit (ANSWER)
+    // Units heard saying "I am the building's radio" (a signed heartbeat): room -> frame last heard.
+    const std::map<uint16_t, uint32_t>& repeatersHeard() const { return heardRep_; }
     // The "lora" console command; a[0] is "lora".
     std::string command(const std::vector<std::string>& a, const State& st);
 
@@ -151,6 +180,7 @@ private:
     void queue(const lora::Msg& m, bool front = false);
     void queuePeople();
     void schedule(const State& st);
+    void scheduleRoom(const State& st);
     void transmit(const State& st);
     void receiveOne(const State& st, std::vector<Note>* notes);
     bool fresh(uint16_t from, uint32_t counter);
@@ -179,6 +209,13 @@ private:
     std::vector<uint16_t> helpRooms_;
     int helpSends_ = 0, helpOverLeft_ = 0;
     uint32_t helpNext_ = 0, statusNext_ = 0, queryAt_ = 0;
+
+    // A cut-off unit's own messages (ROOM).
+    uint8_t roomFlags_ = 0;
+    int roomSends_ = 0, roomClearLeft_ = 0;
+    uint32_t roomNext_ = 0;
+    bool roomAcked_ = false;
+    std::map<uint16_t, uint32_t> heardRep_;
 
     // A receiver's answers.
     struct AckDone {
