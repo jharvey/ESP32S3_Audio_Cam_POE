@@ -162,6 +162,9 @@ public:
     // Emergency messages: a signal (and a recorded message, if the board has one) above bells and chimes.
     enum class Emergency : uint8_t { None = 0, Lockdown = 1, Evacuate = 2, Shelter = 3 };
     Emergency emergency() const { return emerg_; }
+    // What an emergency sounds like here now: "signal" (tone and spoken message), "going silent" (lockdown only:
+    // "Still in lockdown. Going silent.", a few times), "quiet" (display and lights only), "" (no emergency).
+    const char* emergencySound() const;
     bool audioFault() const { return audioFault_; }  // the last speaker->microphone self-check failed
     uint8_t statusFlags() const;                     // StatusFlags of this unit, as sent in its status packet
     // The camera is for emergencies only: a picture is given out only while one is on at this unit.
@@ -402,6 +405,7 @@ private:
     bool testAuto_ = false, selfRetried_ = false, audioFault_ = false;
     Emergency emerg_ = Emergency::None;
     uint32_t emergSince_ = 0, emergSoundUntil_ = 0, emergPos_ = 0;
+    uint32_t emergQuietPos_ = 0;  // lockdown: samples of the "going silent" message played so far
     int emergTxKind_ = -1;       // -1 = not telling the other units; else the Emergency being sent to all
     uint32_t emergTxNext_ = 0;
     int emergTxCount_ = 0;

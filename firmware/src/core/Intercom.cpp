@@ -1,4 +1,5 @@
 #include "Intercom.h"
+#include "VoiceClips.h"
 
 #include "Auth.h"
 
@@ -43,8 +44,29 @@ constexpr size_t kMaxEvents = 200;
 constexpr uint32_t kFwConfirmFrames = 60 * 50;       // new firmware is confirmed after 1 min running with a link
 constexpr uint32_t kFwGiveUpFrames = 5 * 60 * 50;    // ...and dropped after 5 min without one
 constexpr uint32_t kEmergencyMaxFrames = 4 * 3600 * 50;  // an emergency nobody cleared ends by itself after 4 h
-constexpr uint32_t kEmergencySoundFrames = 60 * 50;      // the signal sounds for 1 min (lockdown, shelter) ...
+constexpr uint32_t kEmergencySoundFrames = 60 * 50;      // the signal sounds for 1 min (shelter) ...
+constexpr uint32_t kLockdownSoundFrames = 2 * 60 * 50;   // ... 2 min (lockdown: "Lockdown. Lockdown." between the tones) ...
 constexpr uint32_t kEvacuateSoundFrames = 5 * 60 * 50;   // ... or 5 min (evacuate); display and lamp stay on
+// After the lockdown signal: "Still in lockdown. Going silent." this many times, 2 s apart, then quiet.
+constexpr uint32_t kGoingSilentTimes = 4;
+constexpr uint32_t kGoingSilentGap = 2 * kSampleRate;
+constexpr uint32_t kGoingSilentTotal = kGoingSilentTimes * (uint32_t(kVoiceGoingSilentLen) + kGoingSilentGap);
+
+// G.711 mu-law to linear (the built-in voice clips, VoiceClips.h).
+int16_t muLaw(uint8_t u) {
+    u = uint8_t(~u);
+    const int t = ((u & 0x0F) << 3) + 0x84;
+    const int v = (t << ((u & 0x70) >> 4)) - 0x84;
+    return int16_t((u & 0x80) ? -v : v);
+}
+
+// Adds samples [from, from + n) of a mu-law clip to out (past its end: nothing).
+void mixMuLaw(const uint8_t* clip, size_t len, uint32_t from, int16_t* out, int n) {
+    for (int i = 0; i < n && from + uint32_t(i) < len; i++) {
+        const int v = out[i] + muLaw(clip[from + uint32_t(i)]);
+        out[i] = int16_t(v > 32767 ? 32767 : v < -32767 ? -32767 : v);
+    }
+}
 constexpr uint32_t kEmergencyRgb = 0xC00000;
 const char* const kEmergencyNames[] = {"clear", "lockdown", "evacuate", "shelter"};
 // R3.2
@@ -2386,12 +2408,20 @@ void Intercom::setEmergency(Emergency e, const char* why) {
         event(EventKind::Fault, unit_.room, "room %u: EMERGENCY %s (%s)", unsigned(unit_.room), kEmergencyNames[int(e)], why);
         emergSince_ = frame_;
         emergPos_ = 0;
-        emergSoundUntil_ = frame_ + (e == Emergency::Evacuate ? kEvacuateSoundFrames : kEmergencySoundFrames);
+        emergQuietPos_ = 0;
+        emergSoundUntil_ = frame_ + (e == Emergency::Evacuate ? kEvacuateSoundFrames : e == Emergency::Lockdown ? kLockdownSoundFrames : kEmergencySoundFrames);
         pendingSound_ = false;
         if (soundActive_ && sound_ != Sound::Chime) soundActive_ = false;
     }
     emerg_ = e;
     sendStatus();
+}
+
+const char* Intercom::emergencySound() const {
+    if (emerg_ == Emergency::None) return "";
+    if (frame_ < emergSoundUntil_) return "signal";
+    if (emerg_ == Emergency::Lockdown && emergQuietPos_ < kGoingSilentTotal) return "going silent";
+    return "quiet";
 }
 
 void Intercom::noteCameraView() {
@@ -2940,11 +2970,16 @@ void Intercom::processFrame(const int16_t* mic, int16_t* speaker) {
             size_t cn = 0;
             const int16_t* clip = hal_.clips ? hal_.clips->clip(kEmergencyNames[int(emerg_)], &cn) : nullptr;
             if (!clip) cn = 0;
-            // signal, then the recorded message and a second of quiet (if there is a message), and again
+            // Lockdown without a message recorded by the school: the built-in "Lockdown. Lockdown."
+            const bool voice = !cn && emerg_ == Emergency::Lockdown;
+            if (voice) cn = kVoiceLockdownLen;
+            // signal, then the message and a second of quiet (if there is a message), and again
             const uint32_t a = soundSamples(s), total = a + uint32_t(cn) + (cn ? uint32_t(kSampleRate) : 0u);
             const uint32_t p = emergPos_ % total;
             if (p < a) {
                 renderSound(s, p, speaker, kFrameSamples);
+            } else if (voice) {
+                mixMuLaw(kVoiceLockdown, kVoiceLockdownLen, p - a, speaker, kFrameSamples);
             } else {
                 for (uint32_t i = 0; i < uint32_t(kFrameSamples) && p - a + i < cn; i++) {
                     int v = speaker[i] + clip[p - a + i];
@@ -2952,6 +2987,14 @@ void Intercom::processFrame(const int16_t* mic, int16_t* speaker) {
                 }
             }
             emergPos_ += kFrameSamples;
+        }
+    } else if (emerg_ == Emergency::Lockdown && emergQuietPos_ < kGoingSilentTotal) {
+        // The lockdown signal has run its 2 minutes: say that it is still on and that the unit goes silent now.
+        // The display, alarm light and red LED stay on until the all clear. A live voice still comes first.
+        if (!(n > 0 || transmitting_)) {
+            const uint32_t p = emergQuietPos_ % (uint32_t(kVoiceGoingSilentLen) + kGoingSilentGap);
+            mixMuLaw(kVoiceGoingSilent, kVoiceGoingSilentLen, p, speaker, kFrameSamples);
+            emergQuietPos_ += kFrameSamples;
         }
     }
     spkLevel_ = frameLevel(speaker, kFrameSamples);

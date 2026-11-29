@@ -1853,8 +1853,29 @@ static void testR31() {
         run(100);
         a.held = 0;
         CHECK(b.heardFrom(a.id) > heard0 + 80, "talking still gets through during an emergency");
-        run(3100);
-        CHECK(b.ic->speakerLevel() == 0 && b.ic->emergency() == Intercom::Emergency::Lockdown, "after a minute the signal stops, the emergency stays on");
+        // The lockdown signal: the two-tone and "Lockdown. Lockdown." for 2 minutes ...
+        auto loudest = [&](int frames) {
+            unsigned m = 0;
+            for (int k = 0; k < frames; k++) {
+                run(1);
+                m = std::max(m, unsigned(b.ic->speakerLevel()));
+            }
+            return m;
+        };
+        run(2400);  // 1 min 12 s in
+        CHECK(std::string(b.ic->emergencySound()) == "signal" && loudest(400) > 50, "after a minute the lockdown signal still sounds (%s)", b.ic->emergencySound());
+        run(3200);  // 2 min 10 s in (b joined up to 6 s late)
+        CHECK(std::string(b.ic->emergencySound()) == "going silent" && loudest(200) > 30,
+              "after 2 minutes: \"Still in lockdown. Going silent.\" (%s)", b.ic->emergencySound());
+        run(1000);
+        CHECK(std::string(b.ic->emergencySound()) == "quiet" && loudest(200) == 0 && b.ic->emergency() == Intercom::Emergency::Lockdown,
+              "then the unit is silent; the lockdown stays on (%s)", b.ic->emergencySound());
+        bool loc2 = false;
+        b.shown.clear();
+        b.lampSeen = 0;
+        run(200);
+        for (const auto& s : b.shown) loc2 = loc2 || s.compare(0, 3, "LoC") == 0;
+        CHECK(loc2 && (b.lampSeen & 4), "silent, but the display and alarm light keep going");
         a.ic->command("emergency clear all");
         run(50);
         CHECK(a.ic->emergency() == Intercom::Emergency::None && b.ic->emergency() == Intercom::Emergency::None && has(b, "emergency cleared"),
