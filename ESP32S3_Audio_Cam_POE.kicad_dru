@@ -37,3 +37,12 @@
 (rule "J21 radar module: low parts may sit under it"
 	(condition "A.Reference == 'J21' || B.Reference == 'J21'")
 	(constraint courtyard_clearance (min -30mm)))
+
+# Camera pixel clock (PCLK, from the camera). A glitch on PCLK clocks in a bad pixel, so other signals stay
+# 0.4 mm (two track widths, about twice the height above the ground plane) from its track to keep crosstalk
+# down. MCLK is not in the rule: it cannot meet it at the camera connector, so it is spaced by hand. Tracks and vias only: pads and the ground pour may be closer. A warning, not an error, because the fan-out at
+# the ESP32's 0.4 mm pitch pins cannot meet it for the first millimetre or so.
+(rule "Camera PCLK: 0.4 mm to other tracks"
+	(severity warning)
+	(condition "A.NetName == '/CAM.PCLK' && A.Type == 'Track' && (B.Type == 'Track' || B.Type == 'Via')")
+	(constraint clearance (min 0.4mm)))
