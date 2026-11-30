@@ -43,6 +43,7 @@ tested in the simulator before boards exist. Item numbers refer to the tables fu
 | R3.1 Camera on the board | Camera driver, Q1 power, cover servo | 3.1-3.2 | Board | |
 | R3.2 Emergency mode | Alarm opens covers, streams to the NVR, cover snapshot self-test | 3.3-3.8 | Simulator, then board | |
 | R4.0 LoRa protocol | Alert and status messages, repeater, simulated | 4.1, 4.3 | Simulator | |
+| R4.0a Office LXMF address | The office has an LXMF address: alarms and notes to staff radios (T-Deck, Sideband), their answers shown at the office | | Simulator, reference LXMF | done in code (0.5.8): self-test and interop with Python LXMF pass; no radio yet |
 | R4.1 LoRa on the board | RFM95 driver, 3rd-floor repeater | 4.2-4.3 | Board | |
 
 ## R0 Foundations (done)

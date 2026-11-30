@@ -11,6 +11,7 @@ the same code. The plan is in [Docs/firmware_plan.md](../Docs/firmware_plan.md).
 |---|---|
 | `src/core/` | The intercom itself, plain C++17 with no Arduino calls: packets, jitter buffer, multi-talker mixer, NLMS echo canceller, link failover, room-number setup. Built unchanged into both the firmware and the simulator. |
 | `src/core/LoraLink.*`, `IntercomLora.cpp` | LoRa side channel (draft): radio messages, signing, who sends what when. |
+| `src/core/rns/`, `LoraRelay.*`, `IntercomLxmf.cpp` | Our own Reticulum code (MIT): the relay for other people's traffic, and the office's LXMF address (text messages to and from staff radios). |
 | `src/board/Pins.h` | ESP32-S3 pin map from the schematic netlist. |
 | `src/board/Tm1637.*`, `Panel.h` | Front-panel display and buttons (TM1637 through the TCA9555), plain C++ so the PC tests check it. |
 | `src/main.cpp` | ESP32-S3 drivers behind the core's interfaces. **Compiles; not tested on hardware yet.** |
@@ -479,6 +480,67 @@ as far as we know.
 Not sent: voice, pictures, positions of people, plain calls to the office, bells, settings. They are too big, or
 not worth airtime in an emergency. Ideas for later: which rooms are offline, a repeater on the top floor, and a
 linkless classroom whose own red button was pressed sending its alarm itself.
+
+## The office's LXMF address (0.5.8, draft)
+
+Staff who carry a T-Deck (RatSpeak) or a phone with Sideband and a LoRa radio can get text messages from the
+office over LoRa, and write back. [LXMF](https://github.com/markqvist/lxmf) is the message format those devices
+speak on top of Reticulum. Nothing here has run on a radio yet.
+
+**What the school gets**
+
+- One address for the office. `lxmf on` on an office unit switches it on, `lxmf` shows it. Staff add it as a contact.
+- Up to 8 contacts (`lxmf add ADDRESS Robin`). Every contact gets a message when a lockdown, shelter in place or
+  evacuation starts, at the all clear, and when a room calls for help: `LOCKDOWN at 10:32. Red button, room 214.`
+- The office writes to one contact or all of them: `lxmf send robin Lunch is 10 minutes late`, or the office page
+  (Setup, **S.7 Radio messages**). The event log says when it arrived, or that it did not after three tries.
+- What staff write back shows on the office units: in the event log, with `lxmf inbox`, and on the office page.
+  The acting office unit chimes once.
+
+**A message is text to read.** Nothing written to the office's address can start, change or clear an emergency,
+change a setting or make a unit do anything. The self-test sends `emergency clear all` as a message during a
+lockdown and checks that the lockdown stays.
+
+| Command | What |
+|---|---|
+| `lxmf` | The address, who speaks for it, the contacts and whether each has been heard, counts |
+| `lxmf on` / `lxmf off` | Switch it on or off for the school (office unit) |
+| `lxmf name TEXT` | The name staff see (default "School office") |
+| `lxmf add ADDRESS [NAME]`, `lxmf remove ADDRESS\|NAME` | The contacts, up to 8. The address is the 32 characters the radio shows, with or without `<>` |
+| `lxmf send NAME\|ADDRESS\|all TEXT` | A message of up to 200 characters |
+| `lxmf test`, `lxmf announce`, `lxmf inbox` | A test message to all contacts; announce the address now; the last 20 messages received |
+
+**How it works**
+
+- *One address, whichever unit has the radio.* The building's radio (`lora repeater`) speaks for the office,
+  because it sits where the radio reaches furthest. The address's keys are worked out from the school's network
+  key, so every unit has the same address and a backup radio takes over without anyone noticing. A new network
+  key means a new address, and staff must add the office again.
+- *The office unit is usually not the building's radio.* It hands its messages to it over the network (signed),
+  and the building's radio hands what it hears to the office units. With the network down, the building's radio
+  still sends the alarms it knows about.
+- *The school's own traffic.* These messages go before anything relayed for other people, and they go during an
+  emergency, when the relay is silent. They have airtime of their own: 30 s in hand, 2 % coming back, and as
+  much again on credit while an alarm is on. The school's short signed alarm messages still go first.
+- *Small messages only.* Each message is one encrypted Reticulum packet, answered with a proof ("opportunistic"
+  delivery). An alarm of up to about 48 characters fits one LoRa frame, about 2 s on the air at the RatSpeak
+  preset; longer ones take two frames. With 8 contacts an alarm takes about 20 s to reach them all.
+- *A contact must have been heard once.* A message is encrypted to the receiver's announce. For a contact not
+  heard yet the building's radio asks for its path (again every 10 minutes); a message for it waits up to
+  10 minutes.
+
+**Limits.** No long messages, attachments, links or propagation nodes; an address that demands a stamp will
+not take our messages; the address announces a ratchet key (Sideband needs one for single-packet messages)
+that never changes, so there is no forward secrecy. Messages need the time of day: a unit without a clock
+announces and sends nothing. The list of received messages is kept in memory only. The network key also signs
+the school's commands, and the address's public key is derived from it, so the key must be long and random
+(it already had to be: signed messages give the same opening).
+
+**Tests.** `sim/rns_test/lxmf-test` (the crypto against published test vectors, messages, two addresses on a
+pretend radio: delivery, lost proofs, out of range, a forged sender), `lxmf_interop.py` against the reference
+Python LXMF 1.3.1 on RNS 1.6.1 (announce with ratchet and name, a message each way, both proved), and
+`ic-selftest` (office, building's radio, classroom and a staff radio: settings reach every unit, alarms go out
+during a lockdown, a message that reads like a command does nothing).
 
 ## USB updates and first-time setup
 

@@ -34,3 +34,11 @@ target_compile_options(rns-test PRIVATE -O1 -Wall)
 add_executable(rns-bridge rns_bridge.cpp)
 target_link_libraries(rns-bridge PRIVATE rns_core)
 target_compile_options(rns-bridge PRIVATE -O2 -Wall)
+
+# The office's LXMF address: unit tests, and the bridge for the interop test against Python LXMF.
+add_executable(lxmf-test lxmf_test.cpp)
+target_link_libraries(lxmf-test PRIVATE rns_core)
+target_compile_options(lxmf-test PRIVATE -O1 -Wall)
+add_executable(lxmf-bridge lxmf_bridge.cpp)
+target_link_libraries(lxmf-bridge PRIVATE rns_core)
+target_compile_options(lxmf-bridge PRIVATE -O2 -Wall)

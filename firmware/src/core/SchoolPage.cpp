@@ -217,6 +217,27 @@ body.hasplan #plan .fl figcaption{position:absolute;left:8px;bottom:8px;z-index:
  <div class="mute">A unit that fails the check shows under Problems.</div></section>
 </div>
 <div class="tabpage">
+<section class="panel" data-s="S.7"><h2>Radio messages to staff (LXMF)</h2>
+ <div class="prow"><button id="lxon">Switch on</button><button id="lxoff">Switch off</button> <span id="lxnow"></span></div>
+ <div class="prow">The office's address: <code id="lxaddr">-</code></div>
+ <div class="prow">Shown to staff as <input id="lxname" maxlength="32" style="width:14em"><button id="lxnameset">Save</button></div>
+ <div class="mute">Staff who carry a T-Deck (RatSpeak) or a phone with Sideband and a LoRa radio add the office's address as a contact. The intercom with the
+ building's radio sends and receives for the office, also when the network is down. The address is made from the school's network key: a new key means a new
+ address.</div></section>
+<section class="panel" data-s="S.7"><h2>Contacts: who is told about alarms</h2>
+ <div id="lxto"></div>
+ <div class="prow">Address <input id="lxa" placeholder="32 digits and letters, as the radio shows it" style="width:22em"> name
+ <input id="lxn" maxlength="16" style="width:9em"><button id="lxadd">Add</button></div>
+ <div class="mute">Up to 8. Every contact gets a message when a lockdown, shelter in place or evacuation starts, at the all clear, and when a room calls for
+ help. A contact must have been on the air near the building once before a message can reach it.</div></section>
+<section class="panel" data-s="S.7"><h2>Write a message</h2>
+ <div class="prow">To <select id="lxwho"></select> <input id="lxtext" maxlength="200" style="width:30em" placeholder="Up to 200 characters"><button id="lxsend">Send</button></div>
+ <div class="prow"><button id="lxtest">Send a test to all contacts</button><button id="lxann">Announce the office's address now</button></div>
+ <div class="mute" id="lxres"></div><div id="lxsent"></div>
+ <div class="mute">The radio is slow: a message takes a few seconds, and it is tried three times. The line above says when it arrived, or that it did not.</div></section>
+<section class="panel" data-s="S.7"><h2>Messages received</h2><div id="lxin"></div>
+ <div class="mute">A message is text to read. Nothing a radio writes can start or clear an emergency or change a setting. NOT VERIFIED means the sender's
+ radio had not been heard before, so its signature could not be checked. The list is kept until the office unit restarts.</div></section>
 <section class="panel" data-s="S.5"><h2>Backup</h2>
  <div class="prow"><button id="bksave">Save a backup file</button><button id="bkload">Restore from a backup file…</button></div>
  <div class="mute" id="bknote">The file holds the plan, the dots, the areas and every device's settings. No passwords or keys.</div></section>
@@ -374,7 +395,7 @@ async function tick(){
       `<div class="floor">${fl==="0"?"Office / other":"Floor "+fl}</div><div class="grid">${floors[fl].map(card).join("")}</div>`).join("");
     siteSync(j.site);lastPinBad=j.pinbad||[];lastSchool=j;drawDevs(us);drawGroups(us);selfFw=j.fw||"";drawFeats(j.features||0);drawQueue(j.queue||[]);callWatch(us);drawAlarm(us,j.queue||[]);drawZones((j.features&4)?j.zones||[]:[]);
     {const e=document.getElementById("alppl");if(e)e.textContent=pplLine;}
-    drawSeq(j.seq);gid("vnow").textContent=!j.vollimit?"This office unit's firmware has no volume limits yet.":j.vollimit[0]<=-40&&j.vollimit[1]>=12?"Now: no limits.":"Now: "+j.vollimit[0]+" dB to "+j.vollimit[1]+" dB.";
+    drawLx(j.lxmf);drawSeq(j.seq);gid("vnow").textContent=!j.vollimit?"This office unit's firmware has no volume limits yet.":j.vollimit[0]<=-40&&j.vollimit[1]>=12?"Now: no limits.":"Now: "+j.vollimit[0]+" dB to "+j.vollimit[1]+" dB.";
     document.getElementById("cwnow").textContent=j.conwatch?"Now: on, after "+j.conwatch+" min.":"Now: off.";
     {const o=j.offices||[],ns=us.filter(u=>u.online&&u.sync===0).length;
      document.getElementById("ofcnow").innerHTML=o.length?"<b>Now:</b> "+o.join(", then ")+". Acting as the office: <b>"+j.acting+"</b>"+(j.acting!==o[0]?" (unit "+o[0]+" is offline)":"")+
@@ -525,7 +546,8 @@ const SCR=[["S","Setup",""],["S.0","Logs and information","Every device's state,
  ["S.3.2","Rooms","The selected room, room areas, dots with their text and direction, zones"],["S.3.3","Floor plan (DXF)","Load or replace the drawing, set its scale"],
  ["S.3.4","Sequences","What happens in a lockdown, a shelter in place and an evacuation"],["S.4","Options","What the intercoms can do, reminders, the nightly self-check"],
  ["S.5","Backup and restore","Save everything to a file, restore it, set up a replaced device"],["S.6","Installer","Password, tests, commands, firmware"],
- ["S.6.1","Setup password","How the password is changed"],["S.6.2","Tests and commands","Coupling test, auto-tune, console commands"],["S.6.9","Flash firmware","Update a unit's firmware"]];
+ ["S.6.1","Setup password","How the password is changed"],["S.6.2","Tests and commands","Coupling test, auto-tune, console commands"],["S.6.9","Flash firmware","Update a unit's firmware"],
+ ["S.7","Radio messages","Text messages by LoRa to and from staff radios (T-Deck, Sideband)"]];
 const scrUp=id=>id==="S"?"":id.lastIndexOf(".")>1?id.slice(0,id.lastIndexOf(".")):"S";
 let scr="S";
 function showScr(id){const me=SCR.find(x=>x[0]===id)||SCR[0];scr=me[0];document.body.classList.add("win");
@@ -593,6 +615,30 @@ document.getElementById("cwoff").onclick=()=>both("consolewatch off");
 gid("vset").onclick=()=>{const lo=+gid("vlo").value,hi=+gid("vhi").value;
   if(!(lo>=-40&&hi<=12&&lo<=hi)){gid("vnow").textContent="Type two numbers from -40 to 12, the lowest first.";return;}both("vollimit "+lo+" "+hi);};
 gid("voff").onclick=()=>both("vollimit off");
+// ---- Radio messages: the office's LXMF address (S.7). The settings are saved on this office unit, which sends them to all. ----
+let lxSig="";
+function drawLx(x){if(!x){gid("lxnow").textContent="This office unit's firmware has no radio messages yet.";return;}
+  const sig=JSON.stringify(x);if(sig===lxSig)return;lxSig=sig;
+  gid("lxnow").textContent=!x.on?"Now: off.":!x.addr?"On, but there is no address yet: the units need their network key first.":!x.speaker?"On, but no intercom with a working radio is the building's radio.":
+    "Now: on. Messages go through "+(x.me?"this unit":"room "+x.speaker)+", the building's radio."+(x.clock?"":" It is waiting for the clock.");
+  gid("lxaddr").textContent=x.addr||"-";if(document.activeElement!==gid("lxname"))gid("lxname").value=x.name||"";
+  gid("lxto").innerHTML=x.to.length?"<table>"+x.to.map(c=>`<tr><td><b>${esc(c.n||"(no name)")}</b></td><td><code>${c.a}</code></td><td>${c.heard===true?"heard on the air"+(c.as?" as "+esc(c.as):""):c.heard===false?"NOT HEARD YET":""}</td><td><button data-lxdel="${c.a}">Remove</button></td></tr>`).join("")+"</table>":'<div class="mute">No contacts yet.</div>';
+  const s=gid("lxwho"),was=s.value;s.innerHTML='<option value="all">All contacts</option>'+x.to.map(c=>`<option value="${c.a}">${esc(c.n||c.a.slice(0,8))}</option>`).join("");
+  if([...s.options].some(o=>o.value===was))s.value=was;
+  gid("lxtext").maxLength=x.max||200;
+  gid("lxin").innerHTML=x.in.length?x.in.slice().reverse().map(m=>`<div class="prow"><b>${esc(m.n)}</b>${m.v?"":" (NOT VERIFIED)"} <span class="mute">${m.t?new Date(m.t*1000).toLocaleString():""}</span><br>${esc(m.x)}</div>`).join(""):'<div class="mute">Nothing received yet.</div>';
+  gid("lxsent").innerHTML=x.sent.slice().reverse().map(t=>'<div class="mute">'+esc(t)+"</div>").join("");}
+async function lxDo(c){const r=await cmd(c);out("> "+c+"   ("+r.split("\n")[0]+")");lxSig="";return r;}
+gid("lxon").onclick=()=>lxDo("lxmf on");
+gid("lxoff").onclick=()=>{if(confirm("Switch radio messages off on all units?"))lxDo("lxmf off");};
+gid("lxnameset").onclick=()=>{if(val("lxname"))lxDo("lxmf name "+val("lxname"));};
+gid("lxadd").onclick=()=>{const a=val("lxa").replace(/[<>\s]/g,"").toLowerCase();
+  if(!/^[0-9a-f]{32}$/.test(a)){gid("lxres").textContent="An address is 32 digits and letters a to f. The radio shows it, often between < and >.";return;}
+  lxDo("lxmf add "+a+" "+val("lxn"));gid("lxa").value="";gid("lxn").value="";};
+gid("lxto").addEventListener("click",e=>{const a=e.target.dataset.lxdel;if(a&&confirm("Remove this contact on all units?"))lxDo("lxmf remove "+a);});
+gid("lxsend").onclick=async()=>{const t=val("lxtext");if(!t)return;const r=await cmd("lxmf send "+gid("lxwho").value+" "+t);gid("lxres").textContent=r;if(r.indexOf("on its way")===0)gid("lxtext").value="";};
+gid("lxtest").onclick=async()=>{gid("lxres").textContent=await cmd("lxmf test");};
+gid("lxann").onclick=async()=>{gid("lxres").textContent=await cmd("lxmf announce");};
 const SEQK=[["lockdown","Lockdown"],["evacuate","Evacuate"],["shelter","Shelter in place"]],SEQP=[["sound","Signal and spoken message"],["camera","Open the camera"],["light","Flash the alarm light"]];
 let seqSig="";
 function drawSeq(q){if(!q||q.length!==3)return;const sig=q.join();if(sig===seqSig)return;seqSig=sig;

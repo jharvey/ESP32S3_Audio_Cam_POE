@@ -1009,7 +1009,7 @@ void setup() {
                 vTaskDelay(pdMS_TO_TICKS(10));
             }
         },
-        "rns", 12288, nullptr, 3, nullptr, 0);
+        "rns", 16384, nullptr, 3, nullptr, 0);
     Serial.printf("Reticulum relay: %s\n", ic::rns::crypto::available() ? "libsodium found" : "NO libsodium in this build: the relay stays off");
 
     static const char* kHeaders[] = {"Authorization", "X-Intercom"};

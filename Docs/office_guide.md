@@ -174,6 +174,28 @@ When the call or the emergency ends, the paddle closes again slowly. The servo g
 
 To set it up (USB or the unit's own web page): `shutter closed`, `shutter open`, `shutter flag` move it by hand and `shutter auto` gives it back; `shutterus 600 1500 2400` sets the servo's pulse width in microseconds for the three places and saves it. The servo plugs into header J8 (the fourth servo output).
 
+## Radio messages to staff
+
+Not tested on real radios yet (firmware 0.5.8).
+
+Staff who carry a T-Deck or a phone with Sideband and a LoRa radio can get text messages from the office by
+radio, and write back. It works without the network and without phones or the internet.
+
+- **Switch it on:** Setup, **S.7 Radio messages**, **Switch on**. The page shows the office's address. Staff add
+  that address as a contact on their radio.
+- **Add the people who must hear about alarms:** type the address their radio shows and a name, press **Add**.
+  Up to 8. Each of them gets a message when a lockdown, shelter in place or evacuation starts, at the all clear,
+  and when a room calls for help.
+- **Write to them:** choose a name or **All contacts**, type up to 200 characters, press **Send**. The radio is
+  slow: allow a few seconds per person. The page says when the message arrived, or that it did not after three
+  tries (out of range or switched off).
+- **What they write back** is listed under **Messages received**, and the office unit chimes once.
+- A message is only text. Nobody can start or clear an emergency, or change anything, by writing to the office.
+  **NOT VERIFIED** beside a message means that radio had not been heard before, so the sender could not be checked.
+- A radio must have been switched on near the building once before a message can reach it. **NOT HEARD YET**
+  beside a contact means that has not happened.
+- If the school's network key is ever changed, the office gets a new address and staff must add it again.
+
 ## Setup: devices, highlight areas and backup
 
 Open Setup with the web password. The first panel is **Devices, highlight areas and backup**.

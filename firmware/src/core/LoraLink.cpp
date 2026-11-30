@@ -304,11 +304,48 @@ constexpr uint32_t kCounterBlock = 256;          // the counter is written to fl
 constexpr uint32_t kSeenBlock = 32;              // ... and a sender's last counter once per this many
 constexpr uint32_t kMinKHz = 903000, kMaxKHz = 927000;  // 500 kHz wide, inside 902-928 MHz
 constexpr int32_t kRelayBudgetMs = 20000;        // the relay's airtime in hand at most
+constexpr int32_t kLxBudgetMs = 30000;           // the office's LXMF messages: 30 s in hand, 2 % comes back;
+                                                 // during an alarm they may overdraw it by as much again
+constexpr uint32_t kLxProofGap = 1500 / kFrameMs;  // after one of them the radio listens this long for the proof
 
 const char* const kUsage =
     "usage: lora | lora on|off | lora freq MHZ (903-927) | lora sf 7-12 | lora bw 125|250|500 | lora preset school|ratspeak | lora power 2-17 (dBm)\n"
     "       lora relay [on|off|PERCENT] | lora test | lora people | lora query | lora heard | lora forget";
 }  // namespace
+
+namespace lora {
+
+bool lxAddrOk(const std::string& a) {
+    if (a.size() != 32) return false;
+    for (char c : a)
+        if (!((c >= '0' && c <= '9') || (c >= 'a' && c <= 'f'))) return false;
+    return true;
+}
+
+std::vector<LxTo> lxToList(const std::string& setting) {
+    std::vector<LxTo> out;
+    size_t i = 0;
+    while (i < setting.size() && out.size() < kMaxLxTo) {
+        size_t e = setting.find(';', i);
+        if (e == std::string::npos) e = setting.size();
+        const std::string line = setting.substr(i, e - i);
+        i = e + 1;
+        const size_t sp = line.find(' ');
+        LxTo t;
+        t.addr = line.substr(0, sp);
+        if (sp != std::string::npos) t.name = line.substr(sp + 1);
+        if (lxAddrOk(t.addr)) out.push_back(t);
+    }
+    return out;
+}
+
+std::string lxToText(const std::vector<LxTo>& list) {
+    std::string t;
+    for (const LxTo& x : list) t += (t.empty() ? "" : ";") + x.addr + (x.name.empty() ? "" : " " + x.name);
+    return t;
+}
+
+}  // namespace lora
 
 void LoraLink::begin(IStore* store, LoraRadio* radio, uint32_t seed, PeopleFn people) {
     store_ = store;
@@ -346,6 +383,10 @@ void LoraLink::load() {
     if (pre >= 6 && pre <= 64) cfg_.preamble = uint16_t(pre);
     const std::string r = store_->loadText("lora_relay");  // "" = on at 10 %, "off", or the percent
     relayShare_ = r.empty() ? 10 : r == "off" ? 0 : std::max(1, std::min(50, std::atoi(r.c_str())));
+    lxOn_ = store_->loadText("lxmf") == "on";
+    lxName_ = store_->loadText("lxmf_name");
+    if (lxName_.empty()) lxName_ = "School office";
+    lxTo_ = lora::lxToList(store_->loadText("lxmf_to"));
 }
 
 void LoraLink::start() {
@@ -586,10 +627,24 @@ void LoraLink::transmit(const State& st) {
 // Other people's Reticulum traffic, in the airtime the school leaves: only while none of the school's messages
 // waits, after the same gaps, and up to the relay's own share of the airtime.
 void LoraLink::relayTransmit() {
-    if (!relay_.active() || frame_ < txAt_) return;
+    if (!relay_.listening() || frame_ < txAt_ || frame_ < lxAt_) return;
     LoraRelay::Frame a, b;
     if (!relay_.next(&a, &b)) return;
     const int32_t cost = int32_t(lora::airtimeMs(a.len, cfg_) + (a.firstOfTwo ? lora::airtimeMs(b.len, cfg_) : 0));
+    if (a.own) {  // the office's LXMF message, announce or proof: the school's own, with airtime of its own
+        if (lxAlarm_ ? lxBudgetMs_ <= -kLxBudgetMs : lxBudgetMs_ < cost) {  // dropped: the message is sent again later
+            lxOverBudget_++;
+            return;
+        }
+        lxBudgetMs_ -= cost;
+        if (relaySend(a)) {
+            lxSent_++;
+            relaySent_--;
+            if (a.firstOfTwo) relayHalf_ = b;
+            lxAt_ = frame_ + uint32_t(cost) / kFrameMs + kLxProofGap;
+        }
+        return;
+    }
     if (relayBudgetMs_ < cost) {  // over its share: dropped (Reticulum tries again later)
         relayOverBudget_++;
         return;
@@ -789,6 +844,7 @@ void LoraLink::receiveOne(const State& st, std::vector<Note>* notes) {
 void LoraLink::tick(const State& st, std::vector<Note>* notes) {
     frame_ = st.frame;
     if (!on_ || !fitted_) {
+        relay_.lxSetSender(false);
         relay_.setActive(false);
         if (!relayTask_) relay_.work();
         return;
@@ -797,6 +853,20 @@ void LoraLink::tick(const State& st, std::vector<Note>* notes) {
         budgetAt_ = frame_;
         budgetMs_ = std::min(kBudgetMs, budgetMs_ + 10);
         relayBudgetMs_ = std::min(kRelayBudgetMs, relayBudgetMs_ + relayShare_ * 10);  // PERCENT of each second
+        lxBudgetMs_ = std::min(kLxBudgetMs, lxBudgetMs_ + 20);
+        // The address follows the network key, so a new key is picked up here.
+        std::vector<std::string> watch;
+        for (const lora::LxTo& x : lxTo_) watch.push_back(x.addr);
+        relay_.lxConfigure(lxOn_, netauth::loadKey(*store_), lxName_, watch);
+    }
+    relay_.lxSetSender(st.sender);
+    relay_.lxSetClock(st.utc);
+    lxAlarm_ = st.emergency != 0 || !st.help.empty();
+    for (LoraRelay::LxEvent e; notes && relay_.lxPoll(&e);) {
+        Note n;
+        n.lx = true;
+        n.lxEvent = e;
+        notes->push_back(n);
     }
     // Only the building's radio relays (or the acting office unit while no repeater list is set), and never during
     // an emergency: then everything the relay has waiting is dropped and the channel is the school's.
@@ -807,6 +877,29 @@ void LoraLink::tick(const State& st, std::vector<Note>* notes) {
     schedule(st);
     scheduleRoom(st);
     transmit(st);
+}
+
+std::string LoraLink::lxStatus(const State& st) const {
+    char b[160];
+    std::string t = "the office's LXMF address: ";
+    if (!lxOn_) return t + "off (lxmf on)";
+    const std::string addr = relay_.lxAddress();
+    if (addr.empty()) return t + (netauth::loadKey(*store_).empty() ? "ON, but no network key is set (netkey): the address is made from it" : "ON, but this build has no crypto library");
+    t += addr + ", shown as \"" + lxName_ + "\"";
+    if (!on_ || !fitted_)
+        t += "\n  this unit's radio is off or not fitted";
+    else if (st.sender)
+        t += "\n  THIS UNIT speaks for it now (it is the building's radio)";
+    else
+        t += "\n  the building's radio speaks for it" + (st.repeaterRoom ? " (room " + std::to_string(st.repeaterRoom) + ")" : std::string());
+    if (st.sender && !st.utc) t += "\n  WAITING FOR THE CLOCK: nothing is announced or sent without the time of day";
+    const std::string rs = relay_.lxStatus();
+    if (!rs.empty()) t += "\n  " + rs;
+    if (st.sender) {
+        snprintf(b, sizeof(b), "\n  frames sent %u, held back by the airtime limit %u; airtime in hand %.1f s", unsigned(lxSent_), unsigned(lxOverBudget_), lxBudgetMs_ / 1000.0);
+        t += b;
+    }
+    return t;
 }
 
 std::string LoraLink::status(const State& st) const {

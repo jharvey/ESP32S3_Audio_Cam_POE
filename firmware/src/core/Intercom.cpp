@@ -72,7 +72,7 @@ void mixMuLaw(const uint8_t* clip, size_t len, uint32_t from, int16_t* out, int 
 constexpr uint32_t kEmergencyRgb = 0xC00000;
 const char* const kEmergencyNames[] = {"clear", "lockdown", "evacuate", "shelter"};
 // R3.2
-const char* const kSchoolKeys[] = {"features", "office", "zones", "quiet", "sched", "selfcheck", "conwatch", "vollimit", "seq", "ntp", "officeuid", "lorarep", "lora_freq", "lora_sf", "lora_bw", "lora_pre", "lora_relay"};  // the same on every unit
+const char* const kSchoolKeys[] = {"features", "office", "zones", "quiet", "sched", "selfcheck", "conwatch", "vollimit", "seq", "ntp", "officeuid", "lorarep", "lora_freq", "lora_sf", "lora_bw", "lora_pre", "lora_relay", "lxmf", "lxmf_name", "lxmf_to"};  // the same on every unit
 const char kSyncSep = '\x1f';
 constexpr size_t kSiteMax = 200000, kSitePiece = 420;
 uint16_t hash16(const std::string& t) {
@@ -134,6 +134,9 @@ const char* kHelp =
     "  lora repeater [ROOMS|off]  the building's radio: the first of these rooms that is online (any unit with a radio after them)\n"
     "  lora relay [on|off|N]  the building's radio also relays other people's Reticulum traffic, in N % of the airtime (10)\n"
     "  lora bw 125|250|500, lora preset school|ratspeak  radio settings; ratspeak = the T-Decks' 915 MHz, 250 kHz, SF11\n"
+    "  lxmf [on|off]        the office's LXMF address: text messages by LoRa to and from staff radios (T-Deck, Sideband)\n"
+    "  lxmf add ADDR [NAME] | remove ADDR|NAME | name TEXT   who gets the alarms (up to 8); the name the office shows\n"
+    "  lxmf send NAME|ADDR|all TEXT | lxmf test | lxmf announce | lxmf inbox\n"
     "  help                 this list\n"
     "  get [key]            show tuning parameters\n"
     "  set key value ...    change parameters now (not saved)\n"
@@ -600,8 +603,9 @@ void Intercom::syncTick() {
         }
         std::string rest;
         for (const char* k : kSchoolKeys)
-            if (std::string(k) != "sched") rest += (rest.empty() ? "" : std::string(1, kSyncSep)) + k + "=" + hal_.store->loadText(k);
+            if (std::string(k) != "sched" && std::string(k) != "lxmf_to") rest += (rest.empty() ? "" : std::string(1, kSyncSep)) + k + "=" + hal_.store->loadText(k);
         sendSigned(to, "sync 0 sched=" + sched_.toString());
+        sendSigned(to, "sync 0 lxmf_to=" + hal_.store->loadText("lxmf_to"));  // long: a message of its own
         const std::string r = sendSigned(to, "sync " + std::to_string(syncRev_) + " " + rest);
         event(EventKind::Info, s.from.room, "room %u: school settings sent to it (new, replaced or out of date)%s", unsigned(s.from.room),
               r.find("sent") == std::string::npos ? " - NOT SENT" : "");
@@ -1374,6 +1378,7 @@ std::string Intercom::command(const std::string& line, CmdSource src) {
     if (c == "sync" || c == "syncrev") return syncCommand(a, line);
     if (c == "siteget") return siteGet(a);
     if (c == "lora") return loraCommand(a);  // LoRa side channel (IntercomLora.cpp)
+    if (c == "lxmf") return lxmfCommand(a, line, src);  // the office's LXMF address (IntercomLora.cpp)
     if (c == "radiocall") {  // from the building's radio, over the network: a cut-off room's call, heard by radio
         if (src == CmdSource::Web) return "radiocall comes from the building's radio";
         const int room = a.size() == 3 ? std::atoi(a[1].c_str()) : 0;

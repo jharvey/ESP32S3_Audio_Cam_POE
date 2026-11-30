@@ -280,6 +280,7 @@ public:
     // The Reticulum relay's own task (main.cpp) calls this every 10 ms; without one, the audio tick does it.
     void loraRelayOwnTask() { lora_.relayOwnTask(true); }
     void loraRelayWork() { lora_.relayWork(); }
+    std::string lxmfJson() const;  // the office's LXMF address, for the office page
     uint16_t loraRepeaterRoom() const { return loraRepRoom_; }  // the emergency shown here was heard by radio (no network link)
     // Talkers heard since start, for tests: (unit key, frames played).
     const std::vector<std::pair<uint32_t, uint32_t>>& heard() const { return heard_; }
@@ -352,6 +353,25 @@ private:
     LoraLink::State loraState() const;
     std::vector<lora::PeopleEntry> loraPeople() const;
     void loraTick();
+    // The office's LXMF address (IntercomLora.cpp): short text messages over LoRa to and from staff radios.
+    struct LxIn {
+        int64_t utc;
+        std::string addr, name, text;
+        bool verified;
+    };
+    std::vector<LxIn> lxInbox_;      // an office unit: the last messages written to the office (newest last)
+    std::vector<std::string> lxSentLog_;  // ... and what became of the last messages it sent
+    uint8_t lxEmerg_ = 0;            // the building's radio: the alarm it last told the contacts about
+    bool lxWasSender_ = false;
+    std::vector<uint16_t> lxHelp_;   // ... and the rooms whose call for help it told them about
+    std::string lxmfCommand(const std::vector<std::string>& a, const std::string& line, CmdSource src);
+    std::string lxmfStatus() const;
+    std::string lxmfWho(const std::string& addr, const std::string& announced) const;
+    int lxmfSend(const std::string& who, const std::string& text, bool urgent, std::string* err);
+    void lxmfEvent(const LoraRelay::LxEvent& e);
+    void lxmfTook(const std::string& addr, bool verified, const std::string& announced, const std::string& text);
+    void lxmfNote(bool fault, const std::string& text);
+    void lxmfTick();
     uint8_t features_ = 0;
     uint16_t office_ = 0, office2_ = 0, actingWas_ = 0;
     std::vector<uint16_t> offices_;

@@ -45,6 +45,7 @@ recorded from the simulator are listed in [Docs/videos](Docs/videos/README.md).
 | | **Camera with a cover.** The camera is powered but a servo-driven cover blocks the lens. The cover opens only in an emergency, and it carries the room number, so a snapshot of the closed cover proves the camera works without showing the room. |
 | | **People sensor.** An mmWave radar (HLK-LD2410C on the board, or an LD2450 on a cable) tells the office how many people each unit sees, with no picture and no sound. |
 | | **Wired first, Wi-Fi and LoRa behind it.** PoE and Ethernet when the cable is there, Wi-Fi on battery, and LoRa (915 MHz) for calls and lockdown from a cut-off room through one building repeater. The LoRa side also relays other people's [Reticulum](https://reticulum.network/) traffic after school traffic, and never during an emergency. |
+| | **Radio messages to staff.** The office has an LXMF address. Staff with a T-Deck or Sideband get a text when a lockdown starts or a room calls for help, and can write back to the office. A message is only text: it can never start or clear an emergency. |
 | | **Looked after from the office.** The room number is the unit's address (room 214 is 10.42.2.14), two units on one number both show `dUP`, faults show on the office page, updates go over the network, USB or SD card, and a stand-in unit takes over if the office unit fails. |
 
 ## State
@@ -52,7 +53,8 @@ recorded from the simulator are listed in [Docs/videos](Docs/videos/README.md).
 Pre-hardware (30 Nov 2026). No board has been made yet, so nothing here has run on real
 hardware.
 
-- **Firmware 0.5.7:** builds for the ESP32-S3, and the simulator self-test passes (506 checks).
+- **Firmware 0.5.8:** builds for the ESP32-S3, and the simulator self-test passes (534 checks). The radio
+  messages also pass a test against the reference Python LXMF, both ways.
 - **Board:** every assembled part is placed on the top side of a 4-layer board. Routing and the
   design-rule check are not finished ([Docs/routing_handoff.md](Docs/routing_handoff.md)).
 - **Cases:** three versions (room, office, mobile) are modelled; none has been printed and test fitted.
@@ -119,7 +121,7 @@ firmware\tools\update-unit.bat setup --flash --unit 214 --webpass <web password>
 | [Docs/bring-up.md](Docs/bring-up.md) | First-board checklist |
 | [Docs/roadmap.md](Docs/roadmap.md) | Every feature, built or planned, with its status |
 
-The guides do not yet cover the volume buttons, the new office page or the lockdown voice.
+The guides do not yet cover the volume buttons, the new office page layout or the lockdown voice.
 
 ## Build and test
 

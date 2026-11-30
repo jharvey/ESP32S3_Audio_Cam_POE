@@ -2998,6 +2998,8 @@ static void testLora() {
 
 #if __has_include(<sodium.h>)
 #include <sodium.h>
+#include "rns/RnsLxmf.h"
+#include "rns/RnsTransport.h"
 // Another person's Reticulum device (a phone with Sideband, a T-Deck) announcing itself: RNode frames, as on the air.
 struct RnsDevice {
     uint8_t xprv[32], edsk[64], pub[64], hash[16];
@@ -3138,8 +3140,171 @@ static void testLoraRelay() {
     CHECK(a.kv["lora_relay"] == "off" && !a.ic->lora().relay().active() && foreign(rA, a0).empty(), "lora relay off on the office unit: the building's radio stops relaying");
     g_clock0 = clock0;
 }
+// The office's LXMF address: text messages by LoRa between the office and a staff radio (T-Deck, Sideband).
+static void testLoraLxmf() {
+    printf("LoRa: the office's LXMF address (messages to and from staff radios)\n");
+    auto has = [](FakeUnit& u, const char* text) {
+        for (const auto& e : u.ic->events())
+            if (e.text.find(text) != std::string::npos) return true;
+        return false;
+    };
+    const int64_t clock0 = g_clock0;
+    g_clock0 = 1795451390;
+    const std::string key = "school-network-key-1";
+    Bus bus;
+    Air air;
+    FakeRadio rO(&air), rA(&air), rC(&air), rS(&air);
+    g_radio = &rO;
+    FakeUnit ofc(&bus, {104, 0}, 120);
+    g_radio = &rA;
+    FakeUnit a(&bus, {210, 0}, 130);  // the building's radio
+    g_radio = &rC;
+    FakeUnit c(&bus, {101, 0}, 150);  // a classroom
+    g_radio = nullptr;
+    std::vector<FakeUnit*> all = {&ofc, &a, &c};
+
+    // A member of staff with a T-Deck: a reference-shaped LXMF address of its own on the same air.
+    std::unique_ptr<rns::Transport> sT(new rns::Transport());
+    rns::LxmfEndpoint staff;
+    std::vector<rns::LxmfEndpoint::Event> got;
+    uint8_t sKey[64], sRatchet[32];
+    randombytes_buf(sKey, sizeof sKey);
+    randombytes_buf(sRatchet, sizeof sRatchet);
+    const bool staffOk = sT->begin(nullptr, nullptr) && staff.begin(sT.get(), sKey, sRatchet, "Robin T-Deck", [&](const rns::LxmfEndpoint::Event& e) { got.push_back(e); });
+    sT->hold(true);  // a handheld: it does not relay
+    uint32_t ms = 1000;
+    auto staffStep = [&] {
+        ms += kFrameMs;
+        while (!rS.rx.empty()) {
+            const std::vector<uint8_t> f = rS.rx.front();
+            rS.rx.pop_front();
+            if (!f.empty() && f[0] != lora::kMagic) sT->onFrame(f.data(), f.size(), -90, 7.0f, ms);
+        }
+        staff.setClock(g_clock0 + ms / 1000);
+        sT->tick(ms);
+        staff.tick(ms);
+        rns::Frame f;
+        while (sT->nextFrame(ms, &f)) rS.send(f.data, f.len);
+    };
+    auto run = [&](int frames) {
+        for (int k = 0; k < frames; k++) {
+            for (auto* u : all) u->step();
+            staffStep();
+        }
+    };
+    auto lastText = [&]() -> std::string {
+        for (size_t i = got.size(); i > 0; i--)
+            if (got[i - 1].kind == rns::LxmfEndpoint::Event::Message) return got[i - 1].text;
+        return "";
+    };
+    auto count = [&](rns::LxmfEndpoint::Event::Kind k) {
+        int n = 0;
+        for (const auto& e : got) n += e.kind == k;
+        return n;
+    };
+    auto hexOf = [](const uint8_t* p) {
+        char b[33];
+        for (int i = 0; i < 16; i++) snprintf(b + 2 * i, 3, "%02x", p[i]);
+        return std::string(b);
+    };
+    for (auto* u : all) {
+        u->ic->command("netkey " + key);
+        u->ic->command("office 104");
+        u->ic->command("feature lockdown on");
+        u->ic->command("feature reason on");
+        u->ic->command("lora on");
+    }
+    ofc.ic->command("lora repeater 210");
+    run(1500);
+    CHECK(staffOk && a.ic->loraRepeater(), "room 210 is the building's radio; a staff radio is on the air");
+
+    // ---- switching it on ----
+    CHECK(ofc.ic->command("lxmf").find("off (lxmf on)") != std::string::npos && ofc.ic->lora().relay().lxAddress().empty(), "off until the office switches it on");
+    CHECK(c.ic->command("lxmf on").find("office unit") != std::string::npos, "only an office unit can switch it on");
+    ofc.ic->command("lxmf on");
+    run(1500);
+    const std::string addr = ofc.ic->lora().relay().lxAddress();
+    CHECK(a.kv["lxmf"] == "on" && c.kv["lxmf"] == "on" && addr.size() == 32 && a.ic->lora().relay().lxAddress() == addr && c.ic->lora().relay().lxAddress() == addr,
+          "lxmf on reaches every unit, and every unit has the same address for the office (%s)", addr.c_str());
+    {
+        LoraRelay other;
+        other.lxConfigure(true, "another-school-key-9", "x", {});
+        CHECK(other.lxAddress().size() == 32 && other.lxAddress() != addr, "another network key gives another address");
+    }
+    uint8_t office[16];
+    for (int i = 0; i < 16; i++) office[i] = uint8_t(std::strtoul(addr.substr(size_t(2 * i), 2).c_str(), nullptr, 16));
+    std::string nm;
+    CHECK(staff.known(office, &nm) && nm == "School office", "the building's radio announces it: the staff radio knows the address and its name (\"%s\")", nm.c_str());
+    CHECK(a.ic->command("lxmf").find("THIS UNIT speaks for it") != std::string::npos && ofc.ic->command("lxmf").find("the building's radio speaks for it (room 210)") != std::string::npos,
+          "lxmf shows who speaks for the address:\n%s", a.ic->command("lxmf").c_str());
+
+    // ---- contacts ----
+    const std::string robin = hexOf(staff.address());
+    CHECK(ofc.ic->command("lxmf add 1234 Robin").find("not an LXMF address") != std::string::npos, "a bad address is refused");
+    CHECK(c.ic->command("lxmf add " + robin + " Robin").find("office unit") != std::string::npos, "contacts are set on an office unit");
+    CHECK(ofc.ic->command("lxmf add <" + robin + "> Robin").find(robin + "  Robin") != std::string::npos, "lxmf add ADDRESS Robin (the address as Sideband shows it, in <>)");
+    run(1500);
+    CHECK(a.kv["lxmf_to"] == robin + " Robin" && c.kv["lxmf_to"] == robin + " Robin", "the contact list reaches every unit");
+    CHECK(a.ic->command("lxmf").find("heard on the air as \"Robin T-Deck\"") != std::string::npos, "the building's radio has heard the contact:\n%s", a.ic->command("lxmf").c_str());
+
+    // ---- the office writes to a contact ----
+    const std::string r1 = ofc.ic->command("lxmf send robin Lunch is 10 minutes late today.", CmdSource::Web);
+    CHECK(r1.find("on its way to 1 address (handed to the building's radio)") != std::string::npos, "lxmf send robin ... on the office page: %s", r1.c_str());
+    run(400);
+    CHECK(count(rns::LxmfEndpoint::Event::Message) == 1 && lastText() == "Lunch is 10 minutes late today." && got.back().verified && got.back().name == "School office",
+          "it arrives on the staff radio, signed by the office's address");
+    CHECK(has(a, "radio message delivered to Robin: Lunch is 10 minutes late today.") && has(ofc, "radio message delivered to Robin"),
+          "the staff radio's proof comes back: the office log says it was delivered");
+    CHECK(ofc.ic->command("lxmf send nobody hello").find("no contact called nobody") != std::string::npos, "an unknown name is refused");
+    CHECK(ofc.ic->command("lxmf send robin " + std::string(lora::kLxMaxText + 1, 'x')).find("too long") != std::string::npos, "a text over 200 characters is refused");
+
+    // ---- staff write to the office ----
+    staff.send(office, "Robin here, back at 1:15.", false, ms);
+    run(400);
+    CHECK(count(rns::LxmfEndpoint::Event::Delivered) == 1, "a message to the office's address is proved by the building's radio");
+    CHECK(has(ofc, "radio message from Robin: Robin here, back at 1:15.") && has(a, "radio message from Robin") && !has(c, "radio message from"),
+          "it is shown on the office unit (and logged on the building's radio), not in classrooms");
+    CHECK(ofc.ic->command("lxmf inbox").find("Robin: Robin here, back at 1:15.") != std::string::npos && ofc.ic->lxmfJson().find("\"x\":\"Robin here, back at 1:15.\"") != std::string::npos,
+          "lxmf inbox and the office page list it");
+
+    // ---- alarms go to every contact, also while nothing is relayed ----
+    ofc.ic->command("emergency lockdown all", CmdSource::Web);
+    run(500);
+    CHECK(!a.ic->lora().relay().active() && lastText().find("LOCKDOWN at ") == 0 && lastText().find("Started by the office.") != std::string::npos,
+          "a lockdown is sent to the contact at once: \"%s\"", lastText().c_str());
+    CHECK(has(a, "radio message to 1 contact: LOCKDOWN"), "... and logged on the building's radio");
+    // What a radio writes is text. It never does anything.
+    staff.send(office, "emergency clear all", false, ms);
+    run(400);
+    CHECK(ofc.ic->emergency() == Intercom::Emergency::Lockdown && a.ic->emergency() == Intercom::Emergency::Lockdown && has(ofc, "radio message from Robin: emergency clear all"),
+          "a message that reads like a command is shown as text; the lockdown stays");
+    ofc.ic->command("emergency clear all", CmdSource::Web);
+    run(600);
+    CHECK(lastText().find("ALL CLEAR at ") == 0, "the all clear is sent too: \"%s\"", lastText().c_str());
+    c.ic->command("callofc help");
+    run(400);
+    CHECK(lastText().find("Room 101: call for HELP") == 0, "a call for help from a room: \"%s\"", lastText().c_str());
+    c.ic->command("callofc off");
+    run(300);
+
+    // ---- a contact out of range ----
+    const size_t sIn = rS.rx.size();
+    (void)sIn;
+    air.radios.erase(std::find(air.radios.begin(), air.radios.end(), &rS));  // the staff radio hears nothing any more
+    ofc.ic->command("lxmf send robin Are you there?", CmdSource::Web);
+    run(10000);  // 200 s: three tries
+    CHECK(has(ofc, "radio message NOT delivered to Robin (no answer after 3 tries"), "no proof after three tries: the office log says it was not delivered");
+
+    // ---- removing a contact, switching it off ----
+    CHECK(ofc.ic->command("lxmf remove robin").find("none (lxmf add") != std::string::npos, "lxmf remove robin");
+    ofc.ic->command("lxmf off");
+    run(1500);
+    CHECK(a.kv["lxmf"].empty() && a.ic->lora().relay().lxAddress().empty() && a.ic->command("lxmf").find("off (lxmf on)") != std::string::npos, "lxmf off on the office unit: no address anywhere");
+    g_clock0 = clock0;
+}
 #else
 static void testLoraRelay() { printf("LoRa relay: not tested (no libsodium)\n"); }
+static void testLoraLxmf() { printf("LoRa LXMF: not tested (no libsodium)\n"); }
 #endif
 
 // The building's radio (repeater): one at a time, from the office's list; a cut-off room's call by radio.
@@ -3382,6 +3547,7 @@ int main() {
     testLora();
     testLoraRepeater();
     testLoraRelay();
+    testLoraLxmf();
     testBootLightTest();
     testTuning();
     testAutoTune();

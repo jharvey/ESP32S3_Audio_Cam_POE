@@ -118,7 +118,14 @@ def school_json():
     return {"self": "104", "fw": FW, "tests_locked": False,
             "site": {"ok": False, "rev": 0, "hash": 0, "size": 0}, "pinbad": [],
             "features": 1 | 2 | 8 | 64 | 128, "conwatch": 0, "vollimit": [-40, 12], "seq": [7, 7, 7], "office": 104, "standin": 105, "acting": 104,
-            "offices": [104, 105], "zones": [], "queue": [], "units": us}
+            "offices": [104, 105], "zones": [], "queue": [], "units": us,
+            # The office's LXMF address (Setup, S.7 Radio messages). Made-up addresses and people.
+            "lxmf": {"on": True, "addr": "4543f8b8cbc3ba214e35e4447e495b4a", "name": "School office", "radio": True, "speaker": 301, "me": False,
+                     "clock": True, "max": 200,
+                     "to": [{"a": "6bc54aceb0b34e3746a8fc62b78b94d9", "n": "Robin", "heard": None, "as": ""},
+                            {"a": "0d2f6a1c9b7e4a53810c5e7f9a2b4c6d", "n": "Sage", "heard": None, "as": ""}],
+                     "in": [{"t": int(time.time()) - 600, "a": "6bc54aceb0b34e3746a8fc62b78b94d9", "n": "Robin", "x": "Robin here, back at 1:15.", "v": True}],
+                     "sent": ["radio message delivered to Robin: Lunch is 10 minutes late today."]}}
 
 
 class H(BaseHTTPRequestHandler):

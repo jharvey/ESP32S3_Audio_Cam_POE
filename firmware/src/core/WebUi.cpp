@@ -436,7 +436,7 @@ std::string WebUi::schoolJson() {
     std::string pinBad;
     for (uint16_t r : ic_.officeMismatch()) pinBad += (pinBad.empty() ? "" : ",") + std::to_string(r);
     std::string extra = std::string("\"site\":{\"ok\":") + (ic_.siteAvailable() ? "true" : "false") + ",\"rev\":" + std::to_string(ic_.siteRev()) +
-                        ",\"hash\":" + std::to_string(ic_.siteHash()) + ",\"size\":" + std::to_string(ic_.siteSize()) + "},\"pinbad\":[" + pinBad + "],\"features\":" + std::to_string(ic_.features()) + ",\"conwatch\":" + std::to_string(ic_.consoleWatchMin()) + ",\"vollimit\":[" + std::to_string(int(ic_.volumeMinDb())) + "," + std::to_string(int(ic_.volumeMaxDb())) +
+                        ",\"hash\":" + std::to_string(ic_.siteHash()) + ",\"size\":" + std::to_string(ic_.siteSize()) + "},\"pinbad\":[" + pinBad + "],\"features\":" + std::to_string(ic_.features()) + ",\"lxmf\":" + ic_.lxmfJson() + ",\"conwatch\":" + std::to_string(ic_.consoleWatchMin()) + ",\"vollimit\":[" + std::to_string(int(ic_.volumeMinDb())) + "," + std::to_string(int(ic_.volumeMaxDb())) +
                         "],\"seq\":[" + std::to_string(ic_.seqBits(Intercom::Emergency::Lockdown)) + "," + std::to_string(ic_.seqBits(Intercom::Emergency::Evacuate)) + "," + std::to_string(ic_.seqBits(Intercom::Emergency::Shelter)) + "]" + ",\"office\":" + std::to_string(ic_.officeRoom()) +
                         ",\"standin\":" + std::to_string(ic_.officeStandIn()) + ",\"acting\":" + std::to_string(ic_.actingOffice()) + ",\"offices\":[" + officeList + "],\"zones\":[";
     bool firstX = true;

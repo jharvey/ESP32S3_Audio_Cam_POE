@@ -17,8 +17,12 @@
 //    Proofs for plain packets we passed on find their way back through a reverse table.
 //  - De-duplication by packet hash (bounded list).
 //
-// Limits: one interface only. No IFAC (frames with the IFAC flag are counted and dropped). No local
-// destinations, no LXMF, no resources of our own. Announce stamps and path request stamps are relayed
+// One local destination (setLocal, used by the office's LXMF address in RnsLxmf.h): packets for it are
+// handed to the owner, path requests for it are answered by the owner, and the owner's own packets
+// (sendOwn) go out before anything relayed, also while relaying is held.
+//
+// Limits: one interface only. No IFAC (frames with the IFAC flag are counted and dropped). No links
+// or resources of our own. Announce stamps and path request stamps are relayed
 // untouched but not checked (the reference does not enforce them yet). Link MTU signalling in link
 // requests is removed when we pass them on, as the reference does for an RNode interface, so links
 // through us use the 500-byte MTU. No announce rate limiting per destination, no path re-balancing.
@@ -54,6 +58,7 @@ struct Frame {
     uint32_t notBeforeMs = 0;
     FrameKind kind = FrameKind::Data;
     bool firstOfTwo = false;     // the next frame is the second half; send it right after this one
+    bool own = false;            // from our local destination (sendOwn), not relayed
 };
 
 struct Stats {
@@ -82,6 +87,7 @@ struct Stats {
     uint32_t dropBadLinkProof = 0;
     uint32_t dropPathRequest = 0;     // malformed, repeated or rate limited path request
     uint32_t dropQueueFull = 0, dropTooLate = 0, dropHeld = 0, dropCleared = 0;
+    uint32_t localIn = 0, ownOut = 0, ownProofs = 0;  // the local destination: packets for it, sent by it, proofs for them
     uint16_t paths = 0, links = 0;
 };
 
@@ -117,8 +123,8 @@ public:
     bool nextFrame(uint32_t nowMs, Frame* out);  // false = nothing ready to send now
     bool hasFrame(uint32_t nowMs) const;
     size_t queued() const;                        // frames waiting, ready or not
-    void dropQueued();                            // drops everything waiting (an emergency)
-    void hold(bool on);                           // while on, nothing new is queued (tables still learn)
+    void dropQueued();                            // drops everything relayed that is waiting (an emergency)
+    void hold(bool on);                           // while on, nothing relayed is queued (tables still learn)
     bool held() const { return held_; }
 
     const Stats& stats() const { return st_; }
@@ -131,6 +137,24 @@ public:
         uint32_t expiresMs;
     };
     bool path(const uint8_t dest[kHashLen], PathInfo* out) const;
+
+    // ---- one local destination ----
+    // A DATA packet for the local destination (already checked as not heard before). hash = its packet hash.
+    using LocalFn = std::function<void(const Packet& p, const uint8_t hash[kFullHashLen], uint32_t nowMs)>;
+    // A proof that no relayed packet was waiting for: dest = the truncated hash of the packet it proves.
+    using ProofFn = std::function<void(const uint8_t dest[kHashLen], const uint8_t* data, size_t len, uint32_t nowMs)>;
+    // Someone asks for the path to the local destination: the owner announces.
+    using AskedFn = std::function<void(uint32_t nowMs)>;
+    void setLocal(const uint8_t dest[kHashLen], LocalFn onData, ProofFn onProof, AskedFn onAsked);
+    void clearLocal();
+    // Sends a packet of our own. A DATA packet for a SINGLE destination goes by the path table (false =
+    // no path known); announces and proofs are broadcast. hashOut (optional) gets the packet hash.
+    bool sendOwn(const Packet& p, FrameKind kind, uint32_t nowMs, uint8_t hashOut[kFullHashLen] = nullptr);
+    size_t ownQueued() const;                     // packets of our own still waiting
+    // The newest announce heard from a destination: its key, name hash, blob, [ratchet], signature, app data.
+    bool announceOf(const uint8_t dest[kHashLen], const uint8_t** data, size_t* len, bool* hasRatchet) const;
+    // Asks the neighbourhood for the path to a destination (at most one a second in all).
+    bool requestPath(const uint8_t dest[kHashLen], uint32_t nowMs);
     bool hasLink(const uint8_t linkId[kHashLen], bool* validated = nullptr) const;
 
     static constexpr uint32_t kPathExpireMs = 7u * 24 * 3600 * 1000;  // a week, as the reference
@@ -186,6 +210,7 @@ private:
         uint8_t dest[kHashLen];
         uint32_t notBeforeMs = 0, seq = 0;
         uint16_t len = 0;
+        bool own = false;
         uint8_t raw[kPacketMax];
     };
 
@@ -211,7 +236,7 @@ private:
     AnnEntry* findAnn(const uint8_t* dest, bool pathResponse);
     void setAnn(const uint8_t* dest, bool pathResponse, uint32_t due, uint8_t retries, uint8_t hops);
     DiscEntry* findDisc(const uint8_t* dest);
-    bool queue(FrameKind kind, const uint8_t* dest, const uint8_t* raw, size_t len, uint32_t notBefore);
+    bool queue(FrameKind kind, const uint8_t* dest, const uint8_t* raw, size_t len, uint32_t notBefore, bool own = false);
     void unqueueAnnounce(const uint8_t* dest);
     void repeat(const uint8_t* raw, size_t len, uint8_t hops, uint32_t now);
     uint32_t randomMs(uint32_t max);
@@ -222,6 +247,13 @@ private:
     uint8_t id_[kHashLen] = {};
     uint8_t pub_[kPubKeyLen] = {};
     uint8_t prDest_[kHashLen] = {};   // rnstransport.path.request
+    bool haveLocal_ = false;
+    uint8_t localDest_[kHashLen] = {};
+    LocalFn localFn_;
+    ProofFn proofFn_;
+    AskedFn askedFn_;
+    uint32_t lastOwnPrMs_ = 0;
+    bool ownPrSent_ = false;
     Deframer deframer_;
     uint32_t deframerDropped_ = 0;
     int rssi_ = 0;

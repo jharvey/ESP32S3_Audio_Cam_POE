@@ -272,6 +272,7 @@ LoraLink::State Intercom::loraState() const {
     st.power = power_.source == PowerSource::Battery ? 1 : 0;
     st.battery = power_.hasBattery ? power_.batteryPct : 255;
     st.uptimeS = frame_ * kFrameMs / 1000;
+    st.utc = utcNow();
     return st;
 }
 
@@ -327,6 +328,10 @@ void Intercom::loraTick() {
     std::vector<LoraLink::Note> notes;
     lora_.tick(loraState(), &notes);
     for (const LoraLink::Note& n : notes) {
+        if (n.lx) {
+            lxmfEvent(n.lxEvent);
+            continue;
+        }
         if (!n.text.empty()) event(n.fault ? EventKind::Fault : EventKind::Info, n.room, "%s", n.text.c_str());
         if (n.call) loraHeardRoom(n.callRoom, n.callFlags);
         if (n.answer == lora::kAnswerClosed && (callingOffice_ || silentHelp())) {
@@ -352,6 +357,7 @@ void Intercom::loraTick() {
             emergByRadio_ = false;
         }
     }
+    lxmfTick();
     // The network link is back: from now on the office's word over the network counts.
     if (emergByRadio_ && link_ != LinkType::None) {
         if (!loraLinkAt_) loraLinkAt_ = frame_ ? frame_ : 1;

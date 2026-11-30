@@ -139,6 +139,9 @@ void Transport::handle(const uint8_t* raw, size_t len, uint32_t now) {
 
     if (p.type == PacketType::Announce) {
         handleAnnounce(p, len, now);
+    } else if (haveLocal_ && p.type == PacketType::Data && p.destType == DestType::Single && same(p.dest, localDest_)) {
+        st_.localIn++;
+        if (localFn_) localFn_(p, hash, now);
     } else if (p.destType == DestType::Plain && p.type == PacketType::Data && same(p.dest, prDest_)) {
         handlePathRequest(p, now);
     } else if (p.header2) {
@@ -163,6 +166,7 @@ void Transport::handleAnnounce(const Packet& p, size_t rawLen, uint32_t now) {
         st_.dropTooBig++;
         return;
     }
+    if (haveLocal_ && same(p.dest, localDest_)) return;  // our own, passed on by a neighbour
     size_t ratchet = p.contextFlag ? kRatchetLen : 0;
     if (p.destType != DestType::Single || p.dataLen < kAnnMin + ratchet) {
         st_.dropMalformed++;
@@ -336,6 +340,11 @@ void Transport::handlePathRequest(const Packet& p, uint32_t now) {
     }
     rememberTag(tagHash);
     st_.pathRequestsIn++;
+    if (haveLocal_ && same(dest, localDest_)) {  // for us: the owner announces
+        st_.pathRequestsAnswered++;
+        if (askedFn_) askedFn_(now);
+        return;
+    }
 
     PathEntry* pe = findPath(dest);
     if (pe) {
@@ -554,6 +563,91 @@ void Transport::handleProof(const Packet& p, const uint8_t* raw, size_t len, uin
             return;
         }
     }
+    if (haveLocal_ && proofFn_) proofFn_(p.dest, p.data, p.dataLen, now);
+}
+
+// ---- the local destination ----
+
+void Transport::setLocal(const uint8_t dest[kHashLen], LocalFn onData, ProofFn onProof, AskedFn onAsked) {
+    memcpy(localDest_, dest, kHashLen);
+    localFn_ = onData;
+    proofFn_ = onProof;
+    askedFn_ = onAsked;
+    haveLocal_ = true;
+}
+
+void Transport::clearLocal() {
+    haveLocal_ = false;
+    for (TxItem& t : txq_)
+        if (t.used && t.own) t.used = false;
+}
+
+bool Transport::sendOwn(const Packet& p, FrameKind kind, uint32_t nowMs, uint8_t hashOut[kFullHashLen]) {
+    if (!ready_) return false;
+    Packet q = p;
+    q.hops = 0;
+    q.header2 = false;
+    q.transport = false;
+    if (q.type == PacketType::Data && q.destType == DestType::Single) {
+        PathEntry* pe = findPath(q.dest);
+        if (!pe) return false;
+        if (pe->hops > 1) {  // through the transport node the announce came from
+            q.header2 = true;
+            q.transport = true;
+            memcpy(q.transportId, pe->nextHop, kHashLen);
+        }
+        pe->seenMs = nowMs;
+    }
+    uint8_t raw[kMtu];
+    size_t n = build(q, raw, sizeof raw);
+    if (!n) return false;
+    uint8_t hash[kFullHashLen];
+    packetHash(raw, n, hash);
+    if (hashOut) memcpy(hashOut, hash, kFullHashLen);
+    rememberHash(hash);  // our own packet, heard back from a relay, is not for us
+    if (!queue(kind, q.dest, raw, n, nowMs, true)) return false;
+    st_.ownOut++;
+    return true;
+}
+
+size_t Transport::ownQueued() const {
+    size_t n = 0;
+    for (const TxItem& t : txq_) n += t.used && t.own;
+    return n;
+}
+
+bool Transport::announceOf(const uint8_t dest[kHashLen], const uint8_t** data, size_t* len, bool* hasRatchet) const {
+    const PathEntry* pe = findPath(dest);
+    if (!pe || pe->annLen < kAnnMin) return false;
+    if (data) *data = pe->ann;
+    if (len) *len = pe->annLen;
+    if (hasRatchet) *hasRatchet = pe->annContextFlag;
+    return true;
+}
+
+bool Transport::requestPath(const uint8_t dest[kHashLen], uint32_t nowMs) {
+    if (!ready_ || (ownPrSent_ && !due(nowMs, lastOwnPrMs_ + 1000))) return false;
+    uint8_t data[kPrPlain];
+    memcpy(data, dest, kHashLen);
+    memcpy(data + kHashLen, id_, kHashLen);
+    crypto::randomBytes(data + 2 * kHashLen, kHashLen);
+    Packet q;
+    q.destType = DestType::Plain;
+    q.type = PacketType::Data;
+    memcpy(q.dest, prDest_, kHashLen);
+    q.data = data;
+    q.dataLen = sizeof data;
+    uint8_t raw[kHeader1Len + kPrPlain];
+    size_t n = build(q, raw, sizeof raw);
+    if (!n || !queue(FrameKind::PathRequest, dest, raw, n, nowMs, true)) return false;
+    uint8_t u[2 * kHashLen], tagHash[kHashLen];  // a neighbour passing it on is not asked to us again
+    memcpy(u, dest, kHashLen);
+    memcpy(u + kHashLen, data + 2 * kHashLen, kHashLen);
+    truncatedHash(u, sizeof u, tagHash);
+    rememberTag(tagHash);
+    lastOwnPrMs_ = nowMs;
+    ownPrSent_ = true;
+    return true;
 }
 
 void Transport::repeat(const uint8_t* raw, size_t len, uint8_t hops, uint32_t now) {
@@ -615,8 +709,8 @@ uint32_t Transport::randomMs(uint32_t max) {
 
 // ---- output queue ----
 
-bool Transport::queue(FrameKind kind, const uint8_t* dest, const uint8_t* raw, size_t len, uint32_t notBefore) {
-    if (held_) {
+bool Transport::queue(FrameKind kind, const uint8_t* dest, const uint8_t* raw, size_t len, uint32_t notBefore, bool own) {
+    if (held_ && !own) {
         st_.dropHeld++;
         return false;
     }
@@ -631,16 +725,18 @@ bool Transport::queue(FrameKind kind, const uint8_t* dest, const uint8_t* raw, s
             break;
         }
     if (!slot) {
-        // Full: a lower kind pushes out the newest of the highest kind waiting.
+        // Full: a lower kind pushes out the newest of the highest kind waiting. Our own packets push out
+        // anything relayed and are never pushed out.
         TxItem* worst = nullptr;
         for (TxItem& t : txq_)
-            if (!worst || t.kind > worst->kind || (t.kind == worst->kind && static_cast<int32_t>(t.seq - worst->seq) > 0))
+            if (!t.own && (!worst || t.kind > worst->kind || (t.kind == worst->kind && static_cast<int32_t>(t.seq - worst->seq) > 0)))
                 worst = &t;
         st_.dropQueueFull++;
-        if (!worst || worst->kind <= kind) return false;
+        if (!worst || (!own && worst->kind <= kind)) return false;
         slot = worst;
     }
     slot->used = true;
+    slot->own = own;
     slot->kind = kind;
     memcpy(slot->dest, dest, kHashLen);
     slot->notBeforeMs = notBefore;
@@ -666,7 +762,8 @@ bool Transport::nextFrame(uint32_t nowMs, Frame* out) {
     TxItem* best = nullptr;
     for (TxItem& t : txq_) {
         if (!t.used || !due(nowMs, t.notBeforeMs)) continue;
-        if (!best || t.kind < best->kind || (t.kind == best->kind && static_cast<int32_t>(t.seq - best->seq) < 0))
+        if (!best || (t.own && !best->own) ||
+            (t.own == best->own && (t.kind < best->kind || (t.kind == best->kind && static_cast<int32_t>(t.seq - best->seq) < 0))))
             best = &t;
     }
     if (!best) return false;
@@ -683,7 +780,9 @@ bool Transport::nextFrame(uint32_t nowMs, Frame* out) {
     out->notBeforeMs = best->notBeforeMs;
     out->kind = best->kind;
     out->firstOfTwo = k == 2;
+    out->own = best->own;
     if (k == 2) {
+        second_.own = best->own;
         second_.len = static_cast<uint8_t>(n2);
         second_.notBeforeMs = best->notBeforeMs;
         second_.kind = best->kind;
@@ -711,11 +810,11 @@ size_t Transport::queued() const {
 
 void Transport::dropQueued() {
     for (TxItem& t : txq_)
-        if (t.used) {
+        if (t.used && !t.own) {
             t.used = false;
             st_.dropCleared++;
         }
-    if (haveSecond_) {
+    if (haveSecond_ && !second_.own) {
         haveSecond_ = false;
         st_.dropCleared++;
     }

@@ -114,6 +114,17 @@ std::string describe(const Msg& m);  // one line of plain text
 // Time on the air in ms (explicit header, CRC on, 8 symbols of preamble).
 uint32_t airtimeMs(size_t bytes, const LoraConfig& c);
 
+// The people the office's LXMF address writes to (school setting "lxmf_to": "ADDRESS name;ADDRESS name").
+struct LxTo {
+    std::string addr;  // 32 hex digits, lower case
+    std::string name;
+};
+constexpr size_t kMaxLxTo = 8;
+constexpr size_t kLxMaxText = 200;  // characters in one message from the office
+std::vector<LxTo> lxToList(const std::string& setting);
+std::string lxToText(const std::vector<LxTo>& list);
+bool lxAddrOk(const std::string& a);  // 32 hex digits
+
 }  // namespace lora
 
 class LoraLink {
@@ -135,6 +146,7 @@ public:
         std::vector<lora::HelpEntry> help;  // rooms waiting for help (help needed or silent)
         uint8_t online = 0, offline = 0, power = 0, battery = 255;
         uint32_t uptimeS = 0;
+        int64_t utc = 0;       // seconds since 1970, 0 = no clock yet (LXMF messages carry the time)
     };
     // Something for the unit to log or show.
     struct Note {
@@ -148,6 +160,8 @@ public:
         uint16_t callRoom = 0;
         uint8_t callFlags = 0;
         uint8_t answer = 0;    // an ANSWER for this cut-off unit (signed): lora::kAnswer*
+        bool lx = false;       // from the office's LXMF address (text is empty then): see lxEvent
+        LoraRelay::LxEvent lxEvent;
     };
     using PeopleFn = std::function<std::vector<lora::PeopleEntry>()>;
 
@@ -163,6 +177,12 @@ public:
     void relayWork() { relay_.work(); }
     const LoraRelay& relay() const { return relay_; }
     uint32_t relaySent() const { return relaySent_; }
+    // The office's LXMF address (LoraRelay.h). The building's radio speaks for it.
+    LoraRelay& lx() { return relay_; }
+    bool lxOn() const { return lxOn_; }
+    const std::string& lxName() const { return lxName_; }
+    const std::vector<lora::LxTo>& lxTo() const { return lxTo_; }
+    std::string lxStatus(const State& st) const;
     void answer(uint16_t room, uint8_t what);      // the building's radio tells a cut-off unit (ANSWER)
     // Units heard saying "I am the building's radio" (a signed heartbeat): room -> frame last heard.
     const std::map<uint16_t, uint32_t>& repeatersHeard() const { return heardRep_; }
@@ -232,6 +252,13 @@ private:
     int32_t relayBudgetMs_ = 0;
     LoraRelay::Frame relayHalf_;    // the second half of a long packet, sent straight after the first
     uint32_t relaySent_ = 0, relayOverBudget_ = 0, foreignIn_ = 0;
+
+    // The office's LXMF messages: the school's own, so they go before anything relayed, with airtime of their own.
+    bool lxOn_ = false, lxAlarm_ = false;
+    std::string lxName_;
+    std::vector<lora::LxTo> lxTo_;
+    int32_t lxBudgetMs_ = 30000;
+    uint32_t lxAt_ = 0, lxSent_ = 0, lxOverBudget_ = 0;
 
     // A receiver's answers.
     struct AckDone {
