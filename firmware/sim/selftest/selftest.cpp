@@ -334,6 +334,8 @@ struct FakeUnit : INet, ILinks, IPower, IPanel, IStore, ILog, ILamps, IDiag, IFi
     void useLink(LinkType l) override { used = l; }
     PowerState read() override { return pw; }
     uint8_t buttons() override { return held; }
+    uint8_t volHeld = 0;  // bit 0 = VOL+, bit 1 = VOL-
+    uint8_t volumeButtons() override { return volHeld; }
     std::vector<std::string> shown;  // every display change, 3 chars + dots byte
     uint32_t rgbSeen = 0;
     uint8_t lampSeen = 0;            // bit n: lamp n was switched on
@@ -961,7 +963,10 @@ static void testPanelDriver() {
     CHECK(board::buttonsFromInputs(0xFFFF) == 0, "nothing pressed -> no buttons");
     CHECK(board::buttonsFromInputs(uint16_t(~((1u << 1) | (1u << 2)))) == ((1u << kBtnMode) | (1u << kBtnUp)),
           "MODE + UP together are both seen (the old key scan saw one)");
-    CHECK(board::buttonsFromInputs(uint16_t(~(1u << 13))) == 0, "free inputs P15-P17 do nothing");
+    CHECK(board::buttonsFromInputs(uint16_t(~(7u << 13))) == 0, "P15-P17 are no ordinary buttons");
+    CHECK(board::volumeFromInputs(0xFFFF) == 0 && board::volumeFromInputs(uint16_t(~(1u << 13))) == 1 && board::volumeFromInputs(uint16_t(~(1u << 14))) == 2 &&
+              board::volumeFromInputs(uint16_t(~1u)) == 0,
+          "U22 P15 low -> PB13 VOL+, P16 low -> PB14 VOL-, TALK is neither");
     uint8_t got = 0;
     chip.keyCode = 0xFF;
     tm.readKeys(&got);
@@ -3258,7 +3263,122 @@ static void testLoraRepeater() {
     g_clock0 = clock0;
 }
 
+static void testSetupExtras() {
+    printf("Setup extras: volume limits, parts of an emergency sequence, a group call answered at one unit\n");
+    const std::string::size_type npos = std::string::npos;
+    {   // ---- volume limits: the buttons and "vol" stay inside them ----
+        Bus bus;
+        FakeUnit a(&bus, {101, 0}, 140);
+        CHECK(a.ic->command("vollimit").find("-40 to 12") != npos, "no volume limits until they are set [%s]", a.ic->command("vollimit").c_str());
+        CHECK(a.ic->command("vollimit -18 6").find("-18 to 6") != npos && a.kv["vollimit"] == "-18 6", "vollimit MIN MAX is saved [%s]", a.kv["vollimit"].c_str());
+        CHECK(a.ic->command("vollimit 6 -18").find("usage") != npos && a.ic->command("vollimit -50 0").find("usage") != npos && a.kv["vollimit"] == "-18 6",
+              "limits the wrong way round or out of range are refused");
+        std::string t;
+        for (int i = 0; i < 20; i++) t = a.ic->command("vol down");
+        CHECK(t.find("-18 dB") != npos && t.find("lowest") != npos, "volume down stops at the lowest volume [%s]", t.c_str());
+        for (int i = 0; i < 20; i++) t = a.ic->command("vol up");
+        CHECK(t.find("volume 6 dB") != npos && t.find("highest") != npos, "volume up stops at the highest volume [%s]", t.c_str());
+        t = a.ic->command("vol -40");
+        CHECK(t.find("-18 dB") != npos, "a volume below the limit is set to the limit [%s]", t.c_str());
+        CHECK(a.ic->restoreLine("vollimit=-12 3").empty() && a.ic->volumeMinDb() == -12 && a.ic->volumeMaxDb() == 3 && !a.ic->restoreLine("vollimit=9 1").empty(),
+              "the limits come back from a backup; a bad line is refused");
+        CHECK(a.ic->command("vollimit off").find("-40 to 12") != npos, "vollimit off takes the limits away");
+        // the two buttons on the front
+        a.ic->command("vollimit -9 3");
+        a.ic->command("vol 0");
+        auto press = [&](uint8_t bits, int frames) {
+            a.volHeld = bits;
+            for (int k = 0; k < frames; k++) a.step();
+            a.volHeld = 0;
+            for (int k = 0; k < 3; k++) a.step();
+        };
+        press(2, 5);
+        CHECK(a.ic->command("vol").find("volume -3 dB") != npos, "one press of VOL- is one step down [%s]", a.ic->command("vol").c_str());
+        press(1, 5);
+        press(1, 5);
+        CHECK(a.ic->command("vol").find("volume 3 dB") != npos, "two presses of VOL+ are two steps up [%s]", a.ic->command("vol").c_str());
+        press(1, 5);
+        CHECK(a.ic->command("vol").find("volume 3 dB") != npos, "VOL+ stops at the highest volume");
+        press(3, 50);
+        CHECK(a.ic->command("vol").find("volume 3 dB") != npos, "both buttons together do nothing");
+        press(2, 200);
+        CHECK(a.ic->command("vol").find("volume -9 dB") != npos && a.ic->command("vol").find("lowest") != npos,
+              "VOL- held repeats and stops at the lowest volume [%s]", a.ic->command("vol").c_str());
+    }
+    {   // ---- sequences: each part of an emergency can be switched off for each kind ----
+        Bus bus;
+        FakeUnit a(&bus, {101, 0}, 141);
+        CHECK(a.ic->command("seq").find("lockdown=sound+camera+light") != npos, "every part is on to begin with [%s]", a.ic->command("seq").c_str());
+        a.ic->command("seq lockdown sound off");
+        CHECK(a.kv["seq"] == "6 7 7", "seq lockdown sound off is saved [%s]", a.kv["seq"].c_str());
+        a.ic->command("seq lockdown camera off");
+        a.ic->command("seq lockdown light off");
+        CHECK(a.kv["seq"] == "0 7 7" && a.ic->command("seq").find("lockdown=display-only") != npos && a.ic->command("seq lockdown siren off").find("usage") != npos,
+              "all three parts off for lockdown; an unknown part is refused [%s]", a.ic->command("seq").c_str());
+        auto run = [&](int frames, int* sound, int* light) {
+            *sound = *light = 0;
+            for (int k = 0; k < frames; k++) {
+                a.step();
+                *sound += a.ic->speakerLevel() > 0;
+                *light += a.ic->lampLevel(Lamp::Other) > 0;
+            }
+        };
+        int sound = 0, light = 0;
+        a.ic->command("emergency lockdown");
+        run(300, &sound, &light);
+        CHECK(a.ic->emergency() == Intercom::Emergency::Lockdown && sound == 0 && light == 0 && a.ic->shutter() == Intercom::Shutter::Closed &&
+                  std::string(a.ic->emergencySound()) == "quiet" && !a.ic->cameraAllowed(),
+              "lockdown with every part off: the emergency is on, but no sound (%d), no alarm light (%d), camera shut", sound, light);
+        a.ic->command("emergency clear");
+        run(20, &sound, &light);
+        a.ic->command("emergency evacuate");
+        run(300, &sound, &light);
+        CHECK(a.ic->emergency() == Intercom::Emergency::Evacuate && sound > 100 && light > 100 && a.ic->shutter() == Intercom::Shutter::Flag,
+              "evacuate keeps all its parts: sound (%d), alarm light (%d), camera open", sound, light);
+        a.ic->command("emergency clear");
+        CHECK(a.ic->restoreLine("seq=7 5 7").empty() && a.ic->seqBits(Intercom::Emergency::Evacuate) == 5 && !a.ic->restoreLine("seq=9 9 9").empty(),
+              "the sequence switches come back from a backup; a bad line is refused");
+    }
+    {   // ---- a call that rings every unit of a group: one answers, the others stop ringing and can still join ----
+        Bus bus;
+        FakeUnit office(&bus, {105, 0}, 142), g1(&bus, {296, 0}, 143), g2(&bus, {297, 0}, 144), other(&bus, {101, 0}, 145);
+        std::vector<FakeUnit*> all = {&office, &g1, &g2, &other};
+        auto run = [&](int frames) {
+            for (int k = 0; k < frames; k++)
+                for (auto* u : all) u->step();
+        };
+        for (auto* u : all) u->ic->command("office 105");
+        g1.ic->command("group 208");
+        g2.ic->command("group 208");
+        run(60);
+        for (FakeUnit* u : {&g1, &g2, &other}) u->ic->command("ring 105", CmdSource::Network);
+        run(5);
+        CHECK(g1.ic->canAnswer() && !g1.ic->callAnswered() && g2.ic->canAnswer() && !g2.ic->callAnswered(), "the call rings at both units of the group");
+        g1.held = 1;  // TALK at the first unit: it answers
+        run(60);
+        CHECK(g1.ic->callAnswered() && g2.ic->callAnswered() && g2.ic->canAnswer(),
+              "one unit answers: the call counts as answered at the other unit of the group too");
+        CHECK(!other.ic->callAnswered(), "a unit outside the group keeps ringing");
+        int chimes = 0;
+        for (int k = 0; k < 250; k++) {
+            run(1);
+            if (k > 100) chimes += g2.ic->chiming();
+        }
+        CHECK(chimes == 0, "the other unit of the group has stopped ringing (%d)", chimes);
+        g1.held = 0;
+        run(100);
+        CHECK(g2.ic->canAnswer(), "the conversation is still open at the other unit");
+        g2.held = 1;  // a second person joins from the other unit
+        run(30);
+        CHECK(g2.ic->transmitting() && g2.ic->callAnswered(), "TALK at the other unit joins the same conversation");
+        g2.held = 0;
+        run(700);
+        CHECK(!g1.ic->missedCall() && !g2.ic->missedCall() && other.ic->missedCall(), "no missed call in the group; the unit that nobody answered shows one");
+    }
+}
+
 int main() {
+    testSetupExtras();
     testLora();
     testLoraRepeater();
     testLoraRelay();

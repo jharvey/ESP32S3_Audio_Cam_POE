@@ -228,6 +228,7 @@ public:
 ExpanderLines gTmLines;
 board::Tm1637 gTm(gTmLines);
 std::atomic<uint8_t> gButtons{0};
+std::atomic<uint8_t> gVolButtons{0};  // VOL+ / VOL- (U22 P15, P16)
 std::atomic<uint8_t> gRadarOut{2};  // the people sensor's OUT pin (U22 P13): 0 low, 1 high, 2 not read
 std::atomic<uint32_t> gDisplay{0x00202020};  // 3 chars + dots, written by the audio task
 std::atomic<bool> gDisplayOk{false};
@@ -285,10 +286,12 @@ void panelTask(void*) {
                 uint16_t in = uint16_t(Wire.read());
                 in = uint16_t(in | uint16_t(Wire.read()) << 8);
                 gButtons = board::buttonsFromInputs(in);
+                gVolButtons = board::volumeFromInputs(in);
                 gButtonsOk = true;
                 gRadarOut = uint8_t((in >> board::kRadarOutBit) & 1);
             } else {
                 gButtons = 0;  // U22 missing: no stuck TALK
+                gVolButtons = 0;
                 gButtonsOk = false;
                 gRadarOut = 2;
             }
@@ -447,6 +450,7 @@ public:
 
     // Panel: the panel task does the slow I2C work; these just exchange the latest state.
     uint8_t buttons() override { return gButtons.load(); }
+    uint8_t volumeButtons() override { return gVolButtons.load(); }
     void show(const char* t, uint8_t dots) override {
         gDisplay = uint32_t(uint8_t(t[0])) | uint32_t(uint8_t(t[1])) << 8 | uint32_t(uint8_t(t[2])) << 16 | uint32_t(dots) << 24;
     }

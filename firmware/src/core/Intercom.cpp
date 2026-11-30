@@ -27,6 +27,8 @@ constexpr uint32_t kCallFrames = 50;        // a call is "on" while its packets 
 constexpr uint32_t kCloseFrames = 100;      // the office's word after the room's answer ends the conversation, 2 s after it stops
 constexpr uint32_t kAnswerFrames = 500;     // TALK answers the caller during a call and 10 s after
 constexpr uint32_t kAllCallHoldFrames = 25; // an office all-call keeps room calls out until 0.5 s after it
+constexpr uint32_t kVolRepeatAfter = 30;    // VOL+ / VOL-: one step a press; held 0.6 s it repeats
+constexpr uint32_t kVolRepeatEvery = 15;    // every 0.3 s
 constexpr uint32_t kCallHoldFrames = 100;   // DOWN held 2 s = call the office (again = cancel)
 constexpr uint32_t kCallingTimeoutFrames = 15000;  // a call for help to the office gives up after 5 min
 constexpr uint32_t kOfficeRingFrames = 500;        // a plain call to the office rings both ends for 10 s, then gives up
@@ -70,7 +72,7 @@ void mixMuLaw(const uint8_t* clip, size_t len, uint32_t from, int16_t* out, int 
 constexpr uint32_t kEmergencyRgb = 0xC00000;
 const char* const kEmergencyNames[] = {"clear", "lockdown", "evacuate", "shelter"};
 // R3.2
-const char* const kSchoolKeys[] = {"features", "office", "zones", "quiet", "sched", "selfcheck", "conwatch", "ntp", "officeuid", "lorarep", "lora_freq", "lora_sf", "lora_bw", "lora_pre", "lora_relay"};  // the same on every unit
+const char* const kSchoolKeys[] = {"features", "office", "zones", "quiet", "sched", "selfcheck", "conwatch", "vollimit", "seq", "ntp", "officeuid", "lorarep", "lora_freq", "lora_sf", "lora_bw", "lora_pre", "lora_relay"};  // the same on every unit
 const char kSyncSep = '\x1f';
 constexpr size_t kSiteMax = 200000, kSitePiece = 420;
 uint16_t hash16(const std::string& t) {
@@ -178,6 +180,9 @@ const char* kHelp =
     "  log [calls|faults] [N]  the event log: faults and calls this unit saw, school-wide (last 30)\n"
     "  selfcheck [HH:MM|off|now]  nightly speaker->microphone check; a failure shows on the school page\n"
     "  consolewatch [MIN|off]  the office unit chirps when no office page has read it for MIN minutes (1-60)\n"
+    "  vollimit [MIN MAX|off]  the lowest and highest speaker volume a room can set, dB (-40 to 12)\n"
+    "  vol [up|down|DB]     this unit's speaker volume, kept inside vollimit (the volume buttons do up and down)\n"
+    "  seq [lockdown|evacuate|shelter sound|camera|light on|off]  which parts of an emergency run on the units\n"
     "  consolewatch quiet [MIN]  stop that chirp for MIN minutes (60; 1-240); the same as OFFICE held 3 s on the unit\n"
     "  emergency [lockdown|evacuate|shelter|clear] [all]  emergency signal here; all = on every unit (USB / web)\n"
     "  backup               this unit's settings as key=value lines (no passwords or keys)\n"
@@ -723,6 +728,35 @@ void Intercom::loadSelfCheck() {
         }
     }
     conWatchMin_ = std::min(60, std::max(0, std::atoi(hal_.store->loadText("conwatch").c_str())));
+    {
+        float lo = 0, hi = 0;
+        volMinDb_ = -40;
+        volMaxDb_ = 12;
+        if (std::sscanf(hal_.store->loadText("vollimit").c_str(), "%f %f", &lo, &hi) == 2 && lo >= -40 && hi <= 12 && lo <= hi) {
+            volMinDb_ = lo;
+            volMaxDb_ = hi;
+        }
+        unsigned a = 7, b = 7, c = 7;
+        const int n = std::sscanf(hal_.store->loadText("seq").c_str(), "%u %u %u", &a, &b, &c);
+        if (n != 3) a = b = c = 7;
+        seqParts_[1] = uint8_t(a & 7);
+        seqParts_[2] = uint8_t(b & 7);
+        seqParts_[3] = uint8_t(c & 7);
+    }
+}
+
+// One step of the volume buttons (or "vol up" / "vol down"): 3 dB, never outside the school's limits, kept at once.
+std::string Intercom::volumeStep(int dir) {
+    float v = params_.volumeDb + 3.0f * float(dir);
+    v = v < volMinDb_ ? volMinDb_ : v > volMaxDb_ ? volMaxDb_ : v;
+    char buf[64];
+    if (v != params_.volumeDb) {
+        params_.volumeDb = v;
+        applyParams();
+        hal_.store->saveText(kTuneKey, params_.toString());
+    }
+    snprintf(buf, sizeof(buf), "volume %.0f dB%s", double(v), v <= volMinDb_ ? " (lowest)" : v >= volMaxDb_ ? " (highest)" : "");
+    return buf;
 }
 
 void Intercom::begin() {
@@ -1447,6 +1481,64 @@ std::string Intercom::command(const std::string& line, CmdSource src) {
         for (uint16_t r : officeMismatch()) bad += " " + std::to_string(r);
         return (t.empty() ? std::string("no office boards registered yet") : "office boards: " + t) + (bad.empty() ? "" : "; ANOTHER BOARD at:" + bad);
     }
+    if (c == "vollimit") {  // the lowest and highest volume a room can set
+        if (a.size() == 2 && a[1] == "off") {
+            hal_.store->saveText("vollimit", "");
+        } else if (a.size() == 3) {
+            char* e1 = nullptr;
+            char* e2 = nullptr;
+            const float lo = std::strtof(a[1].c_str(), &e1), hi = std::strtof(a[2].c_str(), &e2);
+            if (e1 == a[1].c_str() || e2 == a[2].c_str() || lo < -40 || hi > 12 || lo > hi) return "usage: vollimit MIN MAX   (dB, -40 to 12, MIN not above MAX) | vollimit off";
+            snprintf(buf, sizeof(buf), "%.0f %.0f", double(lo), double(hi));
+            hal_.store->saveText("vollimit", buf);
+        } else if (a.size() != 1) {
+            return "usage: vollimit MIN MAX   (dB, -40 to 12, MIN not above MAX) | vollimit off";
+        }
+        if (a.size() > 1) loadSelfCheck();
+        snprintf(buf, sizeof(buf), "volume limits: %.0f to %.0f dB", double(volMinDb_), double(volMaxDb_));
+        return buf;
+    }
+    if (c == "vol") {  // this unit's volume, as its volume buttons set it
+        if (a.size() == 2 && (a[1] == "up" || a[1] == "down")) return volumeStep(a[1] == "up" ? 1 : -1);
+        if (a.size() == 2) {
+            char* e = nullptr;
+            const float v = std::strtof(a[1].c_str(), &e);
+            if (e == a[1].c_str()) return "usage: vol [up|down|DB]";
+            params_.volumeDb = v < volMinDb_ ? volMinDb_ : v > volMaxDb_ ? volMaxDb_ : v;
+            applyParams();
+            hal_.store->saveText(kTuneKey, params_.toString());
+        } else if (a.size() != 1) {
+            return "usage: vol [up|down|DB]";
+        }
+        return volumeStep(0);
+    }
+    if (c == "seq") {  // which parts of each emergency run on the units
+        static const char* const kKinds[] = {"", "lockdown", "evacuate", "shelter"};
+        static const char* const kParts[] = {"sound", "camera", "light"};
+        if (a.size() == 4) {
+            int k = 0, part = -1;
+            for (int i = 1; i < 4; i++)
+                if (a[1] == kKinds[i]) k = i;
+            for (int i = 0; i < 3; i++)
+                if (a[2] == kParts[i]) part = i;
+            if (!k || part < 0 || (a[3] != "on" && a[3] != "off")) return "usage: seq lockdown|evacuate|shelter sound|camera|light on|off";
+            uint8_t v[4] = {0, seqParts_[1], seqParts_[2], seqParts_[3]};
+            v[k] = a[3] == "on" ? uint8_t(v[k] | (1 << part)) : uint8_t(v[k] & ~(1 << part));
+            snprintf(buf, sizeof(buf), "%u %u %u", unsigned(v[1]), unsigned(v[2]), unsigned(v[3]));
+            hal_.store->saveText("seq", buf);
+            loadSelfCheck();
+        } else if (a.size() != 1) {
+            return "usage: seq lockdown|evacuate|shelter sound|camera|light on|off";
+        }
+        std::string out = "sequences:";
+        for (int k = 1; k < 4; k++) {
+            std::string on;
+            for (int i = 0; i < 3; i++)
+                if (seqParts_[k] & (1 << i)) on += (on.empty() ? "" : "+") + std::string(kParts[i]);
+            out += std::string(" ") + kKinds[k] + "=" + (on.empty() ? "display-only" : on);
+        }
+        return out;
+    }
     if (c == "consolewatch") {  // the office unit chirps while no office page is open
         if (a.size() >= 2 && a[1] == "quiet") {
             const int n = a.size() == 3 ? std::atoi(a[2].c_str()) : int(kConQuietMin);
@@ -1732,6 +1824,15 @@ void Intercom::receive() {
                 // and while it talks, this speaker goes quiet: the talker's echo canceller only knows its own
                 // speaker, so the room's other speakers would go back out through its microphone as echo.
                 groupTalkUntil_ = frame_ + kGroupTalkHoldFrames;
+                // A call that rings every unit of this group (the gym): one of them answered it. The ringing stops here
+                // and it is no missed call; TALK here still answers the same caller for as long as that conversation
+                // runs, so a second person joins it from another unit of the group.
+                if ((h.flags & kAudioReply) && canAnswer() && h.target == callFrom_.room) {
+                    if (!callAnswered_) logf("the call was answered at another unit of this group");
+                    callAnswered_ = true;
+                    ringUntil_ = 0;
+                    callLast_ = frame_;
+                }
                 continue;
             }
             if (!isForMe(h)) continue;                                                     // a call for another room
@@ -2189,7 +2290,7 @@ void Intercom::updateLamps() {
     if (bootT0_ && bootTestStep(t, &d, want, &rgb) >= 0) {
         // power-up light test drives the lamps and the RGB LED
     } else if (emerg_ != Emergency::None) {  // emergency: the alarm light (J11) flashes fast, the RGB LED is red
-        want[int(Lamp::Other)] = (frame_ / 12) % 2 ? 100 : 0;
+        want[int(Lamp::Other)] = seqOn(kSeqLight) && (frame_ / 12) % 2 ? 100 : 0;  // "seq ... light off": the red LED only
         rgb = kEmergencyRgb;
     } else if (ofcAlertUntil_ && !transmitting_ && !canAnswer()) {  // an office unit: a room is calling, fast flash
         bool on = (frame_ / 15) % 2 == 0;
@@ -2218,7 +2319,7 @@ void Intercom::updateLamps() {
     }
     // Camera shutter: out as a flag in an emergency (fast), open but hidden in a silent help call (slow and quiet),
     // closed otherwise (slow). The first frame sends the closed position, wherever the paddle was left.
-    const Shutter sh = shutterManual_ >= 0 ? Shutter(shutterManual_) : emerg_ != Emergency::None ? Shutter::Flag : silentHelp() ? Shutter::Open : Shutter::Closed;
+    const Shutter sh = shutterManual_ >= 0 ? Shutter(shutterManual_) : seqOn(kSeqCamera) ? Shutter::Flag : silentHelp() ? Shutter::Open : Shutter::Closed;
     if (sh != shutter_ || !shutterSent_) {
         if (shutterSent_) event(EventKind::Info, unit_.room, "room %u: camera shutter %s", unsigned(unit_.room), sh == Shutter::Flag ? "open, flag out" : sh == Shutter::Open ? "open" : "closed");
         shutter_ = sh;
@@ -2419,6 +2520,7 @@ void Intercom::setEmergency(Emergency e, const char* why) {
 
 const char* Intercom::emergencySound() const {
     if (emerg_ == Emergency::None) return "";
+    if (!seqOn(kSeqSound)) return "quiet";  // "seq ... sound off": display and lights only
     if (frame_ < emergSoundUntil_) return "signal";
     if (emerg_ == Emergency::Lockdown && emergQuietPos_ < kGoingSilentTotal) return "going silent";
     return "quiet";
@@ -2432,7 +2534,7 @@ void Intercom::noteCameraView() {
 
 // ---- settings backup (R3.1) ----------------------------------------------------------------
 namespace {
-const char* const kBackupKeys[] = {"group", "tune", "sched", "ntp", "boottest", "selfcheck", "conwatch", "couple_map", "couple_open_map",
+const char* const kBackupKeys[] = {"group", "tune", "sched", "ntp", "boottest", "selfcheck", "conwatch", "vollimit", "seq", "couple_map", "couple_open_map",
                                    "features", "office", "zones", "quiet"};
 }
 
@@ -2492,6 +2594,15 @@ std::string Intercom::restoreLine(const std::string& lineIn) {
         auto m = CouplingTest::fromString(v);
         hal_.store->saveText(k.c_str(), CouplingTest::toString(m));
         (k == "couple_map" ? couplings_ : couplingsOpen_) = m;
+        return "";
+    }
+    if (k == "vollimit" || k == "seq") {
+        float lo = 0, hi = 0;
+        unsigned x = 0, y = 0, z = 0;
+        if (k == "vollimit" && !(std::sscanf(v.c_str(), "%f %f", &lo, &hi) == 2 && lo >= -40 && hi <= 12 && lo <= hi)) return "vollimit: not MIN MAX in dB (-40 to 12)";
+        if (k == "seq" && !(std::sscanf(v.c_str(), "%u %u %u", &x, &y, &z) == 3 && x < 8 && y < 8 && z < 8)) return "seq: not three numbers 0 to 7";
+        hal_.store->saveText(k.c_str(), v);
+        loadSelfCheck();
         return "";
     }
     if (k == "conwatch") {
@@ -2740,6 +2851,18 @@ void Intercom::processFrame(const int16_t* mic, int16_t* speaker) {
     } else {
         downSince_ = 0;
     }
+    // VOL+ / VOL- (front): one step of 3 dB a press, repeating while held; never outside the school's volume limits.
+    // Both together, or during room-number setup: nothing.
+    const uint8_t volBtn = setup_.active() ? 0 : hal_.panel->volumeButtons();
+    if (volBtn != 1 && volBtn != 2) {
+        volSince_ = 0;
+    } else {
+        const bool first = !volSince_;
+        if (first) volSince_ = frame_ ? frame_ : 1;
+        const uint32_t heldFor = frame_ - volSince_;
+        if (first || (heldFor >= kVolRepeatAfter && (heldFor - kVolRepeatAfter) % kVolRepeatEvery == 0))
+            logf("%s button: %s", volBtn == 1 ? "VOL+" : "VOL-", volumeStep(volBtn == 1 ? 1 : -1).c_str());
+    }
     // A plain call rings for 10 s and then gives up, so the room goes back to normal. A call for help waits 5 min.
     if (callingOffice_ && frame_ - callingSince_ >= (urgent_ ? kCallingTimeoutFrames : kOfficeRingFrames)) {
         if (!urgent_) event(EventKind::Call, unit_.room, "room %u called the office: no answer", unsigned(unit_.room));
@@ -2918,7 +3041,8 @@ void Intercom::processFrame(const int16_t* mic, int16_t* speaker) {
         }
     }
     playing_ = n;
-    float gainDb = params_.volumeDb + ((transmitting_ && params_.duck) ? params_.duckDb : 0.0f) +
+    const float volDb = params_.volumeDb < volMinDb_ ? volMinDb_ : params_.volumeDb > volMaxDb_ ? volMaxDb_ : params_.volumeDb;  // vollimit
+    float gainDb = volDb + ((transmitting_ && params_.duck) ? params_.duckDb : 0.0f) +
                    (emerg_ == Emergency::None ? quietNowDb_ : 0.0f);  // quiet hours, never during an emergency
     if (groupTalking() && !transmitting_) n = 0;  // another unit in this room is talking (see receive())
     if (n) mixer_.mix(in, n, std::pow(10.0f, gainDb / 20.0f), speaker);
@@ -2961,7 +3085,9 @@ void Intercom::processFrame(const int16_t* mic, int16_t* speaker) {
         }
         soundPos_ += kFrameSamples;
     }
-    if (emerg_ != Emergency::None && frame_ < emergSoundUntil_) {
+    if (emerg_ != Emergency::None && !seqOn(kSeqSound)) {
+        // "seq ... sound off" for this kind of emergency: no signal and no spoken message, the display and lights only
+    } else if (emerg_ != Emergency::None && frame_ < emergSoundUntil_) {
         if (n > 0 || transmitting_) {
             emergPos_ = 0;  // a live voice comes first; the signal starts over when it stops
         } else {

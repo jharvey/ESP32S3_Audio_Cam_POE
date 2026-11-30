@@ -10,7 +10,8 @@
 //   P06 PB8  P07 PB9  P11 PB11: more TALK buttons, any one talks
 //   P13 RADAR.OUT: the LD2410C's OUT pin on J21 through the 0R link (high = someone there)
 //   P14 LORA_IRQ: the RFM95's DIO0 (moved here from GPIO10, which now reads the people sensor's serial line)
-//   P15-P17 free.  (PB3 is the AXP2101 power button, not on U22.)
+//   P15 PB13 VOL+   P16 PB14 VOL-: the speaker volume, one step a press (kept inside the school's volume limits)
+//   P17 free.  (PB3 is the AXP2101 power button, not on U22.)
 #pragma once
 #include <cstdint>
 
@@ -20,6 +21,7 @@ namespace board {
 
 constexpr uint8_t kButtonExpanderAddr = 0x21;
 constexpr int kRadarOutBit = 11;  // P13
+constexpr int kVolUpBit = 13, kVolDownBit = 14;  // P15, P16
 constexpr int kLoraIrqBit = 12;   // P14 (not read yet: the LoRa driver in main.cpp polls the radio over SPI instead)
 
 struct PinMap {
@@ -46,6 +48,11 @@ inline uint8_t buttonsFromInputs(uint16_t inputs) {
     for (const PinMap& m : kPanelPins)
         if (!(inputs & (1u << m.bit))) held |= uint8_t(1u << m.button);
     return held;
+}
+
+// The volume buttons, for IPanel::volumeButtons(): bit 0 = VOL+ held, bit 1 = VOL- held.
+inline uint8_t volumeFromInputs(uint16_t inputs) {
+    return uint8_t((inputs & (1u << kVolUpBit) ? 0 : 1) | (inputs & (1u << kVolDownBit) ? 0 : 2));
 }
 
 }  // namespace board

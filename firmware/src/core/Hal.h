@@ -52,6 +52,7 @@ class IPanel {
 public:
     virtual ~IPanel() = default;
     virtual uint8_t buttons() = 0;  // bit n = Button n held
+    virtual uint8_t volumeButtons() { return 0; }  // the two volume buttons: bit 0 = VOL+ held, bit 1 = VOL- held (boards without them: 0)
     // 3 characters: '0'-'9', 'a'-'f', 'E', 'L', 'r', 'n', 'o', 'P', 'u', 'U', '-', ' '. dots: bit n lights the decimal point after digit n.
     // A character with bit 7 set is a raw segment pattern instead: bit 0 = a ... bit 6 = g (power-up light test).
     virtual void show(const char text[3], uint8_t dots) = 0;

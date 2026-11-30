@@ -169,7 +169,7 @@ public:
     uint8_t statusFlags() const;                     // StatusFlags of this unit, as sent in its status packet
     // The camera is for emergencies only: a picture is given out only while one is on at this unit.
     bool hasCamera() const { return opt_.hasCamera; }
-    bool cameraAllowed() const { return opt_.hasCamera && (emerg_ != Emergency::None || silentHelp()); }
+    bool cameraAllowed() const { return opt_.hasCamera && (seqOn(kSeqCamera) || silentHelp()); }
     // Camera shutter (a paddle on a servo): Closed = over the lens; Open = lens free, paddle still inside the case
     // (silent help call, moved slowly and quietly); Flag = paddle out of the side of the case, so everyone sees the
     // camera is on (any emergency, moved fast).
@@ -243,6 +243,16 @@ public:
     // quiet ends by itself when the office page is open again.
     bool consoleQuiet() const { return conQuietUntil_ && frame_ < conQuietUntil_; }
     int consoleWatchMin() const { return conWatchMin_; }
+    // Volume limits ("vollimit MIN MAX", dB, the same on every unit): the volume buttons and "vol" stay inside them, and
+    // the speaker never plays outside them, so a room can neither switch its intercom off nor make it too loud.
+    float volumeMinDb() const { return volMinDb_; }
+    float volumeMaxDb() const { return volMaxDb_; }
+    std::string volumeStep(int dir);  // the volume buttons: one step (3 dB) up (+1) or down (-1), kept; returns what to show
+    // Emergency sequences ("seq KIND PART on|off", the same on every unit): which parts run in a lockdown, an evacuation
+    // and a shelter. The display and the red LED always show the emergency; these parts can be switched off for each kind.
+    enum SeqPart : uint8_t { kSeqSound = 1, kSeqCamera = 2, kSeqLight = 4 };  // signal and spoken message; camera shutter; alarm light
+    uint8_t seqBits(Emergency e) const { return seqParts_[int(e) & 3]; }
+    bool seqOn(SeqPart part) const { return emerg_ != Emergency::None && (seqParts_[int(emerg_)] & part) != 0; }
     uint16_t actingOffice() const;  // the office unit, or its stand-in while the office unit is offline; 0 = none set
     bool urgent() const { return urgent_ && callingOffice_; }
     bool dnd() const { return dndUntil_ != 0; }
@@ -394,6 +404,8 @@ private:
     std::vector<HeardCall> heardCalls_;  // transmissions on the network right now (for the call log)
     bool powerKnown_ = false, wasLow_ = false;
     PowerSource lastSource_ = PowerSource::PoE;
+    float volMinDb_ = -40, volMaxDb_ = 12;  // vollimit: the range of the volume buttons and of the speaker
+    uint8_t seqParts_[4] = {0, 7, 7, 7};         // seq: SeqPart bits for lockdown, evacuate, shelter (all on unless switched off)
     int conWatchMin_ = 0;        // consolewatch: minutes without the office page before the chirp, 0 = off
     uint32_t conSeen_ = 0, conChirpNext_ = 0, conQuietUntil_ = 0, hushSince_ = 0;
     bool quietDown_ = false;
@@ -505,6 +517,7 @@ private:
     int64_t lastSchedMinute_ = 0;   // the last minute the schedule was checked for
     bool callingOffice_ = false;
     uint32_t callingSince_ = 0, downSince_ = 0;
+    uint32_t volSince_ = 0;  // VOL+ or VOL- down since this frame
     uint32_t talkFrames_ = 0;  // "talk" command: transmit as if TALK were held
     std::vector<int16_t> webBuf_;  // web console talk audio waiting to be sent (up to 1 s)
     TalkTarget webTarget_;         // who web talk goes to (R2: everyone, a room, a floor or a group)
