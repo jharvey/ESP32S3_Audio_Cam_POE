@@ -37981,6 +37981,17 @@
 		)
 		(uuid "071d2a76-d6c1-4386-b807-39c0b7476c01")
 	)
+	(text "VOL-"
+		(exclude_from_sim no)
+		(at 284.48 308.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "07ff2857-fbfd-443a-be26-5cd2c84578f7")
+	)
 	(text "SPARE IO / EXPANSION PADS (1 mm, solder a wire):\nTP132-136 = U20 PCA9685 LED11-15 (PWM out), TP137 = U21 TCA9555 INT (open drain, needs pull-up),\nTP138-141 = I2C SDA, SCL, +3V3, COM. U7 has no free GPIO (GPIO33-37 are the in-package PSRAM)."
 		(exclude_from_sim no)
 		(at 200.66 340.36 0)
@@ -38884,6 +38895,17 @@
 		)
 		(uuid "ccfe6607-1f6a-4f93-8a10-920aeddc7be2")
 	)
+	(text "VOL+"
+		(exclude_from_sim no)
+		(at 250.19 308.61 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "cd846fed-f526-4027-81b8-e0c1c4b030ec")
+	)
 	(text "GPIO2"
 		(exclude_from_sim no)
 		(at 173.99 147.32 0)
@@ -39332,7 +39354,7 @@
 		(uuid "207802b9-1df7-4aca-a4b5-e132cc32a8c7")
 	)
 	(junction
-		(at 113.03 271.78)
+		(at 124.46 271.78)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "22e43925-1759-4419-82cb-8e995dc82894")
@@ -39662,13 +39684,13 @@
 		(uuid "76c49b90-835a-46a0-a005-5e176d2eadf9")
 	)
 	(junction
-		(at 113.03 274.32)
+		(at 124.46 274.32)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7761adc1-f694-450d-a49b-9b07fdfa39c5")
 	)
 	(junction
-		(at 113.03 276.86)
+		(at 124.46 276.86)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "779b5f6b-6880-4db7-9f2e-5301adcb3bf7")
@@ -40401,6 +40423,16 @@
 	)
 	(wire
 		(pts
+			(xy 260.35 297.18) (xy 262.89 297.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "02587afa-cc5a-439d-9f85-258fe4e4fa3e")
+	)
+	(wire
+		(pts
 			(xy 425.45 27.94) (xy 429.26 27.94)
 		)
 		(stroke
@@ -40851,7 +40883,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 276.86) (xy 99.06 276.86)
+			(xy 101.6 276.86) (xy 110.49 276.86)
 		)
 		(stroke
 			(width 0)
@@ -41841,7 +41873,7 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 271.78) (xy 113.03 279.4)
+			(xy 124.46 271.78) (xy 124.46 279.4)
 		)
 		(stroke
 			(width 0)
@@ -42351,7 +42383,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 274.32) (xy 113.03 274.32)
+			(xy 118.11 274.32) (xy 124.46 274.32)
 		)
 		(stroke
 			(width 0)
@@ -42941,7 +42973,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 279.4) (xy 99.06 279.4)
+			(xy 101.6 279.4) (xy 110.49 279.4)
 		)
 		(stroke
 			(width 0)
@@ -43641,7 +43673,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 279.4) (xy 113.03 279.4)
+			(xy 118.11 279.4) (xy 124.46 279.4)
 		)
 		(stroke
 			(width 0)
@@ -43718,6 +43750,16 @@
 			(type default)
 		)
 		(uuid "6c310e66-1feb-44a9-8ae7-5ae3c68af70e")
+	)
+	(wire
+		(pts
+			(xy 203.2 284.48) (xy 208.28 284.48)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6c43e16a-feb2-4a4e-a66e-a757f95c1ac0")
 	)
 	(wire
 		(pts
@@ -44191,7 +44233,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 276.86) (xy 113.03 276.86)
+			(xy 118.11 276.86) (xy 124.46 276.86)
 		)
 		(stroke
 			(width 0)
@@ -44861,6 +44903,16 @@
 	)
 	(wire
 		(pts
+			(xy 260.35 304.8) (xy 265.43 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8bb88710-0c79-482d-9f19-79ef3bbac352")
+	)
+	(wire
+		(pts
 			(xy 497.84 290.83) (xy 500.38 290.83)
 		)
 		(stroke
@@ -45501,7 +45553,7 @@
 	)
 	(wire
 		(pts
-			(xy 106.68 271.78) (xy 113.03 271.78)
+			(xy 118.11 271.78) (xy 124.46 271.78)
 		)
 		(stroke
 			(width 0)
@@ -45581,7 +45633,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 271.78) (xy 99.06 271.78)
+			(xy 101.6 271.78) (xy 110.49 271.78)
 		)
 		(stroke
 			(width 0)
@@ -46021,7 +46073,7 @@
 	)
 	(wire
 		(pts
-			(xy 93.98 274.32) (xy 99.06 274.32)
+			(xy 101.6 274.32) (xy 110.49 274.32)
 		)
 		(stroke
 			(width 0)
@@ -47281,6 +47333,16 @@
 	)
 	(wire
 		(pts
+			(xy 203.2 281.94) (xy 208.28 281.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "db1dfecf-1756-4587-b4de-78c296a9c164")
+	)
+	(wire
+		(pts
 			(xy 412.75 245.11) (xy 375.92 245.11)
 		)
 		(stroke
@@ -47328,6 +47390,16 @@
 			(type default)
 		)
 		(uuid "dd16a73b-61cf-44e9-818c-f18a313f61d6")
+	)
+	(wire
+		(pts
+			(xy 294.64 304.8) (xy 299.72 304.8)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dd539b62-7419-4e25-a117-887d62e62b46")
 	)
 	(polyline
 		(pts
@@ -47608,6 +47680,16 @@
 			(type default)
 		)
 		(uuid "e67c2f7d-d4cb-4623-ab12-793672c6e258")
+	)
+	(wire
+		(pts
+			(xy 294.64 297.18) (xy 297.18 297.18)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e6a45345-d9a0-458c-b62f-6078093e769a")
 	)
 	(wire
 		(pts
@@ -49650,7 +49732,7 @@
 		(uuid "0d276c1e-331f-4618-80b4-430594cabab4")
 	)
 	(label "RC.OTHR"
-		(at 93.98 279.4 0)
+		(at 101.6 279.4 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -49719,7 +49801,7 @@
 		)
 		(uuid "161fa174-b6a3-4d00-b87a-58b3c087bde4")
 	)
-	(label "FLT.WH"
+	(label "FLT.M3"
 		(at 86.36 360.68 0)
 		(effects
 			(font
@@ -49759,7 +49841,7 @@
 		)
 		(uuid "1b83be17-e324-44c7-b5af-5112ab136c62")
 	)
-	(label "FLT.OTH"
+	(label "FLT.M2"
 		(at 86.36 365.76 0)
 		(effects
 			(font
@@ -49828,6 +49910,16 @@
 			(justify right bottom)
 		)
 		(uuid "1f3c8c1d-c67e-45cc-bd94-f5778dad0a8b")
+	)
+	(label "BTN.VOL_UP"
+		(at 218.44 299.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "1ff1a480-2f54-466b-a67d-19c23910f7a5")
 	)
 	(label "PMU.Vd1"
 		(at 214.63 410.21 180)
@@ -49959,7 +50051,7 @@
 		)
 		(uuid "2666fda5-4bf9-481c-b53c-81dbbce355c5")
 	)
-	(label "EXP.PWM15"
+	(label "RC.PWR"
 		(at 88.9 271.78 0)
 		(effects
 			(font
@@ -50289,7 +50381,7 @@
 		)
 		(uuid "3c59b5fd-2f52-4d59-b3ca-d43adb021409")
 	)
-	(label "MISC.OUT3"
+	(label "MISC.OUT2"
 		(at 88.9 297.18 0)
 		(effects
 			(font
@@ -50319,7 +50411,7 @@
 		)
 		(uuid "4073d944-3080-454b-99c0-55f7d6469b77")
 	)
-	(label "FLT.IR"
+	(label "FLT.M1"
 		(at 86.36 363.22 0)
 		(effects
 			(font
@@ -50409,7 +50501,7 @@
 		)
 		(uuid "45317817-995e-418d-a55a-e4c5011d3a62")
 	)
-	(label "FLT.M3"
+	(label "FLT.IR"
 		(at 86.36 373.38 0)
 		(effects
 			(font
@@ -50759,7 +50851,7 @@
 		)
 		(uuid "5839bf86-2f2f-4bbf-9dfb-4ac5282188d7")
 	)
-	(label "MISC.OUT2"
+	(label "MISC.OUT3"
 		(at 88.9 294.64 0)
 		(effects
 			(font
@@ -50889,6 +50981,16 @@
 		)
 		(uuid "5e8b9de0-9bef-45cc-80b7-576bf7f3adcd")
 	)
+	(label "BTN.VOL_DOWN_SW"
+		(at 299.72 304.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5f921686-c21b-4bf0-bae2-632852ab4d4c")
+	)
 	(label "Q8.OUT"
 		(at 427.99 462.28 0)
 		(effects
@@ -50908,6 +51010,16 @@
 			(justify left bottom)
 		)
 		(uuid "6149e179-c710-4028-94bf-0130aed91163")
+	)
+	(label "BTN.VOL_UP"
+		(at 208.28 281.94 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "63bd888d-e6f5-4b10-abe6-5672f36f8a23")
 	)
 	(label "CAM.D6"
 		(at 179.07 60.96 0)
@@ -50999,7 +51111,7 @@
 		)
 		(uuid "697983f3-6b46-4c32-9b85-8bb5a945f9a4")
 	)
-	(label "FLT.M1"
+	(label "FLT.OTH"
 		(at 86.36 368.3 0)
 		(effects
 			(font
@@ -51088,6 +51200,16 @@
 			(justify right bottom)
 		)
 		(uuid "73be0f55-2bf5-4c8f-9eef-ac547fe0712a")
+	)
+	(label "BTN.VOL_UP_SW"
+		(at 226.06 299.72 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "74a4523c-f58a-4f26-995d-618a12537f9a")
 	)
 	(label "I2C.SDA"
 		(at 162.56 246.38 180)
@@ -51390,7 +51512,7 @@
 		)
 		(uuid "85312bca-df3e-43ba-8dfd-e0efeee2ee38")
 	)
-	(label "LED.OTH"
+	(label "EXP.PWM13"
 		(at 86.36 302.26 0)
 		(effects
 			(font
@@ -51439,6 +51561,16 @@
 			(justify left bottom)
 		)
 		(uuid "8a2aeae5-3574-409b-99f0-d76b399cd181")
+	)
+	(label "BTN.VOL_DOWN"
+		(at 208.28 284.48 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8ad98440-cd25-49c4-8d51-a8bde7002b63")
 	)
 	(label "PMU.Vsys"
 		(at 298.45 389.89 180)
@@ -51541,7 +51673,7 @@
 		(uuid "9151710e-d1d5-4968-a0af-d436bafa3a2e")
 	)
 	(label "RC.TILT"
-		(at 93.98 274.32 0)
+		(at 101.6 274.32 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51580,7 +51712,7 @@
 		)
 		(uuid "92fa1af2-57e3-4209-990d-809703c8c194")
 	)
-	(label "EXP.P17"
+	(label "FLT.RC"
 		(at 86.36 378.46 0)
 		(effects
 			(font
@@ -51730,6 +51862,16 @@
 			(justify right bottom)
 		)
 		(uuid "9fbcce7d-df33-422c-be2c-ebde27520459")
+	)
+	(label "BTN.VOL_UP_SW"
+		(at 265.43 304.8 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "9fd7cadf-0b8a-427e-a160-94f08308c4f6")
 	)
 	(label "PWM.OE"
 		(at 88.9 337.82 0)
@@ -51931,7 +52073,7 @@
 		)
 		(uuid "abb480cf-acb7-4aad-b1a1-87d6554b56b1")
 	)
-	(label "FLT.M2"
+	(label "EXP.P14"
 		(at 86.36 370.84 0)
 		(effects
 			(font
@@ -52041,7 +52183,7 @@
 		)
 		(uuid "b57626a0-1672-4301-bd82-60fe78b92645")
 	)
-	(label "LED.WH"
+	(label "EXP.PWM15"
 		(at 86.36 299.72 0)
 		(effects
 			(font
@@ -52311,6 +52453,16 @@
 		)
 		(uuid "c7869000-6aac-4db3-a860-aebd4a9a0044")
 	)
+	(label "BTN.VOL_DOWN"
+		(at 218.44 307.34 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "c7ef7b90-274c-4b26-b6fd-cb4a96f921d9")
+	)
 	(label "I2C.SDA"
 		(at 500.38 288.29 0)
 		(effects
@@ -52371,7 +52523,7 @@
 		)
 		(uuid "ccf150bd-fcba-4a0b-980b-7362065a4132")
 	)
-	(label "RC.PWR"
+	(label "LED.OTH"
 		(at 86.36 309.88 0)
 		(effects
 			(font
@@ -52381,7 +52533,7 @@
 		)
 		(uuid "cda537e5-1357-4862-a6c4-86112ab08c62")
 	)
-	(label "FLT.RC"
+	(label "FLT.WH"
 		(at 86.36 375.92 0)
 		(effects
 			(font
@@ -52430,6 +52582,16 @@
 			(justify right bottom)
 		)
 		(uuid "d1a7a63f-d657-407c-9210-d60a40123058")
+	)
+	(label "BTN.VOL_DOWN_SW"
+		(at 226.06 307.34 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "d32fb96a-85fd-4dd4-9147-b85f90acd5d4")
 	)
 	(label "W_TD_OUT_N"
 		(at 436.88 53.34 180)
@@ -52502,7 +52664,7 @@
 		(uuid "d971079f-43a9-49c4-bc1c-7f7829457e91")
 	)
 	(label "RC.ROT"
-		(at 93.98 276.86 0)
+		(at 101.6 276.86 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -52581,7 +52743,7 @@
 		)
 		(uuid "de30623f-65ba-4b29-8ca1-3570e06bd7ba")
 	)
-	(label "EXP.PWM13"
+	(label "LED.WH"
 		(at 86.36 304.8 0)
 		(effects
 			(font
@@ -52862,7 +53024,7 @@
 		(uuid "ef0ea164-1729-4743-a2f6-12ad03adea22")
 	)
 	(label "RC.PAN"
-		(at 93.98 271.78 0)
+		(at 101.6 271.78 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -63713,7 +63875,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0402,4.7kΩ")
-		(at 102.87 271.78 270)
+		(at 114.3 271.78 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -63723,7 +63885,7 @@
 		(dnp no)
 		(uuid "2433a503-49db-4d78-87eb-b2d1ad0c7080")
 		(property "Reference" "R104"
-			(at 100.33 271.78 90)
+			(at 111.76 271.78 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -63734,7 +63896,7 @@
 			)
 		)
 		(property "Value" "4.7kΩ"
-			(at 106.426 270.764 90)
+			(at 117.856 270.764 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -63745,7 +63907,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0402"
-			(at 102.87 271.78 0)
+			(at 114.3 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63756,7 +63918,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF4701TCE_C25900.pdf"
-			(at 102.87 271.78 0)
+			(at 114.3 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63767,7 +63929,7 @@
 			)
 		)
 		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 4.7kΩ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 102.87 271.78 0)
+			(at 114.3 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -63778,7 +63940,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 102.87 271.78 0)
+			(at 114.3 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67937,7 +68099,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0402,4.7kΩ")
-		(at 102.87 279.4 270)
+		(at 114.3 279.4 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -67947,7 +68109,7 @@
 		(dnp no)
 		(uuid "3a8a3510-8d51-43ef-b805-60fe28f3ed49")
 		(property "Reference" "R107"
-			(at 100.33 279.4 90)
+			(at 111.76 279.4 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -67958,7 +68120,7 @@
 			)
 		)
 		(property "Value" "4.7kΩ"
-			(at 106.426 278.384 90)
+			(at 117.856 278.384 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -67969,7 +68131,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0402"
-			(at 102.87 279.4 0)
+			(at 114.3 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67980,7 +68142,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF4701TCE_C25900.pdf"
-			(at 102.87 279.4 0)
+			(at 114.3 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -67991,7 +68153,7 @@
 			)
 		)
 		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 4.7kΩ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 102.87 279.4 0)
+			(at 114.3 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -68002,7 +68164,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 102.87 279.4 0)
+			(at 114.3 279.4 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74675,7 +74837,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 113.03 271.78 270)
+		(at 124.46 271.78 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -74685,7 +74847,7 @@
 		(dnp no)
 		(uuid "580ae85c-1f94-481e-8ad1-f88efb621d42")
 		(property "Reference" "#PWR316"
-			(at 115.57 274.32 0)
+			(at 127 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74697,7 +74859,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 112.522 270.002 90)
+			(at 123.952 270.002 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -74708,7 +74870,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 113.03 271.78 0)
+			(at 124.46 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74719,7 +74881,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 113.03 271.78 0)
+			(at 124.46 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -74730,7 +74892,7 @@
 			)
 		)
 		(property "Description" "Power symbol creates a global label with name \"+3V3\""
-			(at 113.03 271.78 0)
+			(at 124.46 271.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -76397,7 +76559,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0402,4.7kΩ")
-		(at 102.87 276.86 270)
+		(at 114.3 276.86 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -76407,7 +76569,7 @@
 		(dnp no)
 		(uuid "5f778f5a-be6a-43a4-8197-b9b99a9d0e6b")
 		(property "Reference" "R106"
-			(at 100.33 276.86 90)
+			(at 111.76 276.86 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -76418,7 +76580,7 @@
 			)
 		)
 		(property "Value" "4.7kΩ"
-			(at 106.68 275.844 90)
+			(at 118.11 275.844 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -76429,7 +76591,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0402"
-			(at 102.87 276.86 0)
+			(at 114.3 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -76440,7 +76602,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF4701TCE_C25900.pdf"
-			(at 102.87 276.86 0)
+			(at 114.3 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -76451,7 +76613,7 @@
 			)
 		)
 		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 4.7kΩ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 102.87 276.86 0)
+			(at 114.3 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -76462,7 +76624,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 102.87 276.86 0)
+			(at 114.3 276.86 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -78303,6 +78465,105 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "J5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(at 255.27 299.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "66b4473f-d486-4324-9dc1-edbf177c5499")
+		(property "Reference" "PB13"
+			(at 248.92 300.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Tactile Button, 160gf"
+			(at 255.27 292.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+			(at 255.27 309.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+			(at 252.98 299.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+			(at 255.27 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C318884"
+			(at 255.27 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "994bee8d-6291-4a63-b595-ac597928fa58")
+		)
+		(pin "2"
+			(uuid "e215b52d-6c36-49b3-9f83-10cb7fb81c99")
+		)
+		(pin "4"
+			(uuid "fbe89e3f-99d0-4494-8292-ca270c7c5e51")
+		)
+		(pin "1"
+			(uuid "d89206c2-11b8-4f31-88a8-3d2a1929260f")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "PB13")
 					(unit 1)
 				)
 			)
@@ -92183,6 +92444,105 @@
 		)
 	)
 	(symbol
+		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(at 289.56 299.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "aa43dbca-759d-4dc1-8737-56439c5016b7")
+		(property "Reference" "PB14"
+			(at 283.21 300.48 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "Tactile Button, 160gf"
+			(at 289.56 292.1 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+			(at 289.56 309.88 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(italic yes)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+			(at 287.27 299.59 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+			(at 289.56 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C318884"
+			(at 289.56 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "3"
+			(uuid "e8ed49d8-41f1-45dd-9679-18af915dc513")
+		)
+		(pin "2"
+			(uuid "8b65ae2f-a7d0-4164-ac78-f0565d047522")
+		)
+		(pin "4"
+			(uuid "66f3b8d3-ef85-42cf-bf5b-41ba9cf59b13")
+		)
+		(pin "1"
+			(uuid "639c4da8-23da-4319-b3e6-303db516aafb")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "PB14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "JLCPCB-Capacitors:0603,100nF")
 		(at 317.5 26.67 90)
 		(unit 1)
@@ -92674,6 +93034,96 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "#PWR0147")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Resistors:0402,1kΩ")
+		(at 222.25 307.34 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ada0ec98-173a-46b5-a813-b212e7eed0b0")
+		(property "Reference" "R119"
+			(at 227.84 308.61 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1kΩ"
+			(at 222.25 307.34 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:R_0402"
+			(at 222.25 309.12 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010030_UNI-ROYAL-Uniroyal-Elec-0402WGF1004TCE_C26083.pdf"
+			(at 222.25 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 1kΩ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 222.25 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C11702"
+			(at 222.25 307.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3bccc4a3-ef55-40a1-8cd7-988bb6a9cf5a")
+		)
+		(pin "2"
+			(uuid "5741ceed-c4c4-4664-a311-a487a5eeb3aa")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "R119")
 					(unit 1)
 				)
 			)
@@ -97030,6 +97480,85 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "ANT3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 262.89 297.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "bf96e886-677d-4aeb-9a16-8bbadbcfa36f")
+		(property "Reference" "#PWR0426"
+			(at 269.24 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 266.7 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 262.89 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 262.89 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 262.89 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b67d337b-e9d8-4e75-9ae3-a040011c8bf6")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0426")
 					(unit 1)
 				)
 			)
@@ -105031,7 +105560,7 @@
 	)
 	(symbol
 		(lib_id "JLCPCB-Resistors:0402,4.7kΩ")
-		(at 102.87 274.32 270)
+		(at 114.3 274.32 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -105041,7 +105570,7 @@
 		(dnp no)
 		(uuid "e2af9fac-923e-4330-8f6d-7e3f40cca9f1")
 		(property "Reference" "R105"
-			(at 100.33 274.32 90)
+			(at 111.76 274.32 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -105052,7 +105581,7 @@
 			)
 		)
 		(property "Value" "4.7kΩ"
-			(at 106.426 273.304 90)
+			(at 117.856 273.304 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -105063,7 +105592,7 @@
 			)
 		)
 		(property "Footprint" "JLCPCB:R_0402"
-			(at 102.87 274.32 0)
+			(at 114.3 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -105074,7 +105603,7 @@
 			)
 		)
 		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010045_UNI-ROYAL-Uniroyal-Elec-0402WGF4701TCE_C25900.pdf"
-			(at 102.87 274.32 0)
+			(at 114.3 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -105085,7 +105614,7 @@
 			)
 		)
 		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 4.7kΩ 0402 Chip Resistor - Surface Mount ROHS"
-			(at 102.87 274.32 0)
+			(at 114.3 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -105096,7 +105625,7 @@
 			)
 		)
 		(property "LCSC" "C25900"
-			(at 102.87 274.32 0)
+			(at 114.3 274.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -106671,6 +107200,85 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "U6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:Earth")
+		(at 297.18 297.18 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "e7f27df3-1c99-45e2-b2dd-4231b1f7d079")
+		(property "Reference" "#PWR0427"
+			(at 303.53 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "COM"
+			(at 300.99 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 297.18 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 297.18 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"Earth\""
+			(at 297.18 297.18 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "6c187ee7-5eb7-4a39-bff3-f21d8c8171ed")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "#PWR0427")
 					(unit 1)
 				)
 			)
@@ -108581,6 +109189,96 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "R55")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "JLCPCB-Resistors:0402,1kΩ")
+		(at 222.25 299.72 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "f1848c92-0c30-43b0-a327-45c3a6e14cfa")
+		(property "Reference" "R118"
+			(at 227.84 300.99 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "1kΩ"
+			(at 222.25 299.72 90)
+			(show_name no)
+			(do_not_autoplace yes)
+			(effects
+				(font
+					(size 0.8 0.8)
+				)
+			)
+		)
+		(property "Footprint" "JLCPCB:R_0402"
+			(at 222.25 301.5 90)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2206010030_UNI-ROYAL-Uniroyal-Elec-0402WGF1004TCE_C26083.pdf"
+			(at 222.25 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "62.5mW Thick Film Resistors 50V ±100ppm/°C ±1% 1kΩ 0402 Chip Resistor - Surface Mount ROHS"
+			(at 222.25 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C11702"
+			(at 222.25 299.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "baa31eae-f7ee-49ab-8b60-fbe884fdcdbd")
+		)
+		(pin "2"
+			(uuid "47acf35d-5dfb-4036-baaf-5dd98553b075")
+		)
+		(instances
+			(project "ESP32S3_Audio_Cam_POE"
+				(path "/c5870406-763b-471e-b639-251ff1f3739e"
+					(reference "R118")
 					(unit 1)
 				)
 			)
