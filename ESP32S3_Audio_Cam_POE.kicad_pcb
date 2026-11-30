@@ -1687,7 +1687,7 @@
 			(uuid "72f9e0c0-1ef3-4c45-bba9-d07b074def9e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -3103,7 +3103,7 @@
 			(uuid "17e0cba9-4b3e-49ac-ba39-784f8b43b6ac")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_1008_2520Metric.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/L_1008_2520Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -6323,7 +6323,7 @@
 			(uuid "710d262c-b854-429b-a11a-fec02ef025a1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_0603_1608Metric.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/L_0603_1608Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -11312,7 +11312,7 @@
 			(uuid "3d84effd-b3e6-4889-a8b5-f418b890463d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/QFN-40-1EP_5x5mm_P0.4mm_EP3.6x3.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -13874,7 +13874,7 @@
 			(uuid "ef92f2a7-af6b-4144-91c6-5837e788106f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-24_4.4x7.8mm_P0.65mm.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/TSSOP-24_4.4x7.8mm_P0.65mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -17330,7 +17330,7 @@
 			(uuid "86bd4950-4a7d-4082-9b7b-2c3872bff6ea")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18595,7 +18595,7 @@
 			(uuid "8742c60a-d3a2-4182-bef1-31bfeef173b2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-6.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/SOT-23-6.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -18849,7 +18849,7 @@
 			(uuid "0426beac-c2aa-4473-a1f3-3abe4f2daa03")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -20301,7 +20301,7 @@
 			(uuid "0b282b6c-7778-41d1-a4a7-29e481ba7c6d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -22508,7 +22508,7 @@
 			(uuid "1e807cb2-e946-47e5-9f9f-bc8831fb6c6d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/Molex_PicoBlade_53261-0271_1x02-1MP_P1.25mm_Horizontal.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -24735,7 +24735,7 @@
 			(uuid "3a648e7e-4a70-449e-9289-3b82755ac832")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3DMODEL_DIR}/Package_SO.3dshapes/SOIC-20W_7.5x12.8mm_P1.27mm.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/SOIC-20W_7.5x12.8mm_P1.27mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -28188,7 +28188,7 @@
 			(uuid "4d8a2f07-7bd7-4686-83d3-067233115b1e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/R_0402.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -29600,7 +29600,7 @@
 			(uuid "89886fb7-d444-4600-9de6-edc92d2c1059")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -30196,7 +30196,7 @@
 			(uuid "a1708fe8-a445-4616-a030-3eb38ee82128")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-28_4.4x9.7mm_P0.65mm.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/TSSOP-28_4.4x9.7mm_P0.65mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -36246,7 +36246,7 @@
 			(uuid "cb5b388d-af0d-41ef-ab2d-1de24373b3b0")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/R_0402.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -44373,7 +44373,7 @@
 			(uuid "1d600781-3aad-491d-8754-f7cc2788974d")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -44539,7 +44539,7 @@
 			(uuid "f0a6c3e6-0443-46e8-abf8-15074564ff05")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/R_0402.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -59529,7 +59529,7 @@
 			(uuid "9f2cc966-54b2-409f-b7bf-cf3eec3bfa60")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x03_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -61724,7 +61724,7 @@
 			(uuid "09b246ea-dd48-4a87-b1b8-c0b7adf0b979")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -67213,7 +67213,7 @@
 			(uuid "65cf296c-4bb6-49ad-af55-ecf49cd69551")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x03_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -72197,7 +72197,7 @@
 			(uuid "2a18377c-867a-4985-97fc-8889fb1ffa5e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/R_0402.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -72978,7 +72978,7 @@
 			(uuid "444df966-610a-4a73-b029-beee7b6d98b9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -77356,7 +77356,7 @@
 			(uuid "69d2ef56-571a-4569-837b-894ecb275fe5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/D_0805.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/D_0805.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -78875,7 +78875,7 @@
 			(uuid "4c4c8a30-adc6-48f5-9b85-7f93173ffaad")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_1008_2520Metric.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/L_1008_2520Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -81326,7 +81326,7 @@
 			(uuid "17f4b793-e2a3-443c-a7e9-1598efa00cc7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/TQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/TQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -82048,7 +82048,7 @@
 			(uuid "4b8a0e79-0bd5-42fb-bc4e-88f2a0a6fbbc")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -83729,7 +83729,7 @@
 			(uuid "d5b82483-31bc-4be2-8a18-826c1d127624")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -86374,7 +86374,7 @@
 			(uuid "6c8f28a8-e34d-4a25-ba54-76b5576dbcb8")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0603.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/R_0603.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -90778,7 +90778,7 @@
 			(uuid "f9132253-7013-40d8-a217-8ffd9d0b9aa7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/R_0402.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -93463,7 +93463,7 @@
 			(uuid "f3ca45e1-d7ba-4fab-a70d-58f7892f727b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -94038,7 +94038,7 @@
 			(uuid "5ad348a5-2e38-4758-a630-ae428983db02")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/SOT-23-5.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -94918,7 +94918,7 @@
 			(uuid "ca4c6e0f-33b7-470c-b7af-ed1acfc4f5d5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -101712,7 +101712,7 @@
 			(uuid "bae73a72-8058-4cea-bb21-fe5c30bf0de5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_QFP.3dshapes/LQFP-48_7x7mm_P0.5mm.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/LQFP-48_7x7mm_P0.5mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -104745,7 +104745,7 @@
 			(uuid "b2ee2b29-d4bb-4d07-855d-ad192087c7b5")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/R_0402.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -106478,7 +106478,7 @@
 			(uuid "eeebab0e-80eb-44e1-92a5-8f60848ef1af")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/C_0603.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/C_0603.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -110122,7 +110122,7 @@
 			(uuid "7acd9215-534d-4a96-82b4-d9a5fa11ff4f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-24_4.4x7.8mm_P0.65mm.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/TSSOP-24_4.4x7.8mm_P0.65mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -111686,7 +111686,7 @@
 			(uuid "60463b23-86a6-4270-90f2-984ea95c305a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0402.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/R_0402.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -113333,7 +113333,7 @@
 			(uuid "2813ab02-5954-4668-986f-08c0ec7d513f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x03_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -116886,7 +116886,7 @@
 			(uuid "4b0ccc59-ff3f-4d0e-a476-8f56c12afd58")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_1008_2520Metric.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/L_1008_2520Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -117236,7 +117236,7 @@
 			(uuid "6b940860-6ff7-45e1-a884-04ec3e4506a2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/D_0805.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/D_0805.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -118587,7 +118587,7 @@
 			(uuid "5c1ef10e-2b79-44fe-bbe0-5bc597da1fe7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/TSSOP-8_3x3mm_P0.65mm.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/TSSOP-8_3x3mm_P0.65mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -118984,7 +118984,7 @@
 			(uuid "6e9f0200-4c3b-435b-9835-bb3cd3266576")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -119236,7 +119236,7 @@
 			(uuid "187c2b96-5d79-4563-8856-30e527926649")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x03_P2.54mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x03_P2.54mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -120639,7 +120639,7 @@
 			(uuid "148048b2-15b4-4333-ac10-73cb2a59ece1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_1008_2520Metric.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/L_1008_2520Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -121302,7 +121302,7 @@
 			(uuid "5f1814f9-3724-4c06-b294-a2d156c3859b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-3.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/SOT-23-3.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -127295,7 +127295,7 @@
 			(uuid "2d1d6f2a-5d8b-465e-9df9-d89824cf3358")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -134815,7 +134815,7 @@
 			(uuid "b2a01ff3-5ac8-42f6-9df6-e271ba143878")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_TO_SOT_SMD.3dshapes/SOT-23-3.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/SOT-23-3.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -135212,7 +135212,7 @@
 			(uuid "3bafefcc-7b20-4bae-86cf-4a49ae65955b")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -135466,7 +135466,7 @@
 			(uuid "b33e5e29-cd67-4fd3-9df4-925d57c89f8c")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -136282,7 +136282,7 @@
 			(uuid "cf7198a4-213d-482f-af0e-547e40619ac2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/R_0603.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/R_0603.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -145676,7 +145676,7 @@
 			(uuid "c1673153-20ad-44e2-82d3-2ef908efe0e7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/D_0805.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/D_0805.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -146446,7 +146446,7 @@
 			(uuid "c287b09b-d913-4fb1-aeae-ad11fc59fd8e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Connector_PinHeader_1.00mm.3dshapes/PinHeader_1x02_P1.00mm_Vertical.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/PinHeader_1x02_P1.00mm_Vertical.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -149102,7 +149102,7 @@
 			(uuid "ddf826d9-bf4d-4d6a-9971-718c7c2daa1e")
 		)
 		(embedded_fonts no)
-		(model "${KICAD8_3RD_PARTY}/3dmodels/com_github_CDFER_JLCPCB-Kicad-Library/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
+		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -151312,7 +151312,7 @@
 			(uuid "0664b54e-ca8d-4b75-9629-48c16d4410af")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD_Wurth.3dshapes/L_Wurth_WE-LQSH-4020.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/L_Wurth_WE-LQSH-4020.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -157105,7 +157105,7 @@
 			(uuid "1b657dfc-8168-4057-9107-0fd32f1a33c1")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Inductor_SMD.3dshapes/L_1008_2520Metric.step"
+		(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/L_1008_2520Metric.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -162131,17 +162131,6 @@
 			(uuid "e8ee401b-36a6-4958-8497-7cf7c30ab34b")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/EASYEDA_MODELS/BATTERY-SMD_18650-1S-L77.1-W20.7-1.step"
-			(offset
-				(xyz 0 0 -1.5)
-			)
-			(scale
-				(xyz 1 1 1)
-			)
-			(rotate
-				(xyz -0 -0 -0)
-			)
-		)
 		(model "${KIPRJMOD}/JLCPCB-Kicad-Library/3dmodels/JLCPCB.3dshapes/18650_holder_C2988620.step"
 			(offset
 				(xyz 0 0 0)
