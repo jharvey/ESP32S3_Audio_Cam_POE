@@ -251,6 +251,11 @@ After the right-edge parts were moved down (commit 66f6d82):
   changed chip. U21 is unchanged. U20 outputs are now: LED0 EXP.PWM15, LED1 RC.PAN, LED2 RC.TILT, LED3 EXP.PWM14,
   LED4 RC.ROT, LED5 RC.OTHR, LED6 EXP.PWM12, LED7 EXP.PWM11, LED8-10 MISC.OUT1-3, LED11 LED.WH, LED12 LED.OTH,
   LED13 EXP.PWM13, LED14 LED.IR, LED15 RC.PWR. This replaces the U20 table below. Pins.h is updated, not compiled.
+- **U20/U21 remap to the routed trace ends (29 Nov 2026).** This replaces the line above. U20: LED0 RC.PWR,
+  LED1 RC.PAN, LED2 RC.TILT, LED3 EXP.PWM14, LED4 RC.ROT, LED5 RC.OTHR, LED6 EXP.PWM12, LED7 EXP.PWM11,
+  LED8 MISC.OUT1, LED9 MISC.OUT3, LED10 MISC.OUT2, LED11 EXP.PWM15, LED12 EXP.PWM13, LED13 LED.WH, LED14 LED.IR,
+  LED15 LED.OTH. U21 port 1: P10 FLT.M3, P11 FLT.M1, P12 FLT.M2, P13 FLT.OTH, P14 spare (EXP.P14), P15 FLT.IR,
+  P16 FLT.WH, P17 FLT.RC. Port 0 is unchanged. Pins.h is updated.
 
 ## RF layout and pin remap (22 Nov 2026)
 

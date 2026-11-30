@@ -482,7 +482,7 @@ public:
                     line(false, t);
                 }
             }
-            line(ok, "output switch fault lines idle (SY6288 OCB, U21 P10-P16)");
+            line(ok, "output switch fault lines idle (SY6288 OCB, U21 P10-P17, P14 spare)");
         }
         line(i2cPresent(kAxp2101), "I2C: AXP2101 power manager (0x34)");
         {
