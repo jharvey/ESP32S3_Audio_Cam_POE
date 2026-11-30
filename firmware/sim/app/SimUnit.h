@@ -39,6 +39,11 @@ struct SimOptions {
     QString netKey;      // set this network key at boot, as if typed on the USB console
     int hwDelayMs = 12;  // simulated I2S DMA + converter latency on the echo path (auto-tune finds it)
     double autoTalkAt = -1, autoTalkFor = 0;
+    struct Press {
+        int bit;          // ic::Button
+        double at, dur;   // seconds after start, held for
+    };
+    std::vector<Press> presses;  // scripted button presses (--press), for recorded how-to videos
     double quitAfter = -1;
 };
 
@@ -135,6 +140,7 @@ private:
     double battery_ = 80;
     bool powered_ = false;
     qint64 bootAt_ = 0;
+    bool restartReq_ = false;  // "reboot": restart the firmware at the next tick
     bool ethUp_ = false, wifiAssoc_ = false;
     qint64 ethChangeAt_ = 0, wifiChangeAt_ = 0;
     ic::LinkType link_ = ic::LinkType::None;

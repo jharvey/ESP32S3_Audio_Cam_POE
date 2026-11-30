@@ -29,6 +29,7 @@ uint8_t Tm1637::segments(char c) {
         case 'd': case 'D': return 0x5E;
         case 'e': case 'E': return 0x79;
         case 'f': case 'F': return 0x71;
+        case 'U': return 0x3E;
         case 'L': return 0x38;
         case 'r': return 0x50;
         case 'n': return 0x54;
@@ -105,7 +106,11 @@ bool Tm1637::show(const char text[3], uint8_t dots, int brightness) {
     stop();
     start();
     ok &= writeByte(kCmdAddr0);
-    for (int i = 0; i < 3; i++) ok &= writeByte(uint8_t(segments(text[i]) | ((dots >> i) & 1 ? 0x80 : 0)));
+    for (int i = 0; i < 3; i++) {
+        uint8_t c = uint8_t(text[i]);
+        uint8_t seg = (c & 0x80) ? uint8_t(c & 0x7f) : segments(text[i]);  // bit 7 set = raw segments
+        ok &= writeByte(uint8_t(seg | ((dots >> i) & 1 ? 0x80 : 0)));
+    }
     stop();
     start();
     ok &= writeByte(uint8_t(kCmdDisplayOn | brightness));

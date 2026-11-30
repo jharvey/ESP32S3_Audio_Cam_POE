@@ -5,10 +5,12 @@
 //   - Console commands to one unit, a room or all, signed with the network key.
 // Works the same with simulated units and real ones (same multicast packets).
 #pragma once
+#include <QDateTime>
 #include <QElapsedTimer>
 #include <QMainWindow>
 #include <QMap>
 #include <QStringList>
+#include <QVector>
 #include <QTimer>
 #include <memory>
 
@@ -49,10 +51,15 @@ private:
         ic::StatusPacket status;
         qint64 lastSeen = -1;  // ms since start, -1 = never
         bool expected = false;
+        quint32 otherUid = 0;    // a second board heard with the same number
+        qint64 otherSeen = -1;   // when that was
+        bool heldLogged = false;
+        bool callingLogged = false;
     };
     struct Talker {
         ic::JitterBuffer jb;
         qint64 lastPacket = 0;
+        bool answerLogged = false;
     };
 
     void tick();
@@ -61,7 +68,8 @@ private:
     void refreshTable();
     void sendCommand();
     void sendText(const QString& target, const QString& cmd);
-    void startTalk(bool allCall);
+    enum TalkKind { kTalkAll = 0, kTalkRoom = 1, kTalkFloor = 2 };
+    void startTalk(int kind);
     void stopTalk();
     void appendLog(const QString& line);
     QString selectedUnit() const;
@@ -72,6 +80,7 @@ private:
     QElapsedTimer clock_;
     qint64 framesRun_ = 0;
     qint64 lastNonce_ = 0;
+    double nextTimeSync_ = 3.0;  // s since start: next "time" broadcast
 
     QMap<quint32, UnitRow> units_;
     QMap<quint32, std::shared_ptr<Talker>> talkers_;
@@ -82,15 +91,35 @@ private:
 
     bool talking_ = false;
     uint16_t talkTarget_ = 0;  // 0 = all-call
+    uint8_t talkFlags_ = 0;
     uint16_t seq_ = 0;
 
     QTableWidget* table_;
     QPushButton* allBtn_;
     QPushButton* roomBtn_;
+    QPushButton* floorBtn_;
     QComboBox* micSrc_;
     QCheckBox* listen_;
     QLabel* talkState_;
     QLabel* summary_;
+    // Call history (R2.7): rooms calling the office, and the office's calls to rooms.
+    struct CallRec {
+        QDateTime when;
+        QString from, to, result;
+        qint64 startMs = 0, endMs = -1;  // clock_ ms; endMs -1 = still going
+        bool roomCall = false;           // a room calling the office (can be missed)
+        bool done = false;
+        uint16_t room = 0, floor = 0, group = 0;  // office call target (one of them)
+    };
+    QVector<CallRec> calls_;
+    QTableWidget* callsTable_ = nullptr;
+    QMap<quint32, int> roomCallOpen_;  // unit key -> index of its open call to the office
+    int officeCall_ = -1;              // index of the office's call in progress / last one
+    int missed_ = 0;
+    int addCall(const QString& from, const QString& to, bool roomCall);
+    void finishCall(int i, const QString& result);
+    void showCall(int i);
+    bool officeCallReaches(const CallRec& c, const ic::UnitId& u) const;
     QComboBox* target_;
     QLineEdit* cmd_;
     QLineEdit* key_;

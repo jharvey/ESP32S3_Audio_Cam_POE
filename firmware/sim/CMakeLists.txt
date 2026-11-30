@@ -11,9 +11,29 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 get_filename_component(FW ${CMAKE_CURRENT_SOURCE_DIR}/.. ABSOLUTE)
 
-file(GLOB CORE_SRCS CONFIGURE_DEPENDS ${FW}/src/core/*.cpp)
+# libopus for the Opus codec (R1.6), built from source so Windows and Linux use the same version.
+include(FetchContent)
+set(OPUS_BUILD_TESTING OFF CACHE BOOL "" FORCE)
+set(OPUS_BUILD_PROGRAMS OFF CACHE BOOL "" FORCE)
+set(OPUS_INSTALL_PKG_CONFIG_MODULE OFF CACHE BOOL "" FORCE)
+set(OPUS_INSTALL_CMAKE_CONFIG_MODULE OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(opus GIT_REPOSITORY https://github.com/xiph/opus.git GIT_TAG v1.5.2 GIT_SHALLOW TRUE)
+FetchContent_MakeAvailable(opus)
+
+file(GLOB CORE_SRCS CONFIGURE_DEPENDS ${FW}/src/core/*.cpp ${FW}/src/core/rns/*.cpp)
 add_library(ic_core STATIC ${CORE_SRCS})
 target_include_directories(ic_core PUBLIC ${FW}/src/core)
+target_link_libraries(ic_core PUBLIC opus)
+# libsodium for the Reticulum relay (apt install libsodium-dev). Without it the relay builds but stays off.
+find_path(SODIUM_INCLUDE sodium.h)
+find_library(SODIUM_LIB sodium)
+if(SODIUM_INCLUDE AND SODIUM_LIB)
+    target_include_directories(ic_core PUBLIC ${SODIUM_INCLUDE})
+    target_link_libraries(ic_core PUBLIC ${SODIUM_LIB})
+endif()
+find_package(Threads REQUIRED)
+target_link_libraries(ic_core PUBLIC Threads::Threads)
+target_compile_definitions(ic_core PUBLIC IC_HAVE_OPUS=1)
 target_compile_options(ic_core PRIVATE -O2 -Wall -Wextra)
 
 add_library(ic_simcommon STATIC common/RoomEcho.cpp common/TestVoice.cpp)
@@ -23,6 +43,11 @@ target_compile_options(ic_simcommon PRIVATE -O2 -Wall)
 add_executable(ic-selftest selftest/selftest.cpp ${FW}/src/board/Tm1637.cpp)
 target_include_directories(ic-selftest PRIVATE ${FW}/src/board)
 target_link_libraries(ic-selftest PRIVATE ic_core ic_simcommon)
+
+# Chaos and fuzz tests (build with -fsanitize=address,undefined to get the most from them).
+add_executable(ic-stress stress/stress.cpp)
+target_link_libraries(ic-stress PRIVATE ic_core ic_simcommon)
+target_compile_options(ic-stress PRIVATE -O2 -Wall)
 
 add_executable(ic-netsim netsim/netsim.cpp)
 target_link_libraries(ic-netsim PRIVATE ic_core)

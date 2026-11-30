@@ -78,11 +78,15 @@ protected:
             {netTxt, net},
             {"TX", ic && ic->transmitting() ? QColor(0xf0, 0x30, 0x30) : off},
             {"RX", ic && ic->talkersPlaying() ? QColor(0x2e, 0xc4, 0x5a) : off},
+            {"CALL", ic && ic->lampLevel(ic::Lamp::Other) ? QColor(0xff, 0x9f, 0x1a) : off},  // J11 call light
+            {"RGB", ic && ic->rgb() ? QColor(QRgb(ic->rgb())) : off},                         // D9
+            {"WHT", ic && ic->lampLevel(ic::Lamp::White) ? QColor(0xff, 0xff, 0xff) : off},   // J13 white lamp
+            {"IR", ic && ic->lampLevel(ic::Lamp::Ir) ? QColor(0x9a, 0x2e, 0xd0) : off},       // J12 IR lamp
         };
         f.setPointSize(7);
         p.setFont(f);
-        for (int i = 0; i < 4; i++) {
-            QPointF c(win.right() + 26, win.top() + 8 + i * 19);
+        for (int i = 0; i < 8; i++) {
+            QPointF c(win.right() + 26 + (i / 5) * 46, win.top() + 6 + (i % 5) * 15.5);
             p.setPen(Qt::NoPen);
             p.setBrush(lights[i].c);
             p.drawEllipse(c, 5, 5);
@@ -97,10 +101,13 @@ private:
         static const struct { char c; uint8_t s; } map[] = {
             {'0', 0x3f}, {'1', 0x06}, {'2', 0x5b}, {'3', 0x4f}, {'4', 0x66}, {'5', 0x6d}, {'6', 0x7d}, {'7', 0x07},
             {'8', 0x7f}, {'9', 0x6f}, {'a', 0x77}, {'b', 0x7c}, {'c', 0x58}, {'d', 0x5e}, {'e', 0x79}, {'f', 0x71},
-            {'-', 0x40}, {' ', 0x00}, {'L', 0x38}, {'r', 0x50}, {'n', 0x54}, {'o', 0x5c}, {'P', 0x73}, {'u', 0x1c}};
+            {'-', 0x40}, {' ', 0x00}, {'L', 0x38}, {'r', 0x50}, {'n', 0x54}, {'o', 0x5c}, {'P', 0x73}, {'u', 0x1c},
+            // the same capitals as the board's TM1637 font (CAL, oFC, E1, dUP)
+            {'A', 0x77}, {'B', 0x7c}, {'C', 0x39}, {'D', 0x5e}, {'E', 0x79}, {'F', 0x71}, {'U', 0x3e}};
         uint8_t segs = 0;
         for (auto& m : map)
             if (m.c == ch) segs = m.s;
+        if (uint8_t(ch) & 0x80) segs = uint8_t(ch) & 0x7f;  // raw segments (power-up light test)
         QColor on(0x40, 0x9c, 0xff), off(0x1c, 0x22, 0x30);  // blue display (SLS0563DBA1GD)
         double w = r.width(), h = r.height(), th = 6, hh = h / 2;
         QRectF seg[7] = {
@@ -134,21 +141,24 @@ SimWindow::SimWindow(SimUnit* unit, QWidget* parent) : QWidget(parent), unit_(un
     device_ = new DeviceView(unit);
     left->addWidget(device_);
     auto* btns = new QHBoxLayout;
-    const char* names[] = {"TALK\n(Space)", "MODE\n(M)", "UP\n(↑)", "DOWN\n(↓)"};
-    for (int b = 0; b < ic::kButtonCount; b++) {
+    const char* names[] = {"TALK\n(Space)", "MODE\n(M)", "UP\n(↑)", "DOWN\n(↓)", "SETUP\n(S, hidden)", "OFFICE\n(O)"};
+    // front buttons first (TALK, OFFICE), then the ones under the cover
+    const int order[] = {ic::kBtnTalk, ic::kBtnOffice, ic::kBtnMode, ic::kBtnUp, ic::kBtnDown, ic::kBtnSetup};
+    for (int b : order) {
         auto* pb = new QPushButton(names[b]);
         pb->setFocusPolicy(Qt::NoFocus);
-        pb->setMinimumHeight(b == 0 ? 56 : 44);
+        pb->setMinimumHeight(b == 0 || b == ic::kBtnOffice ? 56 : 44);
         if (b == 0) pb->setStyleSheet("QPushButton{background:#c0392b;color:white;font-weight:bold}QPushButton:pressed{background:#e74c3c}");
+        if (b == ic::kBtnOffice) pb->setStyleSheet("QPushButton{background:#1d4ed8;color:white;font-weight:bold}QPushButton:pressed{background:#3b6cf0}");
         connect(pb, &QPushButton::pressed, this, [this, b] { unit_->setButton(b, true); });
         connect(pb, &QPushButton::released, this, [this, b] { unit_->setButton(b, false); });
-        btns->addWidget(pb, b == 0 ? 2 : 1);
+        btns->addWidget(pb, b == 0 || b == ic::kBtnOffice ? 2 : 1);
     }
     left->addLayout(btns);
     status_ = new QLabel;
     status_->setWordWrap(true);
     left->addWidget(status_);
-    left->addWidget(new QLabel("<small>Room setup: hold MODE 3 s, UP/DOWN change a digit, MODE next, MODE on the letter saves.</small>"));
+    left->addWidget(new QLabel("<small>Room setup: hold SETUP (hidden, under the cover) 3 s, UP/DOWN change a digit, MODE next, MODE on the last digit saves. Call the office: press OFFICE (oFC). CAL = the office is calling: TALK answers it only.</small>"));
     left->addStretch();
     root->addLayout(left, 0);
 
@@ -320,6 +330,8 @@ bool SimWindow::keyToButton(int key, int* b) const {
     switch (key) {
         case Qt::Key_Space: *b = ic::kBtnTalk; return true;
         case Qt::Key_M: *b = ic::kBtnMode; return true;
+        case Qt::Key_S: *b = ic::kBtnSetup; return true;
+        case Qt::Key_O: *b = ic::kBtnOffice; return true;
         case Qt::Key_Up: *b = ic::kBtnUp; return true;
         case Qt::Key_Down: *b = ic::kBtnDown; return true;
         default: return false;
