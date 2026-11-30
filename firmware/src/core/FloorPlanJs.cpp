@@ -14,21 +14,25 @@ namespace ic {
 const char* floorPlanJs() {
     return R"JS((function(){
 "use strict";
-const KP="icPlan2",KU="icPlace1",KF="icPlanFloor",KA="icArea1",KR="icRoomArea1";
+const KP="icPlan2",KU="icPlace1",KF="icPlanFloor",KA="icArea1",KR="icRoomArea1",KN="icDevs1";
 const st=document.createElement("style");
 st.textContent=`#plan{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0 0 16px}
 #plan .bar{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}#plan .bar b{font-size:15px}
 #plan button{font:13px system-ui,sans-serif;padding:4px 10px;border-radius:6px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 #plan button.sel{border-color:var(--call);background:var(--callbg);color:var(--call);font-weight:600}
 #plan .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 6px}#plan .hint{font-size:13px;color:var(--mute);margin:4px 0}
-#plan svg{width:100%;height:auto;max-height:72vh;display:block;background:var(--bg);border-radius:6px;cursor:crosshair}
+#plan svg{display:block;cursor:crosshair}#plan .pv{overflow:auto;background:var(--bg);scrollbar-width:thin;max-height:72vh}
 #plan .wall{fill:none;stroke:var(--mute);stroke-linecap:round}#plan .lbl{fill:var(--mute)}
-#plan .dot{stroke:var(--card);cursor:pointer}#plan .ppl{fill:#111;stroke:#fff;pointer-events:none}#plan .area{fill:var(--call);fill-opacity:.1;stroke:var(--call);stroke-opacity:.55;cursor:pointer}#plan .area.on{fill-opacity:.36}#plan .num{fill:#fff;font-weight:700;pointer-events:none}
-#plan .ok{fill:var(--ok)}#plan .warn{fill:var(--warn)}#plan .bad{fill:var(--bad)}#plan .call{fill:var(--call)}#plan .talk{fill:#d4a800}
+#plan .dot{stroke:var(--card);cursor:pointer}#plan .ppl{fill:#111;stroke:#fff;pointer-events:none}#plan .area{fill:var(--call);fill-opacity:0;stroke:var(--call);stroke-opacity:0;cursor:pointer}body.setup #plan .area{fill-opacity:.1;stroke-opacity:.55}body #plan .area.on{fill-opacity:.36;stroke-opacity:.55}#plan .num{fill:#fff;font-weight:700;pointer-events:none}
+#plan .ok{fill:var(--ok)}#plan .plan{fill:var(--mute)}#plan .warn{fill:var(--warn)}#plan .bad{fill:var(--bad)}#plan .call{fill:var(--call)}#plan .talk{fill:#d4a800}:root{--emerg:#b71c1c}#plan .emerg{fill:var(--emerg)}
+#plan .dot.emerg{animation:pemerg 1s steps(2,jump-none) infinite}@keyframes pemerg{to{fill:#ff8a80}}
 #plan .chip{font-size:13px;padding:2px 8px}
+#pact{position:fixed;z-index:20;display:none;gap:8px;align-items:center;white-space:nowrap;width:max-content;max-width:calc(100vw - 12px);background:var(--card);color:var(--ink);border:2px solid var(--call);border-radius:10px;padding:8px 10px;box-shadow:0 6px 20px rgba(0,0,0,.3);font:15px system-ui,sans-serif}
+#pact button{font:600 14px system-ui,sans-serif;padding:7px 12px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:none}
+#pact button.big{border:2px solid var(--call);color:var(--call)}#pact button.sel{background:var(--call);color:#fff}
 #plan .dot.call{animation:pcall 1s steps(2,jump-none) infinite}@keyframes pcall{to{fill:#fff}}
 #plan .floors{display:grid;grid-template-columns:repeat(auto-fit,minmax(330px,1fr));gap:10px;margin-top:6px}
-#plan .fl{margin:0}#plan .fl figcaption{font-size:13px;font-weight:600;margin:0 0 3px}#plan .fl svg{max-height:60vh}
+#plan .fl{margin:0}#plan .fl figcaption{font-size:13px;font-weight:600;margin:0 0 3px}
 #plan button.big{font:600 15px system-ui,sans-serif;padding:9px 18px;border:2px solid var(--bad);color:var(--bad);border-radius:8px;user-select:none;touch-action:none}
 #plan button.big.sel{background:var(--bad);color:#fff}
 body.hasplan:not(.setup) #pmove,body.hasplan:not(.setup) #pload,body.hasplan:not(.setup) #pdel{display:none}
@@ -52,6 +56,9 @@ let plan=load(KP,null),place=load(KU,{}),floor=load(KF,0),units=[],sel=null,msg=
 // Highlight areas (Setup): what a device watches, e.g. a hall monitor's stretch of corridor. Drawn faintly, strongly while the
 // device calls, talks or is picked; a click inside one picks its device.
 let areas=load(KA,{}),drawing=null;
+// Devices added or removed by hand in Setup: planned = numbers added before the device is installed (shown grey until it
+// is heard); gone = devices taken off the list (the office unit still remembers them until it restarts).
+let devs=load(KN,{planned:[],gone:[]});
 // Room areas set by hand (Setup): {room:{f,s:[[x,y],..]}} = the spaces filled from these clicked points, each up to its walls;
 // or {room:{f,p:[[x,y],..]}} = an outline drawn corner by corner. Either replaces the area worked out from the walls for that room.
 let roomAreas=load(KR,{});
@@ -138,9 +145,10 @@ function build(dxf){
 }
 
 // ---- drawing ----------------------------------------------------------------------------------------
-function cls(u){const f=u.flags;if(!u.online)return"bad";if(f&32)return"call";if(u.fault===3||u.fault===4||u.fault===5||(f&16))return"bad";
+function cls(u){const f=u.flags;if(u.planned)return"plan";if(!u.online)return"bad";if(f&32)return"call";if(u.fault===3||u.fault===4||u.fault===5||(f&16))return"bad";
+  if(u.emergency)return"emerg";  // lockdown, evacuate or shelter is on at this unit: red and blinking (a unit that is offline is red and steady)
   if(u.fault||(f&8))return"warn";if(f&1)return"talk";return"ok"}
-const rank={bad:4,call:3,warn:2,talk:1,ok:0};
+const rank={bad:4,call:3,emerg:2.5,warn:2,talk:1,ok:0,plan:0};
 // The room a unit belongs to on the plan: its own number, or else its group's (the gym's units share the gym).
 function home(u){return !plan?0:plan.rooms[u.room]?u.room:u.group&&plan.rooms[u.group]?u.group:0}
 function lab(u){const h=home(u);return h&&h!==u.room?h:u.unit}  // the number on a dot: a unit that shares a room (the gym's) shows that room's
@@ -273,31 +281,90 @@ function unitsIn(fi,n){return units.filter(u=>{const p=where(u);return p&&p.f===
 
 let hot=0,hotF=0,hotUs=[],actHtml=null;
 const fsz=F=>Math.max(F.x1-F.x0,F.y1-F.y0);  // room shown highlighted (picked, talking or ringing), its floor; the action row shown
+// Every floor is drawn at the same scale, in a pane that shows the rooms and devices: the largest floor's rooms just fit.
+// What lies further out in the drawing (an outbuilding) is still there: scroll the pane to it.
+let view=null;  // {w,h: the frame every pane shows, in plan units; c:[{x,y}] its middle on each floor}
+function frames(){const b=plan.floors.map((F,fi)=>{const g=regionsFor(fi);let x0=1e18,x1=-1e18,y0=1e18,y1=-1e18;const add=(x,y)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)};
+    for(let i=0;i<g.own.length;i++)if(g.own[i]>=0){const x=(i%g.cw-1)*g.s+F.x0,y=(((i/g.cw)|0)-1)*g.s+F.y0;add(x,y)}
+    for(const k in place)if(place[k].f===fi)add(place[k].x,place[k].y);
+    for(const k in areas)if(areas[k].f===fi)for(const q of areas[k].p)add(q[0],q[1]);
+    return x1<x0?{x0:F.x0,x1:F.x1,y0:F.y0,y1:F.y1}:{x0,x1,y0,y1}});
+  const m=1.1;view={w:m*Math.max(...b.map(q=>q.x1-q.x0)),h:m*Math.max(...b.map(q=>q.y1-q.y0)),c:b.map(q=>({x:q.x0,y:q.y0}))}}  // c: the top left corner of each floor's rooms
+const vsz=()=>Math.max(view.w,view.h);  // dots, lines and text are sized by the shared frame, so they match on every floor
+let laySig="";
+function layout(force){if(!plan||!view)return;const P=plan.floors.map((F,i)=>document.getElementById("pv"+i));if(P.some(p=>!p||!p.clientWidth||!p.clientHeight))return;
+  const sig=P.map(p=>p.clientWidth+"x"+p.clientHeight).join();if(!force&&sig===laySig)return;laySig=sig;
+  const k=Math.min(...P.map(p=>Math.min(p.clientWidth/view.w,p.clientHeight/view.h)));  // pixels per plan unit: the tightest pane sets it for every floor
+  plan.floors.forEach((F,i)=>{const pv=P[i],svg=document.getElementById("psvg"+i),pw=pv.clientWidth,ph=pv.clientHeight,fw=pw/k,fh=ph/k;  // what this pane shows
+    const fx=view.c[i].x-vsz()*0.045,fy=view.c[i].y-vsz()*0.02,m=vsz()*0.02,X0=Math.min(fx,F.x0-m),Y0=Math.min(fy,F.y0-m),X1=Math.max(fx+fw,F.x1+m),Y1=Math.max(fy+fh,F.y1+m);
+    svg.setAttribute("viewBox",X0+" "+Y0+" "+(X1-X0)+" "+(Y1-Y0));svg.style.width=(X1-X0)/fw*pw+"px";svg.style.height=(Y1-Y0)/fh*ph+"px";
+    pv.scrollLeft=(fx-X0)/fw*pw;pv.scrollTop=(fy-Y0)/fh*ph;pv._hx=pv.scrollLeft;pv._hy=pv.scrollTop})}
+let layT=0;window.addEventListener("resize",()=>{clearTimeout(layT);layT=setTimeout(()=>layout(true),150)});
 function full(){
   actHtml=null;document.body.classList.toggle("hasplan",!!plan);
   if(!plan){box.innerHTML=`<div class="bar"><b>Floor plan</b><button id="pload">Load a DXF floor plan…</button><button id="pdemo">Show a demo plan</button>
     <span class="hint">Shows every unit on its room. The file stays in this browser only: it is not sent to the unit.</span>${msg?`<span class="hint">${esc(msg)}</span>`:""}</div>`;
     hook();return}
-  box.innerHTML=`<div class="pside"><div class="bar"><b>Talk</b>${window.onPlanAll?`<button id="pall" class="big">Hold to talk to ALL rooms</button>`:""}<span id="pact"></span>
-    <span style="margin-left:auto"></span><button id="pscale" title="Needed to show people where they stand">Plan scale</button><button id="pmove">Move dots</button><button id="pload">Load another DXF…</button><button id="pdel">Remove</button></div>
-    <div id="phint"></div></div><div class="floors">`+plan.floors.map((F,i)=>{const w=F.x1-F.x0,h=F.y1-F.y0,m=fsz(F)*0.03,g=regionsFor(i);
-      return `<figure class="fl"><figcaption id="pcap${i}"></figcaption>
-      <svg id="psvg${i}" data-f="${i}" viewBox="${F.x0-m} ${F.y0-m} ${w+2*m} ${h+2*m}" preserveAspectRatio="xMidYMid meet" style="touch-action:none">
+  box.innerHTML=`<div class="pside"><div class="bar"><b>Plan tools</b><button id="pscale" title="Needed to show people where they stand">Plan scale</button><button id="pmove">Move dots</button><button id="pload">Load another DXF…</button><button id="pdel">Remove</button></div>
+    <div id="phint"></div></div><div class="floors">`+(frames(),plan.floors).map((F,i)=>{const w=F.x1-F.x0,h=F.y1-F.y0,m=vsz()*0.02,g=regionsFor(i);
+      return `<figure class="fl"><figcaption id="pcap${i}"></figcaption><div class="pv" id="pv${i}" style="aspect-ratio:${view.w}/${view.h}">
+      <svg id="psvg${i}" data-f="${i}" viewBox="${F.x0-m} ${F.y0-m} ${w+2*m} ${h+2*m}" preserveAspectRatio="xMidYMid meet" style="touch-action:none;width:100%">
       <image id="phl${i}" x="${F.x0-g.s}" y="${F.y0-g.s}" width="${g.cw*g.s}" height="${g.ch*g.s}" preserveAspectRatio="none"/>
-      <path class="wall" d="${F.d}" stroke-width="${fsz(F)*0.0015}"/><g id="pdots${i}"></g></svg></figure>`}).join("")+`</div>`;
-  hook();part();
+      <path class="wall" d="${F.d}" stroke-width="${vsz()*0.002}"/><g id="pdots${i}"></g></svg></div></figure>`}).join("")+`</div>`;
+  hook();part();layout(true);requestAnimationFrame(()=>layout(true));
 }
 function holdButton(el,on,off){  // a button that acts while it is held
   if(!el)return;let held=false;
   el.addEventListener("pointerdown",ev=>{ev.preventDefault();try{el.setPointerCapture(ev.pointerId)}catch(e){}held=true;el.classList.add("sel");on()});
   for(const e of ["pointerup","pointercancel","lostpointercapture"])el.addEventListener(e,()=>{if(!held)return;held=false;el.classList.remove("sel");off()});
 }
+// Under a unit's number: what its people sensor reports (u.ppl[0]: 0-3, 3 = three or more; u.radar[0]: 1 = presence only).
+// It goes below the dot, or where Setup put it for this unit (place[unit].t: "a" above, "l" left, "r" right), so that
+// the texts of units that sit close together do not cover each other.
+function pplTag(u,x,y,r,pos){if(!u.online||!u.ppl||!u.radar)return"";const n=u.ppl[0],k=u.radar[0];
+  const t=k===2?(n>=3?"3 or more":n?n+(n===1?" person":" people"):"no people"):(n?"someone":"no one");
+  const side=pos==="l"||pos==="r",tx=pos==="l"?x-r*1.35:pos==="r"?x+r*1.35:x,y1=pos==="a"?y-r*2.25:side?y-r*0.1:y+r*1.95;
+  const a=`text-anchor="${pos==="l"?"end":pos==="r"?"start":"middle"}" font-size="${r*0.92}" font-weight="${n?700:500}" fill="var(--${n?"ink":"mute"})" stroke="var(--bg)" stroke-width="${r*0.24}" paint-order="stroke" style="pointer-events:none"`;
+  return `<text x="${tx}" y="${y1}" ${a}>${t}</text><text x="${tx}" y="${y1+r*0.9}" ${a}>detected</text>`}
+// Which way a unit faces (its speaker, camera and people sensor): the direction set by hand in Setup (place[unit].a, degrees,
+// 0 = to the right on the plan, 90 = down), or else from its dot towards the middle of its room. n, c: its room and that room's
+// middle (none for a hall monitor turned by hand: it has no room to keep its people in).
+function facing(u,p,fi){const own=home(u),set=typeof p.a==="number",n=own||(set?0:roomAt(fi,p.x,p.y)),c=n?centre(fi,n):null;
+  if(set){const t=p.a*Math.PI/180;return{dx:Math.cos(t),dy:Math.sin(t),n,c}}
+  if(!c)return null;const dx=c.x-p.x,dy=c.y-p.y,l=Math.hypot(dx,dy);return l<1e-6?null:{dx:dx/l,dy:dy/l,n,c}}
+// The view wedge under a unit's dot: 60 degrees either side of where it faces, inside its room. Short and faint for every unit; for the picked
+// unit or room, as far as the people sensor reaches (about 6 m) when the plan's scale is set.
+function fan(u,p,fi,x,y,r){const f=facing(u,p,fi);if(!f)return"";
+  const big=sel===String(u.unit)||hotUs.includes(u)||(hot&&!hotUs.length&&hot===home(u)),len=big&&plan.upm?6*plan.upm:r*(big?5:3);
+  // cut off at the room's walls (a unit with a room): each ray stops where it leaves the room's area
+  const t=Math.atan2(f.dy,f.dx),h=Math.PI/3,g=regionsFor(fi),A=areas[u.unit],crop=A&&A.f===fi&&A.p&&A.p.length>2?A.p:null,  // an outline drawn for the device in Setup crops its wedge
+    key=[u.unit,x,y,Math.round(t*100),Math.round(len),f.n,crop?JSON.stringify(crop):""].join("|");g.fans=g.fans||{};
+  if(!g.fans[key]){const N=big?24:12,pts=[];
+    for(let i=0;i<=N;i++){const a=t-h+2*h*i/N,ca=Math.cos(a),sa=Math.sin(a);let d=len;
+      if(crop){let inside=false;d=0;for(let q=0;q<=len;q+=g.s){if(inP(crop,x+q*ca,y+q*sa)){inside=true;d=q}else if(inside)break}}
+      else if(f.n){let inside=false;for(let q=0;q<=len;q+=g.s){if(roomAt(fi,x+q*ca,y+q*sa)===f.n)inside=true;else if(inside){d=q-g.s;break}}}
+      pts.push((x+d*ca).toFixed(1)+" "+(y+d*sa).toFixed(1))}
+    g.fans[key]=pts.join("L")}
+  return `<path d="M${x} ${y}L${g.fans[key]}Z" fill="var(--call)" fill-opacity="${big?0.2:0.13}" stroke="var(--call)" stroke-opacity="${big?0.8:0.45}" stroke-width="${r*0.08}"${big?` stroke-dasharray="${r*0.5} ${r*0.4}"`:""} style="pointer-events:none"/>`}
+// A floor's head count for its caption, from the people sensors on it (a room with several units counts once). A sensor
+// that only says "three or more" or "someone" makes it "more than N"; otherwise the count is exact.
+function pplFloor(fi){const by={};let any=false,open=false;
+  for(const u of units){const p=where(u);if(!p||p.f!==fi||!u.online||!u.ppl||!u.radar)continue;any=true;
+    const k=home(u)||"u"+u.unit,n=u.radar[0]===2?u.ppl[0]:(u.ppl[0]?1:0);if(n&&(u.radar[0]!==2||n>=3))open=true;by[k]=Math.max(by[k]||0,n)}
+  if(!any)return"";let t=0;for(const k in by)t+=by[k];
+  return " - "+(open?(t>1?"more than "+(t-1)+(t===2?" person":" people"):"people present"):t?t+(t===1?" person present":" people present"):"no people present")}
+// The little window by a picked room ("Make call"): it opens beside the click, so a second click on the same spot does nothing.
+let popAt=null;
+function pactEl(){let e=document.getElementById("pact");if(!e){e=document.createElement("div");e.id="pact";document.body.appendChild(e)}return e}
+function unpick(){hot=0;hotUs=[];part();if(window.onPlanUnpick)window.onPlanUnpick()}
+const inP=(P,x,y)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const a=P[i],b=P[j];if((a[1]>y)!==(b[1]>y)&&x<(b[0]-a[0])*(y-a[1])/(b[1]-a[1])+a[0])c=!c}return c};
 function part(){  // what changes every refresh: captions, hint, dots, highlight (the drawings themselves stay)
   if(!plan||!document.getElementById("psvg0"))return full();
   const fc=plan.floors.map(()=>({n:0,worst:"ok"}));const un=[];
   for(const u of units){const p=where(u);if(!p){un.push(u);continue}const c=fc[p.f];if(!c)continue;c.n++;if(rank[cls(u)]>rank[c.worst])c.worst=cls(u)}
-  plan.floors.forEach((F,fi)=>{const r=fsz(F)*0.011;
-    document.getElementById("pcap"+fi).innerHTML=`${esc(F.name)} · ${fc[fi].n}${fc[fi].worst!=="ok"?` <span style="color:var(--${fc[fi].worst==="talk"?"talk":fc[fi].worst})">●</span>`:""}`;
+  layout();
+  plan.floors.forEach((F,fi)=>{const r=vsz()*0.018;
+    document.getElementById("pcap"+fi).innerHTML=`${esc(F.name)}${pplFloor(fi)}${fc[fi].worst!=="ok"?` <span style="color:var(--${fc[fi].worst==="talk"?"talk":fc[fi].worst})">●</span>`:""}`;
     const spots={};for(const u of units){const p=where(u);if(!p||p.f!==fi)continue;const k=p.x+","+p.y;(spots[k]=spots[k]||[]).push(u)}
     let dots="";
     for(const k in areas){const A=areas[k];if(A.f!==fi)continue;const u=units.find(x=>String(x.unit)===k),c=u?cls(u):"";
@@ -306,47 +373,66 @@ function part(){  // what changes every refresh: captions, hint, dots, highlight
     if(drawing&&drawing.f===fi)dots+=(drawing.flood?"":`<polyline points="${drawing.p.map(q=>q.join(",")).join(" ")}" fill="none" stroke="var(--call)" stroke-width="${r*0.3}"/>`)+
       drawing.p.map(q=>`<circle cx="${q[0]}" cy="${q[1]}" r="${r*0.45}" fill="var(--call)"/>`).join("");
     // no dots while an area is being set: they would be in the way
-    if(!drawing)for(const k in spots){const us=spots[k],p=where(us[0]);us.forEach((u,i)=>{const x=p.x+(i-(us.length-1)/2)*r*2.3,y=p.y+(p.d?0:r*1.6);
+    let fans="",ud="";  // the view wedges go under all the dots
+    if(!drawing)for(const k in spots){const us=spots[k],p=where(us[0]);us.forEach((u,i)=>{const x=p.x+(i-(us.length-1)/2)*r*2.3,y=p.y+(p.d?0:fsz(F)*0.011*1.6);
+      fans+=fan(u,where(u),fi,x,y,r);
       const mark=sel===String(u.unit)?` style="stroke:var(--call);stroke-width:${r*0.45}"`:"";  // a unit that is not a room of the plan (a hall monitor) is drawn square
-      dots+=`<g data-u="${u.unit}">`+(home(u)?`<circle class="dot ${cls(u)}" cx="${x}" cy="${y}" r="${r}" stroke-width="${r*0.18}"${mark}><title>${esc(u.unit)}</title></circle>`:
+      ud+=`<g data-u="${u.unit}">`+(home(u)?`<circle class="dot ${cls(u)}" cx="${x}" cy="${y}" r="${r}" stroke-width="${r*0.18}"${mark}><title>${esc(u.unit)}</title></circle>`:
         `<rect class="dot ${cls(u)}" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" rx="${r*0.3}" stroke-width="${r*0.18}"${mark}><title>${esc(u.unit)} (not a room)</title></rect>`)+
-        `<text class="num" x="${x}" y="${y+r*0.36}" font-size="${r*0.95}" text-anchor="middle">${esc(lab(u))}</text></g>`})}
-    // people seen by a unit's mmWave sensor: small black dots. The sensor looks from the unit's dot towards the middle of its
-    // room; with the plan's scale set they are put where they stand, without it they line up in the middle of the room.
+        `<text class="num" x="${x}" y="${y+r*0.36}" font-size="${r*0.95}" text-anchor="middle">${esc(lab(u))}</text>`+pplTag(u,x,y,r,where(u).t)+`</g>`})}
+    dots+=fans+ud;
+    // people seen by a unit's mmWave sensor: small black dots. The sensor looks the way the unit faces (facing());
+    // with the plan's scale set they are put where they stand, without it they line up in the middle of the room.
     if(!drawing)for(const u of units){const R=u.radar;if(!R||R.length<3||!u.online)continue;const p=where(u);if(!p||p.f!==fi)continue;
-      const n=home(u)||roomAt(fi,p.x,p.y),c=n?centre(fi,n):null;if(!c)continue;let dx=c.x-p.x,dy=c.y-p.y;const l=Math.hypot(dx,dy)||1;dx/=l;dy/=l;
-      const k=(R.length-1)/2,S=plan.upm?plan.upm/1000:0;
+      const fc=facing(u,p,fi);if(!fc)continue;const n=fc.n,c=fc.c,dx=fc.dx,dy=fc.dy;
+      const k=(R.length-1)/2,S=plan.upm?plan.upm/1000:0;if(!S&&!c)continue;
       for(let i=0;i<k;i++){let x,y;
         if(S){x=p.x+dx*R[2+2*i]*S-dy*R[1+2*i]*S;y=p.y+dy*R[2+2*i]*S+dx*R[1+2*i]*S;
-          for(let t=0;t<5&&roomAt(fi,x,y)!==n;t++){x=(x+c.x)/2;y=(y+c.y)/2}}
+          if(c)for(let t=0;t<5&&roomAt(fi,x,y)!==n;t++){x=(x+c.x)/2;y=(y+c.y)/2}}
         else{x=c.x+(i-(k-1)/2)*r*1.5;y=c.y+r*2.2}
         dots+=`<circle class="ppl" cx="${x}" cy="${y}" r="${r*0.5}" stroke-width="${r*0.14}"><title>Someone seen by the sensor of ${esc(u.unit)}</title></circle>`}}
     for(const n in plan.rooms){if(plan.rooms[n].f!==fi||mates(+n,true).length<2)continue;  // dots placed by hand count too
-      const c=centre(fi,+n),t="Entire "+(plan.rooms[n].t||"room "+n).toLowerCase(),w=r*(t.length*0.95+2.5),h=r*3.2;
-      dots+=`<g data-all="${n}" style="cursor:pointer"><rect x="${c.x-w/2}" y="${c.y-h/2}" width="${w}" height="${h}" rx="${r*0.8}" fill="var(--card)" stroke="var(--bad)" stroke-width="${r*0.22}"/>`+
-        `<text x="${c.x}" y="${c.y+r*0.55}" font-size="${r*1.55}" font-weight="700" fill="var(--bad)" text-anchor="middle" style="pointer-events:none">${esc(t)}</text></g>`}
+      const c=centre(fi,+n),t="Call entire "+((window.planGroupName&&window.planGroupName(+n))||(plan.rooms[n].t||"room "+n).toLowerCase()),w=r*(t.length*0.95+2.5),h=r*3.2;
+      let st="ok";for(const u of mates(+n,true)){const q=cls(u);if(rank[q]>rank[st]||(q==="plan"&&st==="ok"))st=q}  // the button has the colour of the room's worst unit: green when all are ready
+      dots+=`<g data-all="${n}" style="cursor:pointer"><rect class="${st}" x="${c.x-w/2}" y="${c.y-h/2}" width="${w}" height="${h}" rx="${r*0.8}" stroke="var(--card)" stroke-width="${r*0.22}"/>`+
+        `<text x="${c.x}" y="${c.y+r*0.55}" font-size="${r*1.55}" font-weight="700" fill="#fff" text-anchor="middle" style="pointer-events:none">${esc(t)}</text></g>`}
     document.getElementById("pdots"+fi).innerHTML=dots;
     const hl=document.getElementById("phl"+fi),href=hot&&hotF===fi?highlight(fi,hot):"";if(hl.getAttribute("href")!==href)hl.setAttribute("href",href)});
   // the picked room's own buttons (drawn only when they change, so a held button is never replaced)
   const who=hotUs.length>1?"all of "+esc((plan.rooms[hot]&&plan.rooms[hot].t||"room "+hot).toLowerCase())+" ("+hotUs.length+" intercoms)":hotUs.length?"intercom "+esc(lab(hotUs[0])):"room "+hot;
-  const a=hot&&window.onPlanHold&&!sel&&!moving?`<button id="ptalk" class="big">Hold to talk to ${who}</button><button id="pring">Ring ${who}</button>`:"";
-  if(a!==actHtml){actHtml=a;const e=document.getElementById("pact");e.innerHTML=a;const n=hot,f=hotF,us=hotUs,inf=()=>({room:n,units:us.length?us:unitsIn(f,n),one:us.length===1});
+  const a=hot&&window.onPlanHold&&!sel&&!moving?`<b>${who.charAt(0).toUpperCase()+who.slice(1)}</b><button id="pring" class="big">Make call</button><button id="ptalk">Hold to talk</button><button id="pclose" title="Close">×</button>`:"";
+  if(a!==actHtml){actHtml=a;const e=pactEl();e.innerHTML=a;const n=hot,f=hotF,us=hotUs,inf=()=>({room:n,units:us.length?us:unitsIn(f,n),one:us.length===1});
     holdButton(document.getElementById("ptalk"),()=>window.onPlanHold(inf()),()=>{if(window.onPlanHoldEnd)window.onPlanHoldEnd(inf())});
-    const pr=document.getElementById("pring");if(pr)pr.onclick=()=>{if(window.onPlanRing)window.onPlanRing(inf())}}
+    const pr=document.getElementById("pring");if(pr)pr.onclick=()=>{if(window.onPlanRing)window.onPlanRing(inf())};const pc=document.getElementById("pclose");if(pc)pc.onclick=unpick}
+  {const e=pactEl();e.style.display=a?"flex":"none";if(a){let q=popAt;
+      if(!q){  // the page picked the room itself (it is calling the office): beside its "Call entire" button or its first dot
+        const us=hotUs.length?hotUs:unitsIn(hotF,hot);let el=document.querySelector('#plan g[data-all="'+hot+'"]');
+        for(const u of us){if(el)break;el=[...document.querySelectorAll("#plan g[data-u]")].find(g=>g.dataset.u===String(u.unit))}
+        if(el){const b=(el.querySelector(".dot")||el).getBoundingClientRect();q={x:b.right-18,y:b.bottom-18}}else q={x:innerWidth*0.25,y:innerHeight*0.25}}
+    e.style.left=Math.max(4,Math.min(q.x+18,innerWidth-e.offsetWidth-8))+"px";e.style.top=Math.max(4,Math.min(q.y+18,innerHeight-e.offsetHeight-8))+"px"}}
   const chips=un.map(u=>`<button class="chip ${sel===String(u.unit)?"sel":""}" data-u="${u.unit}">${esc(u.unit)}</button>`).join("");
-  const act=window.onPlanHold?"Click an intercom's dot or its room to pick it, hold it to talk to it, double-click it to ring it.":"Click a room to pick it.";
+  const act=window.onPlanHold?"Click an intercom's dot or its room, then press Make call in the little window beside it.":"Click a room to pick it.";
   document.getElementById("phint").innerHTML=
     drawing&&drawing.flood?`<div class="hint"><b>Room areas.</b> Room <select id="paroom">${Object.keys(plan.rooms).map(Number).sort((a,b)=>a-b).map(n=>`<option value="${n}"${n===drawing.room?" selected":""}>${n}${roomAreas[n]?" ✓":""}</option>`).join("")}</select>
  (on ${esc(plan.floors[drawing.f].name)}, shown in blue). <b>Click inside the room on the plan:</b> the space fills up to its walls and is saved at once. Click more spaces to add them. ${drawing.p.length} filled.${roomAreas[drawing.room]&&roomAreas[drawing.room].out?" <b>The last click was not inside closed walls (the fill ran outdoors), so nothing was filled there: press Undo last, then Draw corners instead.</b>":""}
  <button id="paundo">Undo last</button> <button id="paauto">Back to automatic</button> <button id="pacor">Draw corners instead</button> <button id="pafin">Done</button></div>`:
     drawing?`<div class="hint"><b>Area of ${drawing.room?"room ":""}${esc(drawing.u)}:</b> click its corners on the plan, one after another (${drawing.p.length} so far). <button id="pafin">Finish</button> <button id="pacan">Cancel</button></div>`:
-    sel?`<div class="hint"><b>Unit ${esc(sel)}:</b> click the map where it is. <button id="pcancel">Cancel</button>${place[sel]?` <button id="preset">Back to its room</button>`:""}</div>`:
+    sel?`<div class="hint"><b>Unit ${esc(sel)}:</b> click the map where it is, or turn it to face the way its speaker and camera point. Its text: <button id="ptb">below</button> <button id="pta">above</button> <button id="ptl">left</button> <button id="ptr">right</button> &nbsp; <button id="pturnl">Turn left</button> <button id="pturnr">Turn right</button>${place[sel]&&typeof place[sel].a==="number"?` <button id="pface">Face the middle of its room</button>`:""} <button id="pcancel">Done</button>${place[sel]?` <button id="preset">Back to its room</button>`:""}</div>`:
     moving?`<div class="hint">Click a dot, then click where it goes.</div>`:
     un.length?`<div class="hint">${act} Not on the plan yet: ${chips} pick one, then click the map.</div>`:`<div class="hint">${act}</div>`;
   const mv=document.getElementById("pmove");mv.textContent=moving?"Done moving":"Move dots";mv.className=moving?"sel":"";
   if(msg)document.getElementById("phint").innerHTML+=`<div class="hint">${esc(msg)}</div>`;
   const b=id=>document.getElementById(id);
   if(b("pcancel"))b("pcancel").onclick=()=>{sel=null;part()};
+  const turn=d=>{const u=units.find(x=>String(x.unit)===sel),p=u&&where(u);if(!p)return;const f=facing(u,p,p.f);
+    const a0=typeof p.a==="number"?p.a:f?Math.atan2(f.dy,f.dx)*180/Math.PI:0;
+    place[sel]=Object.assign({},p,{a:((Math.round((a0+d)/15)*15)%360+360)%360});save(KU,place);spotCache={};part();if(window.onPlanSetup)window.onPlanSetup()};
+  if(b("pturnl"))b("pturnl").onclick=()=>turn(-15);
+  if(b("pturnr"))b("pturnr").onclick=()=>turn(15);
+  const textAt=k=>{const u=units.find(x=>String(x.unit)===sel),p=u&&where(u);if(!p)return;const q=Object.assign({},p);if(k)q.t=k;else delete q.t;
+    place[sel]=q;save(KU,place);spotCache={};part();if(window.onPlanSetup)window.onPlanSetup()};
+  for(const [id,k] of [["ptb",""],["pta","a"],["ptl","l"],["ptr","r"]])if(b(id))b(id).onclick=()=>textAt(k);
+  if(b("pface"))b("pface").onclick=()=>{delete place[sel].a;save(KU,place);part();if(window.onPlanSetup)window.onPlanSetup()};
   const fresh=()=>{for(const k in regCache)delete regCache[k];spotCache={}};
   const floodSet=()=>{const d=drawing;if(d.p.length)roomAreas[d.room]={f:d.f,s:d.p.slice()};else delete roomAreas[d.room];fresh();save(KR,roomAreas)};
   if(b("paroom"))b("paroom").onchange=()=>startRoom(+b("paroom").value);
@@ -378,8 +464,9 @@ function hook(){
   if(window.onPlanAll)holdButton(b("pall"),()=>window.onPlanAll(true),()=>window.onPlanAll(false));
   box.querySelectorAll("svg[data-f]").forEach(svg=>{const fi=+svg.dataset.f;
   const at=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
-  // Gestures (not while placing or moving dots): click = pick the room; hold = talk to it while held;
-  // two quick clicks = ring it. The school page supplies onPlanPick / onPlanHold / onPlanHoldEnd / onPlanRing.
+  // Gesture (not while placing or moving dots): a click picks the room and opens the little "Make call" window beside
+  // the click. Nothing is called from the plan itself, so a slip of the mouse or a double click starts nothing.
+  // The school page supplies onPlanPick / onPlanHold / onPlanHoldEnd / onPlanRing / onPlanUnpick.
   let down=null,holdT=0,holding=null,last=null;
   let pick=[];  // the intercom(s) the last press was on
   const info=n=>{const us=pick.length?pick:unitsIn(fi,n);return {room:n,units:us,one:us.length===1}};
@@ -397,11 +484,9 @@ function hook(){
   const endHold=()=>{clearTimeout(holdT);if(holding){const h=holding;holding=null;if(window.onPlanHoldEnd)window.onPlanHoldEnd(h)}};
   svg.addEventListener("pointerdown",ev=>{
     if(sel||moving||drawing)return;const n=roomFrom(ev);if(!n)return;
-    ev.preventDefault();try{svg.setPointerCapture(ev.pointerId)}catch(e){}down={n,t:Date.now()};hot=n;hotF=fi;hotUs=info(n).units;part();
-    if(window.onPlanHold)holdT=setTimeout(()=>{if(down&&down.n===n){holding=info(n);down=null;window.onPlanHold(holding)}},350)});
+    ev.preventDefault();try{svg.setPointerCapture(ev.pointerId)}catch(e){}down={n,t:Date.now()};popAt={x:ev.clientX,y:ev.clientY};hot=n;hotF=fi;hotUs=info(n).units;part()});
   svg.addEventListener("pointerup",ev=>{
     if(holding){endHold();return}clearTimeout(holdT);if(!down)return;const n=down.n;down=null;
-    if(last&&last.n===n&&Date.now()-last.t<450&&window.onPlanRing){last=null;window.onPlanRing(info(n));return}
     last={n,t:Date.now()};if(window.onPlanPick)window.onPlanPick(info(n))});
   for(const e of ["pointercancel","lostpointercapture"])svg.addEventListener(e,()=>{down=null;endHold()});
   svg.addEventListener("click",ev=>{  // drawing an area; placing or moving a dot
@@ -413,7 +498,9 @@ function hook(){
     if(g&&!sel){sel=g.dataset.u;part();return}
     if(!sel)return;
     const q=at(ev),F=plan.floors[fi];  // dots sit a little below their spot: store the spot
-    place[sel]={f:fi,x:Math.round(q.x),y:Math.round(q.y-Math.max(F.x1-F.x0,F.y1-F.y0)*0.011*1.6)};
+    const was=place[sel];place[sel]={f:fi,x:Math.round(q.x),y:Math.round(q.y-Math.max(F.x1-F.x0,F.y1-F.y0)*0.011*1.6)};
+    if(was&&typeof was.a==="number")place[sel].a=was.a;  // moving a dot keeps the way it faces
+    if(was&&was.t)place[sel].t=was.t;  // and where its text is
     save(KU,place);spotCache={};sel=null;part();if(window.onPlanSetup)window.onPlanSetup()});
   });
 }
@@ -464,14 +551,14 @@ function loadText(txt){
   full();
 }
 window.planUpdate=us=>{units=us||[];spotCache={};part()};
-window.planHot=n=>{hot=n||0;hotUs=[];if(hot&&plan&&plan.rooms[hot])hotF=plan.rooms[hot].f;part()};  // the page can highlight a room (e.g. while ringing it)
+window.planHot=n=>{hot=n||0;hotUs=[];popAt=null;if(hot&&plan&&plan.rooms[hot])hotF=plan.rooms[hot].f;part()};  // the page can highlight a room (e.g. while ringing it)
 // For Setup on the school page: place a device, draw or remove its area, and everything a backup file holds.
 // Room areas: start (or switch to) a room. What was filled for it before can be added to or undone.
 function startRoom(n){if(!plan||!plan.rooms[n])return;const A=roomAreas[n];
   drawing={u:String(n),room:+n,f:plan.rooms[n].f,p:A&&A.s?A.s.map(q=>q.slice()):[],flood:true};sel=null;moving=false;hot=+n;hotUs=[];hotF=plan.rooms[n].f;part()}
 // ---- the area editor: a window of its own (Setup), one floor at a time and large. A room's area is filled by clicking inside it, or
 // drawn as an outline; a device without a room gets an outline. An outline's corners can be dragged, added and removed.
-function openEditor(){
+function openEditor(dev){
   if(!plan||document.getElementById("aed"))return;
   let fi=plan.floors[hotF]?hotF:0,item=null,mode="fill",open=false,drag=null,pan=null,moved=false,vb=null;const undo=[];
   const ov=document.createElement("div");ov.id="aed";ov.innerHTML=`<div class="side"></div><svg></svg>`;document.body.appendChild(ov);
@@ -489,11 +576,11 @@ function openEditor(){
   function draw(){
     const F=plan.floors[fi],r=vb[2]*0.006,g=regionsFor(fi),A=cur(),P=pts();
     const rooms=Object.keys(plan.rooms).map(Number).filter(n=>plan.rooms[n].f===fi).sort((a,b)=>a-b);
-    const devs=units.filter(u=>!home(u)||areas[u.unit]).map(u=>String(u.unit));for(const k in areas)if(!devs.includes(k))devs.push(k);
+    const devs=units.map(u=>String(u.unit));for(const k in areas)if(!devs.includes(k))devs.push(k);
     let h=`<h2>Room and device areas</h2><button class="go" data-do="done">Done</button><button data-do="undo"${undo.length?"":" disabled"}>Undo (Ctrl+Z)</button>
 <h3>Floor</h3>${plan.floors.map((f,i)=>`<button data-fl="${i}" class="${i===fi?"sel":""}">${esc(f.name)}</button>`).join("")}
 <h3>Rooms on this floor</h3><div class="list">${rooms.map(n=>`<span class="it${roomAreas[n]?" set":""}${item&&item.t==="room"&&item.n===n?" sel":""}" data-room="${n}">${n}</span>`).join("")}</div>
-<h3>Devices without a room</h3><div class="list">${devs.length?devs.map(k=>`<span class="it${areas[k]?" set":""}${item&&item.t==="dev"&&item.n===k?" sel":""}" data-dev="${esc(k)}">${esc(k)}</span>`).join(""):"none"}</div>`;
+<h3>Devices: area and view crop</h3><div class="list">${devs.length?devs.map(k=>`<span class="it${areas[k]?" set":""}${item&&item.t==="dev"&&item.n===k?" sel":""}" data-dev="${esc(k)}">${esc(k)}</span>`).join(""):"none"}</div>`;
     if(!item)h+=`<div class="now">Choose a room or a device in the lists above, or click a room on the plan. Green ones are already set by hand.</div>`;
     else if(item.t==="room")h+=`<h3>Room ${item.n}</h3><button data-mode="fill" class="${mode==="fill"?"sel":""}">Fill</button><button data-mode="line" class="${mode==="line"?"sel":""}">Outline</button><button data-do="auto">Back to automatic</button>
 <div class="now">${mode==="fill"?`<b>Click inside the room.</b> The space fills up to its walls. Click more spaces to add them (${A&&A.s?A.s.length:0} so far).${A&&A.out?" <b>The last click was not inside closed walls, so nothing was filled: undo it and use Outline.</b>":""}`:
@@ -553,17 +640,27 @@ function openEditor(){
     const tol=vb[2]*0.012;let best=-1,bd=tol;
     for(let i=0;i<P.length;i++){const d=segd(q,P[i],P[(i+1)%P.length]);if(d<bd){bd=d;best=i}}
     if(best>=0){snap();P.splice(best+1,0,q);keep();draw()}});
-  fit();draw()}
+  fit();if(typeof dev==="string"||typeof dev==="number")pick("dev",String(dev));else draw()}
 window.planApi={placed:u=>!!where(u),hasArea:n=>!!areas[n],
   editAreas:openEditor,
+  move:()=>{moving=true;sel=null;drawing=null;part()},
+  isHome:()=>!sel&&!moving&&!drawing&&(!hot||units.some(u=>cls(u)==="call"||cls(u)==="talk"))&&(!plan||plan.floors.every((F,i)=>{const pv=document.getElementById("pv"+i);
+    return !pv||pv._hx===undefined||(Math.abs(pv.scrollLeft-pv._hx)<3&&Math.abs(pv.scrollTop-pv._hy)<3)})),  // nothing picked and no floor scrolled away from its start
   rooms:()=>plan?Object.keys(plan.rooms).map(Number).sort((a,b)=>a-b):[],hasRoomArea:n=>!!roomAreas[n],
   drawRoomArea:n=>startRoom(n),
   delRoomArea:n=>{delete roomAreas[n];save(KR,roomAreas);for(const k in regCache)delete regCache[k];spotCache={};hot=+n;hotUs=[];if(plan&&plan.rooms[n])hotF=plan.rooms[n].f;part()},
   place:n=>{sel=String(n);moving=false;drawing=null;part()},
   drawArea:n=>{drawing={u:String(n),f:-1,p:[]};sel=null;moving=false;part()},
   delArea:n=>{delete areas[n];save(KA,areas);part()},
-  data:()=>({plan,place,areas,roomAreas}),
-  restore:d=>{if(d.plan){plan=d.plan;save(KP,plan)}place=d.place||{};areas=d.areas||{};roomAreas=d.roomAreas||{};save(KU,place);save(KA,areas);save(KR,roomAreas);for(const k in regCache)delete regCache[k];spotCache={};full()}};
+  data:()=>({plan,place,areas,roomAreas,devs}),
+  devs:()=>devs,
+  home:()=>{moving=false;sel=null;drawing=null;if(!units.some(u=>cls(u)==="call"||cls(u)==="talk")){hot=0;hotUs=[]}layout(true);part()},  // the normal screen: nothing picked (unless a call is on), every floor scrolled back to its start
+  endSetup:()=>{if(moving||sel||drawing){moving=false;sel=null;drawing=null;part()}},  // Setup was closed: no dot stays picked for moving
+  addDev:n=>{n=String(n);if(!devs.planned.includes(n))devs.planned.push(n);devs.gone=devs.gone.filter(x=>x!==n);save(KN,devs)},
+  delDev:(n,heard)=>{n=String(n);devs.planned=devs.planned.filter(x=>x!==n);if(heard&&!devs.gone.includes(n))devs.gone.push(n);
+    delete place[n];delete areas[n];save(KN,devs);save(KU,place);save(KA,areas);spotCache={};if(sel===n)sel=null;part()},
+  devSeen:n=>{n=String(n);devs.planned=devs.planned.filter(x=>x!==n);devs.gone=devs.gone.filter(x=>x!==n);save(KN,devs)},  // it is online: installed, or back
+  restore:d=>{if(d.plan){plan=d.plan;save(KP,plan)}place=d.place||{};areas=d.areas||{};roomAreas=d.roomAreas||{};devs=d.devs&&d.devs.planned&&d.devs.gone?d.devs:{planned:[],gone:[]};save(KN,devs);save(KU,place);save(KA,areas);save(KR,roomAreas);for(const k in regCache)delete regCache[k];spotCache={};full()}};
 window.planLoadText=loadText;  // also used by the scripted check
 window.planRoomAt=(fi,x,y)=>roomAt(fi,x,y);  // scripted check
 window.planSpots=n=>plan&&plan.rooms[n]?{label:plan.rooms[n],floor:plan.floors[plan.rooms[n].f],spots:doorSpots(plan.rooms[n].f)[n]||[]}:null;  // scripted check
