@@ -14748,240 +14748,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "JLC_Convertered:TS-1088-AR02016"
-			(pin_numbers
-				(hide yes)
-			)
-			(pin_names
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "S"
-				(at -2.54 3.81 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TS-1088, 160gf"
-				(at -2.54 -7.62 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
-				(at 0 -10.16 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC" "C720477"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "XUNPU"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Part" "TS-1088-AR02016"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "tactile switch push button"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TS-1088-AR02016_0_1"
-				(polyline
-					(pts (xy 2.54 2.54) (xy 0 2.54) (xy 0 1.524))
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 1.016)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts (xy 0 -3.556) (xy 0 -4.064))
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(circle
-					(center 0 -3.048)
-					(radius 0.508)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts (xy 0 -5.08) (xy 2.54 -5.08))
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts (xy -0.762 0.508) (xy -1.016 -2.54))
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts (xy -0.889 -1.016) (xy -2.286 -1.016))
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts (xy -2.286 -0.254) (xy -2.286 -1.778))
-					(stroke
-						(width 0.254)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "TS-1088-AR02016_1_1"
-				(pin passive line
-					(at 5.08 2.54 180)
-					(length 2.54)
-					(name "1"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 5.08 -5.08 180)
-					(length 2.54)
-					(name "2"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "JLCPCB-Crystals:Crystal, 25MHz, 11pF"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -33586,6 +33352,252 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "JLC_Convertered:TS-1088-AR02016"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "S"
+				(at -2.54 3.81 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TS-1088, 160gf"
+				(at -2.54 -7.62 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
+				(at 0 -10.16 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "LCSC" "C720477"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Manufacturer" "XUNPU"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Part" "TS-1088-AR02016"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "tactile switch push button"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TS-1088-AR02016_0_1"
+				(polyline
+					(pts
+						(xy -2.286 -0.254) (xy -2.286 -1.778)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.889 -1.016) (xy -2.286 -1.016)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy -0.762 0.508) (xy -1.016 -2.54)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 1.016)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -3.048)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -3.556) (xy 0 -4.064)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -5.08) (xy 2.54 -5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 2.54 2.54) (xy 0 2.54) (xy 0 1.524)
+					)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TS-1088-AR02016_1_1"
+				(pin passive line
+					(at 5.08 2.54 180)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 5.08 -5.08 180)
+					(length 2.54)
+					(name "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1 1)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Jumper:Jumper_2_Small_Bridged"
 			(pin_numbers
 				(hide yes)
@@ -40273,6 +40285,16 @@
 	)
 	(wire
 		(pts
+			(xy 201.93 160.02) (xy 199.39 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "06f86e84-bdfb-4472-bff3-a7cde3efbad2")
+	)
+	(wire
+		(pts
 			(xy 179.07 43.18) (xy 189.23 43.18)
 		)
 		(stroke
@@ -42953,7 +42975,7 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 162.56) (xy 201.93 162.56)
+			(xy 182.88 162.56) (xy 173.99 162.56)
 		)
 		(stroke
 			(width 0)
@@ -43243,7 +43265,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 246.38) (xy 218.44 246.38)
+			(xy 213.36 246.38) (xy 218.44 246.38)
 		)
 		(stroke
 			(width 0)
@@ -43370,6 +43392,16 @@
 			(type default)
 		)
 		(uuid "6a4368ee-677f-4327-b0fd-41f78444342e")
+	)
+	(wire
+		(pts
+			(xy 203.2 259.08) (xy 205.74 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a538526-6ad2-43f9-a9fb-690b3f806020")
 	)
 	(wire
 		(pts
@@ -43623,7 +43655,7 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 198.12) (xy 201.93 198.12)
+			(xy 189.23 198.12) (xy 173.99 198.12)
 		)
 		(stroke
 			(width 0)
@@ -44133,7 +44165,7 @@
 	)
 	(wire
 		(pts
-			(xy 203.2 259.08) (xy 219.71 259.08)
+			(xy 213.36 259.08) (xy 219.71 259.08)
 		)
 		(stroke
 			(width 0)
@@ -44830,6 +44862,16 @@
 			(type default)
 		)
 		(uuid "92e6678a-4d2c-456b-8a23-b65e02af8778")
+	)
+	(wire
+		(pts
+			(xy 203.2 246.38) (xy 205.74 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "9351e55f-ce8e-4331-8601-989a6dd31118")
 	)
 	(wire
 		(pts
@@ -46183,7 +46225,7 @@
 	)
 	(wire
 		(pts
-			(xy 173.99 160.02) (xy 201.93 160.02)
+			(xy 182.88 160.02) (xy 173.99 160.02)
 		)
 		(stroke
 			(width 0)
@@ -46910,6 +46952,16 @@
 			(type default)
 		)
 		(uuid "d76b3d3c-e9c2-4475-a600-96e006149045")
+	)
+	(wire
+		(pts
+			(xy 201.93 198.12) (xy 199.39 198.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d7c13d48-b860-4e2a-b4f1-03092d393a38")
 	)
 	(polyline
 		(pts
@@ -47860,6 +47912,16 @@
 			(type default)
 		)
 		(uuid "f4174a55-79d8-40eb-8281-fec535fcd09b")
+	)
+	(wire
+		(pts
+			(xy 201.93 162.56) (xy 199.39 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4293e58-5536-49c4-a488-1bbaa2ddb7a4")
 	)
 	(wire
 		(pts
@@ -49391,7 +49453,7 @@
 		)
 		(uuid "07f87311-54d0-4005-bc19-c98ca1b32f1b")
 	)
-	(label "LORA_CS"
+	(label "MIC.CLK"
 		(at 182.88 170.18 0)
 		(effects
 			(font
@@ -49461,7 +49523,7 @@
 		)
 		(uuid "0e998db9-3f8b-4f26-aa4b-6d65f7c9426d")
 	)
-	(label "ETH.MOSI"
+	(label "ETH.SCLK"
 		(at 182.88 157.48 0)
 		(effects
 			(font
@@ -49501,7 +49563,7 @@
 		)
 		(uuid "161fa174-b6a3-4d00-b87a-58b3c087bde4")
 	)
-	(label "FLT.M3"
+	(label "PWM.OE"
 		(at 86.36 360.68 0)
 		(effects
 			(font
@@ -49521,7 +49583,7 @@
 		)
 		(uuid "17078e1d-bd2a-4c7c-8057-858a0343bad2")
 	)
-	(label "BTN.UP"
+	(label "BTN.TALK1"
 		(at 208.28 251.46 0)
 		(effects
 			(font
@@ -49541,7 +49603,7 @@
 		)
 		(uuid "1b83be17-e324-44c7-b5af-5112ab136c62")
 	)
-	(label "FLT.M2"
+	(label "PMU.IRQ"
 		(at 86.36 365.76 0)
 		(effects
 			(font
@@ -49561,7 +49623,7 @@
 		)
 		(uuid "1ce1b432-5b94-4b1b-abf9-db5f916c38bd")
 	)
-	(label "ETH.RST_EXP"
+	(label "TM.DIO"
 		(at 88.9 342.9 0)
 		(effects
 			(font
@@ -49651,7 +49713,7 @@
 		)
 		(uuid "203ef4a3-9f63-432b-9958-8e2c73813859")
 	)
-	(label "SPK.DIN"
+	(label "ESP.MIC.SCK"
 		(at 182.88 177.8 0)
 		(effects
 			(font
@@ -49741,7 +49803,7 @@
 		)
 		(uuid "24adf0af-1ab1-46b0-ba11-fa4d6b977200")
 	)
-	(label "ETH.SCLK"
+	(label "SD.MISO"
 		(at 182.88 152.4 0)
 		(effects
 			(font
@@ -49751,7 +49813,7 @@
 		)
 		(uuid "2666fda5-4bf9-481c-b53c-81dbbce355c5")
 	)
-	(label "RC.PWR"
+	(label "MISC.OUT2"
 		(at 88.9 271.78 0)
 		(effects
 			(font
@@ -49791,7 +49853,7 @@
 		)
 		(uuid "2778c31f-7ff4-42ba-9a38-f8690d482a05")
 	)
-	(label "SD.MISO"
+	(label "ETH.MISO"
 		(at 182.88 144.78 0)
 		(effects
 			(font
@@ -50031,7 +50093,7 @@
 		)
 		(uuid "396e7017-8f0b-4e4f-957d-6674666c245f")
 	)
-	(label "I2C.SDA"
+	(label "ETH.CS"
 		(at 182.88 172.72 0)
 		(effects
 			(font
@@ -50051,7 +50113,7 @@
 		)
 		(uuid "3b394558-da85-4a3f-83ff-ffaf5698f1b8")
 	)
-	(label "RC.OTHR"
+	(label "RC.ROT"
 		(at 88.9 284.48 0)
 		(effects
 			(font
@@ -50081,7 +50143,7 @@
 		)
 		(uuid "3c59b5fd-2f52-4d59-b3ca-d43adb021409")
 	)
-	(label "MISC.OUT2"
+	(label "LED.IR"
 		(at 88.9 297.18 0)
 		(effects
 			(font
@@ -50151,7 +50213,7 @@
 		)
 		(uuid "422d9238-6e08-46d4-94ec-f6b7ccb67674")
 	)
-	(label "BTN.DOWN"
+	(label "BTN.TALK11"
 		(at 208.28 254 0)
 		(effects
 			(font
@@ -50201,7 +50263,17 @@
 		)
 		(uuid "45317817-995e-418d-a55a-e4c5011d3a62")
 	)
-	(label "FLT.IR"
+	(label "ETH.MOSI"
+		(at 199.39 160.02 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4568ee15-7ee8-4343-b7d1-fb4e0857a81c")
+	)
+	(label "ETH.INT_EXP"
 		(at 86.36 373.38 0)
 		(effects
 			(font
@@ -50241,7 +50313,7 @@
 		)
 		(uuid "477db353-7db7-4539-aff4-2ca29cbf5196")
 	)
-	(label "BTN.TALK10"
+	(label "BTN.MODE"
 		(at 208.28 269.24 0)
 		(effects
 			(font
@@ -50261,7 +50333,7 @@
 		)
 		(uuid "4a0879b0-7360-42fc-bf0c-70fd365586e5")
 	)
-	(label "ETH.MISO"
+	(label "SD.CLK"
 		(at 182.88 154.94 0)
 		(effects
 			(font
@@ -50301,7 +50373,7 @@
 		)
 		(uuid "4cbb6023-8770-4ebc-9859-1ce50e8d6fd1")
 	)
-	(label "TM.CLK"
+	(label "FLT.OTH"
 		(at 88.9 353.06 0)
 		(effects
 			(font
@@ -50411,7 +50483,7 @@
 		)
 		(uuid "508df216-f576-4e45-b87e-c5cedd11bd02")
 	)
-	(label "PMU.IRQ"
+	(label "CAM.PWR"
 		(at 88.9 340.36 0)
 		(effects
 			(font
@@ -50541,7 +50613,7 @@
 		)
 		(uuid "58282951-1189-428c-96ab-a3100c990c41")
 	)
-	(label "LED.IR"
+	(label "MISC.OUT1"
 		(at 86.36 307.34 0)
 		(effects
 			(font
@@ -50551,7 +50623,7 @@
 		)
 		(uuid "5839bf86-2f2f-4bbf-9dfb-4ac5282188d7")
 	)
-	(label "MISC.OUT3"
+	(label "LED.WH"
 		(at 88.9 294.64 0)
 		(effects
 			(font
@@ -50671,7 +50743,7 @@
 		)
 		(uuid "5d677de0-d8f4-4aea-8d2c-35d3588dc41e")
 	)
-	(label "RC.PAN"
+	(label "RC.PWR"
 		(at 88.9 274.32 0)
 		(effects
 			(font
@@ -50711,7 +50783,7 @@
 		)
 		(uuid "6149e179-c710-4028-94bf-0130aed91163")
 	)
-	(label "BTN.VOL_UP"
+	(label "BTN.OFFICE"
 		(at 208.28 281.94 0)
 		(effects
 			(font
@@ -50811,7 +50883,7 @@
 		)
 		(uuid "697983f3-6b46-4c32-9b85-8bb5a945f9a4")
 	)
-	(label "FLT.OTH"
+	(label "ETH.RST_EXP"
 		(at 86.36 368.3 0)
 		(effects
 			(font
@@ -50840,6 +50912,16 @@
 			(justify right bottom)
 		)
 		(uuid "6c5861b8-66a9-4b4d-8f26-4d620cc34865")
+	)
+	(label "I2C.SDA"
+		(at 199.39 198.12 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6ec5e66b-74e3-4eb9-867e-84f0831b6a68")
 	)
 	(label "Q5.OUT"
 		(at 367.03 462.28 0)
@@ -50871,7 +50953,7 @@
 		)
 		(uuid "718bee47-7c12-4d4e-b357-0465a9e67c7b")
 	)
-	(label "SD.CLK"
+	(label "RADAR.TX"
 		(at 182.88 147.32 0)
 		(effects
 			(font
@@ -50881,7 +50963,7 @@
 		)
 		(uuid "72722602-e43f-4064-ab0a-36571d22b8cd")
 	)
-	(label "LORA_IRQ"
+	(label "BTN.TALK12"
 		(at 208.28 279.4 0)
 		(effects
 			(font
@@ -51002,7 +51084,7 @@
 		)
 		(uuid "79048059-f0fe-4465-a502-5ff2d0bc5932")
 	)
-	(label "RC.TILT"
+	(label "RC.PAN"
 		(at 88.9 276.86 0)
 		(effects
 			(font
@@ -51122,7 +51204,7 @@
 		)
 		(uuid "7e89fed9-a7ee-4160-9c0a-a566587ac70b")
 	)
-	(label "BTN.MODE"
+	(label "BTN.VOL_UP"
 		(at 208.28 248.92 0)
 		(effects
 			(font
@@ -51262,7 +51344,7 @@
 		)
 		(uuid "8a2aeae5-3574-409b-99f0-d76b399cd181")
 	)
-	(label "BTN.VOL_DOWN"
+	(label "BTN.UP"
 		(at 208.28 284.48 0)
 		(effects
 			(font
@@ -51281,6 +51363,16 @@
 			(justify right bottom)
 		)
 		(uuid "8b509b54-6aa2-4133-8fe3-90da0e399ba3")
+	)
+	(label "ESP.MIC.SD"
+		(at 199.39 162.56 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "8b5c8024-1693-4d7a-a6d1-a537a39ed1b1")
 	)
 	(label "PMU.Vref"
 		(at 214.63 364.49 180)
@@ -51412,7 +51504,7 @@
 		)
 		(uuid "92fa1af2-57e3-4209-990d-809703c8c194")
 	)
-	(label "FLT.RC"
+	(label "FLT.M2"
 		(at 86.36 378.46 0)
 		(effects
 			(font
@@ -51573,7 +51665,7 @@
 		)
 		(uuid "9fd7cadf-0b8a-427e-a160-94f08308c4f6")
 	)
-	(label "PWM.OE"
+	(label "LORA_RST"
 		(at 88.9 337.82 0)
 		(effects
 			(font
@@ -51593,7 +51685,7 @@
 		)
 		(uuid "a1f3df7b-04ab-4a4b-bcfa-343e967311e2")
 	)
-	(label "ETH.INT_EXP"
+	(label "TM.CLK"
 		(at 88.9 345.44 0)
 		(effects
 			(font
@@ -51653,7 +51745,7 @@
 		)
 		(uuid "a4e4ce01-6870-4707-9fb0-0789ded66960")
 	)
-	(label "RADAR.TX"
+	(label "SPK.DIN"
 		(at 182.88 167.64 0)
 		(effects
 			(font
@@ -51723,7 +51815,7 @@
 		)
 		(uuid "a9d793da-7f68-46ad-b3b1-fbe5f7fce9a6")
 	)
-	(label "CAM.PWR"
+	(label "FLT.RC"
 		(at 88.9 347.98 0)
 		(effects
 			(font
@@ -51793,7 +51885,7 @@
 		)
 		(uuid "acb60bfe-cbab-4f2d-97aa-cb3ff7e26033")
 	)
-	(label "ETH.CS"
+	(label "LORA_CS"
 		(at 182.88 175.26 0)
 		(effects
 			(font
@@ -51844,7 +51936,7 @@
 		(uuid "af04b3e3-dbdd-4939-9ccf-06e51562e25b")
 	)
 	(label "BTN.TALK1"
-		(at 208.28 246.38 0)
+		(at 213.36 246.38 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -51873,7 +51965,7 @@
 		)
 		(uuid "b3689be4-25f3-4e04-8519-b7a573e2be81")
 	)
-	(label "MISC.OUT1"
+	(label "RC.OTHR"
 		(at 88.9 292.1 0)
 		(effects
 			(font
@@ -52023,7 +52115,7 @@
 		)
 		(uuid "bda942b4-a1cb-4f7d-bac6-17b67eae3564")
 	)
-	(label "RC.ROT"
+	(label "RC.TILT"
 		(at 88.9 281.94 0)
 		(effects
 			(font
@@ -52053,7 +52145,7 @@
 		)
 		(uuid "bf3d357c-7ac0-4641-b9a5-e16555b2cdf3")
 	)
-	(label "LORA_RST"
+	(label "FLT.IR"
 		(at 88.9 350.52 0)
 		(effects
 			(font
@@ -52213,6 +52305,16 @@
 		)
 		(uuid "cbd0adc1-8531-4021-8300-3e7cbb59ef90")
 	)
+	(label "BTN.VOL_DOWN"
+		(at 205.74 246.38 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "ccabf7c0-f1ff-4402-aabd-571eea7c760c")
+	)
 	(label "BTN.TALK1_SW"
 		(at 265.43 247.65 0)
 		(effects
@@ -52223,7 +52325,7 @@
 		)
 		(uuid "ccf150bd-fcba-4a0b-980b-7362065a4132")
 	)
-	(label "LED.OTH"
+	(label "MISC.OUT3"
 		(at 86.36 309.88 0)
 		(effects
 			(font
@@ -52233,7 +52335,7 @@
 		)
 		(uuid "cda537e5-1357-4862-a6c4-86112ab08c62")
 	)
-	(label "FLT.WH"
+	(label "FLT.M3"
 		(at 86.36 375.92 0)
 		(effects
 			(font
@@ -52383,7 +52485,7 @@
 		)
 		(uuid "daa8fad5-f7e5-4acf-9f65-6eac93db808d")
 	)
-	(label "BTN.TALK12"
+	(label "LORA_IRQ"
 		(at 208.28 274.32 0)
 		(effects
 			(font
@@ -52443,7 +52545,7 @@
 		)
 		(uuid "de30623f-65ba-4b29-8ca1-3570e06bd7ba")
 	)
-	(label "LED.WH"
+	(label "LED.OTH"
 		(at 86.36 304.8 0)
 		(effects
 			(font
@@ -52554,7 +52656,7 @@
 		(uuid "e4a1c3c5-d804-4e53-9b63-e224e4d81b63")
 	)
 	(label "BTN.OFFICE"
-		(at 208.28 259.08 0)
+		(at 213.36 259.08 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -52563,7 +52665,7 @@
 		)
 		(uuid "e4b2f91e-6420-417f-839a-ba33fcafeeca")
 	)
-	(label "MIC.CLK"
+	(label "ESP.I2S.WS"
 		(at 182.88 165.1 0)
 		(effects
 			(font
@@ -52693,7 +52795,7 @@
 		)
 		(uuid "ec9b6927-df67-4628-8bb7-c91f6c090172")
 	)
-	(label "BTN.TALK11"
+	(label "BTN.DOWN"
 		(at 208.28 271.78 0)
 		(effects
 			(font
@@ -52793,7 +52895,7 @@
 		)
 		(uuid "f3b7b0e5-590e-4680-86ba-89fd5dde11bd")
 	)
-	(label "TM.DIO"
+	(label "FLT.WH"
 		(at 88.9 355.6 0)
 		(effects
 			(font
@@ -52872,6 +52974,16 @@
 			(justify left bottom)
 		)
 		(uuid "fae44205-7275-47e8-96a6-8dfb4c165bbc")
+	)
+	(label "BTN.TALK10"
+		(at 205.74 259.08 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fbb730c7-ec33-4d98-9ac2-bbbaf6686c7d")
 	)
 	(label "USB_PRT_D+"
 		(at 53.34 49.53 180)

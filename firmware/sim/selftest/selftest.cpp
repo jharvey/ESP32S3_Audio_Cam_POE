@@ -953,20 +953,20 @@ static void testPanelDriver() {
                   chip.frames[2] == std::vector<uint8_t>{0x8C};
     CHECK(ok && frames, "display \"21.4\": data command, 3 digits with the dot, display on (chip ACKed every byte)");
 
-    // Buttons are on U22 (TCA9555 0x21), one input each, pressed = 0.
+    // Buttons are on U22 (TCA9555 0x21), one input each, pressed = 0. Pin map of the 4 Dec 2026 remap.
     struct Case { int bit; Button b; const char* name; };
-    const Case cases[] = {{0, kBtnTalk, "PB1 TALK"}, {1, kBtnMode, "PB2 MODE"}, {2, kBtnUp, "PB4 UP"}, {3, kBtnOffice, "PB5 OFFICE"},
-                          {4, kBtnSetup, "PB6 SETUP"}, {5, kBtnDown, "PB7 DOWN"}, {6, kBtnTalk, "PB8 TALK"}, {7, kBtnTalk, "PB9 TALK"},
-                          {8, kBtnQuiet, "PB10 QUIET"}, {9, kBtnTalk, "PB11 TALK"}, {10, kBtnRed, "PB12 RED"}};
+    const Case cases[] = {{2, kBtnTalk, "PB1 TALK"}, {8, kBtnMode, "PB2 MODE"}, {14, kBtnUp, "PB4 UP"}, {9, kBtnOffice, "PB5 OFFICE"},
+                          {4, kBtnSetup, "PB6 SETUP"}, {13, kBtnDown, "PB7 DOWN"}, {6, kBtnTalk, "PB8 TALK"}, {7, kBtnTalk, "PB9 TALK"},
+                          {5, kBtnQuiet, "PB10 QUIET"}, {3, kBtnTalk, "PB11 TALK"}, {12, kBtnRed, "PB12 RED"}};
     for (const Case& c : cases)
         CHECK(board::buttonsFromInputs(uint16_t(~(1u << c.bit))) == (1u << c.b), "U22 P%d%d low -> %s", c.bit / 8, c.bit % 8, c.name);
     CHECK(board::buttonsFromInputs(0xFFFF) == 0, "nothing pressed -> no buttons");
-    CHECK(board::buttonsFromInputs(uint16_t(~((1u << 1) | (1u << 2)))) == ((1u << kBtnMode) | (1u << kBtnUp)),
+    CHECK(board::buttonsFromInputs(uint16_t(~((1u << 8) | (1u << 14)))) == ((1u << kBtnMode) | (1u << kBtnUp)),
           "MODE + UP together are both seen (the old key scan saw one)");
-    CHECK(board::buttonsFromInputs(uint16_t(~(7u << 13))) == 0, "P15-P17 are no ordinary buttons");
-    CHECK(board::volumeFromInputs(0xFFFF) == 0 && board::volumeFromInputs(uint16_t(~(1u << 13))) == 1 && board::volumeFromInputs(uint16_t(~(1u << 14))) == 2 &&
-              board::volumeFromInputs(uint16_t(~1u)) == 0,
-          "U22 P15 low -> PB13 VOL+, P16 low -> PB14 VOL-, TALK is neither");
+    CHECK(board::buttonsFromInputs(uint16_t(~(1u << 0 | 1u << 1 | 1u << 10 | 1u << 11 | 1u << 15))) == 0, "P00, P01, P12, P13, P17 are no ordinary buttons");
+    CHECK(board::volumeFromInputs(0xFFFF) == 0 && board::volumeFromInputs(uint16_t(~(1u << 1))) == 1 && board::volumeFromInputs(uint16_t(~(1u << 0))) == 2 &&
+              board::volumeFromInputs(uint16_t(~(1u << 2))) == 0,
+          "U22 P01 low -> PB13 VOL+, P00 low -> PB14 VOL-, TALK is neither");
     uint8_t got = 0;
     chip.keyCode = 0xFF;
     tm.readKeys(&got);

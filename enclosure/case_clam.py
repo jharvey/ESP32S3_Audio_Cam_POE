@@ -67,7 +67,7 @@ FACE_R = 2.5     # rounding of the front edge
 CARD_W, CARD_H = 80.0, 42.0   # the use card (paper or laminated, up to 0.8 mm thick), in the area below the board
 CARD_TOP = 103.5 # its top edge, below the jack's bump (KiCad y); it slides down into its holder from above
 CARD_RAIL, CARD_LIP, CARD_SLOT = 2.4, 2.0, 0.9   # rail width, how far the rail grips over the card, room for the card
-# The red LOCKDOWN button: a round red cap over PB11 (wired to U22 P11), which was moved to x 9.5, y 14.0 on the board
+# The red LOCKDOWN button: a round red cap over PB11 (wired to U22 P03 since 4 Dec), which was moved to x 9.5, y 14.0 on the board
 # (U22 has to move out of its way). The lid has a notch at the left microphone port, so it never covers the port.
 # inside a raised rim, under a clear flip-up lid. The lid is laser cut from 2 mm clear acrylic (out_clam/lid.dxf):
 # it hangs on two ears in the hinge posts, falls shut by its own weight and opens to about 135 degrees.
@@ -110,12 +110,12 @@ RADAR_AT = (82.0, 120.0)                   # its middle (KiCad x, y)
 RADAR_GAP = 6.0                            # room between the module's front and the inside of the face: about half a wavelength at 24 GHz (6.2 mm)
 RADAR_THIN = 1.2  # the face is thinned to this in front of the sensor, from the inside. 24 GHz passes a thin wall best:
                   # 2.0 mm of ASA is close to a quarter wave in the plastic (about 1.8 mm), which reflects most
-# office version: a small round QUIET cap over PB10, the top switch of the left column (wired to U22 P10). It sits above
+# office version: a small round QUIET cap over PB10, the top switch of the left column (wired to U22 P05 since 4 Dec). It sits above
 # the lockdown lid's hinge, between the two hinge posts and left of the microphone port. The switches between TALK and
 # OFFICE are only 9.5 mm apart, too close for a cap of their own.
 QUIET_D, QUIET_FL, QUIET_PROUD = 5.5, 7.1, 0.8   # cap, its flange behind the face, how far it stands out
 # Volume, all versions: two small round caps right of the display (right of the LED driver U11), VOL+ over PB13 above
-# VOL- over PB14 (U22 P15 and P16), well away from TALK and OFFICE. "+" and "-" are engraved in the caps, VOL in the face.
+# VOL- over PB14 (U22 P01 and P00 since 4 Dec), well away from TALK and OFFICE. "+" and "-" are engraved in the caps, VOL in the face.
 # The switches lie turned 90 degrees and 8.65 mm apart, so the caps are the QUIET size and their legs stand above and
 # below the switch (not beside it, where U11 and U3 are) and are shorter (VOL_LEG_R). The USB pair runs under the lower
 # switch, 0.5 to 1.1 mm left of its middle, so the legs are off centre (VOL_LEG_X) and stand beside it, not on it.

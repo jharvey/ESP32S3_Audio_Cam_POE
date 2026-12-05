@@ -17,7 +17,7 @@ Fit one or the other. The firmware works out which one is attached from the data
 ## Schematic
 
 - GPIO10 is now `RADAR.TX` (data from the sensor). It was the LoRa interrupt.
-- LoRa interrupt (U19 pin 6) now goes to U22 P14. The LD2410C's OUT pin goes to U22 P13.
+- LoRa interrupt (U19 pin 6) now goes to U22 P14 (P12 since the 4 Dec remap; the radar data line is GPIO2 since then). The LD2410C's OUT pin goes to U22 P13.
 - J21 pins: 1 TX, 2 RX (not connected), 3 OUT, 4 GND, 5 VBUS.
 - J22 pins: 1 VBUS, 2 module RX (not connected), 3 module TX, 4 GND.
 - Both sit below U22 on the sheet. The VBUS symbol on J21 hangs below its wire; move it if it bothers you.

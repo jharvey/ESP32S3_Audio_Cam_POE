@@ -1,6 +1,6 @@
 // TM1637 3-digit display + key scan, bit-banged through any two open-drain lines.
 //
-// On this board CLK and DIO are TCA9555 P00/P01 with 10k pull-ups (R38/R39): "release" =
+// On this board CLK and DIO are TCA9555 U21 P03 (CLK) / P02 (DIO) with 10k pull-ups (R38/R39): "release" =
 // make the expander pin an input (pulled high), "low" = output driving 0. Every edge is an
 // I2C write, so a display update takes ~12 ms and a key read ~5 ms; run it in its own task.
 //

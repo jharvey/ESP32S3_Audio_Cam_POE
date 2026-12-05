@@ -105,6 +105,7 @@ private:
 };
 Pmu gPmu;
 
+// U21: 16 bits, P00..P17 = bits 0..15. Outputs and inputs sit on both ports (Pins.h).
 class Expander {
 public:
     void begin() {
@@ -114,46 +115,49 @@ public:
         out_ |= 1u << pins::exp::PWM_OE;   // /OE high: PCA9685 outputs LOW (MODE2 OUTNE = 00) = all switches off
         out_ |= 1u << pins::exp::CAM_PWR;  // high = Q1 (P-FET) off = camera unpowered
         write();
-        // Port 0 directions: 1 = input. PMU_IRQ and ETH_INT are inputs; TM1637 lines start
+        // Directions: 1 = input. Everything but the four outputs is an input; the TM1637 lines start
         // released (input, pulled up by R38/R39).
-        cfg_ = uint8_t(1u << pins::exp::PMU_IRQ | 1u << pins::exp::ETH_INT | 1u << pins::exp::TM_CLK | 1u << pins::exp::TM_DIO);
+        cfg_ = uint16_t(~pins::exp::kOutputs);
         writeCfg();
-        i2cWrite(kTca9555, 7, 0xff);  // port 1 spare: inputs
     }
     void set(int bit, bool on) {
         I2cLock lock;
-        if (on) out_ |= uint8_t(1u << bit);
-        else out_ &= uint8_t(~(1u << bit));
+        if (on) out_ = uint16_t(out_ | (1u << bit));
+        else out_ = uint16_t(out_ & ~(1u << bit));
         write();
     }
     // Open-drain line: high = release (input), low = drive the 0 in the output latch.
     void openDrain(int bit, bool high) {
-        uint8_t c = high ? uint8_t(cfg_ | (1u << bit)) : uint8_t(cfg_ & ~(1u << bit));
+        uint16_t c = high ? uint16_t(cfg_ | (1u << bit)) : uint16_t(cfg_ & ~(1u << bit));
         if (c == cfg_) return;
         cfg_ = c;
         writeCfg();
     }
-    // Input port 1 (P10..P17): the output switches' fault flags. 0xFF if the read fails.
-    uint8_t port1() {
+    // Both input ports (bit n = Pn). 0xFFFF if the read fails.
+    uint16_t inputs() {
         I2cLock lock;
-        Wire.beginTransmission(kTca9555);
-        Wire.write(1);  // input port 1
-        Wire.endTransmission(false);
-        if (Wire.requestFrom(kTca9555, uint8_t(1)) != 1) return 0xff;
-        return uint8_t(Wire.read());
+        return readInputs();
     }
-    bool input(int bit) {
-        Wire.beginTransmission(kTca9555);
-        Wire.write(0);  // input port 0
-        Wire.endTransmission(false);
-        if (Wire.requestFrom(kTca9555, uint8_t(1)) != 1) return true;
-        return (Wire.read() >> bit) & 1;
-    }
+    bool input(int bit) { return (readInputs() >> bit) & 1; }
 
 private:
-    void write() { i2cWrite(kTca9555, 2, out_); }
-    void writeCfg() { i2cWrite(kTca9555, 6, cfg_); }
-    uint8_t out_ = 0, cfg_ = 0xff;
+    uint16_t readInputs() {
+        Wire.beginTransmission(kTca9555);
+        Wire.write(0);  // input port 0, then port 1
+        Wire.endTransmission(false);
+        if (Wire.requestFrom(kTca9555, uint8_t(2)) != 2) return 0xffff;
+        uint16_t v = uint16_t(Wire.read());
+        return uint16_t(v | uint16_t(Wire.read()) << 8);
+    }
+    void write() {
+        i2cWrite(kTca9555, 2, uint8_t(out_));
+        i2cWrite(kTca9555, 3, uint8_t(out_ >> 8));
+    }
+    void writeCfg() {
+        i2cWrite(kTca9555, 6, uint8_t(cfg_));
+        i2cWrite(kTca9555, 7, uint8_t(cfg_ >> 8));
+    }
+    uint16_t out_ = 0, cfg_ = 0xffff;
 };
 
 class Pwm {
@@ -228,7 +232,7 @@ public:
 ExpanderLines gTmLines;
 board::Tm1637 gTm(gTmLines);
 std::atomic<uint8_t> gButtons{0};
-std::atomic<uint8_t> gVolButtons{0};  // VOL+ / VOL- (U22 P15, P16)
+std::atomic<uint8_t> gVolButtons{0};  // VOL+ / VOL- (U22 P01, P00)
 std::atomic<uint8_t> gRadarOut{2};  // the people sensor's OUT pin (U22 P13): 0 low, 1 high, 2 not read
 std::atomic<uint32_t> gDisplay{0x00202020};  // 3 chars + dots, written by the audio task
 std::atomic<bool> gDisplayOk{false};
@@ -252,16 +256,23 @@ const OutputFault kOutputs[] = {
 };
 std::atomic<uint16_t> gOutputFaults{0};  // bit = PCA9685 channel tripped since boot (for the self-test)
 
+uint16_t faultMask() {
+    uint16_t m = 0;
+    for (const OutputFault& o : kOutputs) m = uint16_t(m | (1u << o.bit));
+    return m;
+}
+
 void checkOutputFaults() {
     static uint8_t seen[8] = {0};
-    uint8_t p1 = gExp.port1();
-    if (p1 == 0xff) {  // read failed or no fault anywhere
+    static const uint16_t mask = faultMask();
+    uint16_t in = gExp.inputs();
+    if ((in & mask) == mask) {  // read failed (0xFFFF) or no fault anywhere
         for (auto& s : seen) s = 0;
         return;
     }
     for (size_t i = 0; i < sizeof(kOutputs) / sizeof(kOutputs[0]); i++) {
         const OutputFault& o = kOutputs[i];
-        bool fault = !(p1 & (1u << (o.bit - 8)));
+        bool fault = !(in & (1u << o.bit));
         // Soft-start into a capacitive load can flag briefly: act on two scans in a row (~60 ms).
         seen[i] = (fault && gPwm.isOn(o.ch)) ? uint8_t(seen[i] + 1) : 0;
         if (seen[i] == 2) {
@@ -474,11 +485,11 @@ public:
         line(i2cPresent(board::kButtonExpanderAddr), "I2C: TCA9555 button expander U22 (0x21)");
         line(i2cPresent(kPca9685), "I2C: PCA9685 servo/lamp driver (0x40)");
         {
-            uint8_t p1 = gExp.port1();
-            bool ok = p1 != 0xff || i2cPresent(kTca9555);
+            uint16_t in = gExp.inputs();
+            bool ok = in != 0xffff || i2cPresent(kTca9555);
             uint16_t tr = gOutputFaults.load();
             for (const auto& o : kOutputs) {
-                bool flag = !(p1 & (1u << (o.bit - 8)));
+                bool flag = !(in & (1u << o.bit));
                 if (flag && !gPwm.isOn(o.ch)) ok = false;  // a switch that is off should never flag
                 if (tr & (1u << o.ch)) {
                     char t[80];
@@ -486,7 +497,7 @@ public:
                     line(false, t);
                 }
             }
-            line(ok, "output switch fault lines idle (SY6288 OCB, U21 P10-P17, P14 spare)");
+            line(ok, "output switch fault lines idle (SY6288 OCB on U21 P04-P07, P11, P16, P17)");
         }
         line(i2cPresent(kAxp2101), "I2C: AXP2101 power manager (0x34)");
         {
@@ -561,10 +572,10 @@ Board gBoard;
 // ---- LoRa radio: RFM95 (SX1276, U19). DRAFT: compiles, never run on a board ---------------------------
 // The radio shares the SPI bus with the W5500. ETH.begin() in setup() sets that bus up on SPI3 with ESP-IDF's
 // SPI master driver and adds the W5500 as one device on it. The radio is added here as a second device on the
-// same bus with its own chip select (GPIO11). The driver gives the bus to one device at a time, so the Ethernet
+// same bus with its own chip select (GPIO13). The driver gives the bus to one device at a time, so the Ethernet
 // task and the audio task cannot talk on it at once. To check on hardware: that Ethernet keeps working with the
 // radio on, and how long a radio access waits while the W5500 reads a full frame (expected: under 1 ms).
-// No interrupt: DIO0 is on U22 P14 (board::kLoraIrqBit), which the panel task reads only every 30 ms, so this
+// No interrupt: DIO0 is on U22 P12 (board::kLoraIrqBit), which the panel task reads only every 30 ms, so this
 // driver reads the radio's own interrupt flags over SPI instead (the core asks once per 20 ms audio frame).
 // Each access is a few bytes at 4 MHz. Only begin() is slow (an 11 ms reset): it runs at start or on "lora on".
 // 125, 250 and 500 kHz (errata 2.1 is applied for each; 2.3 is only for bandwidths under 62.5 kHz). Frames up to 255

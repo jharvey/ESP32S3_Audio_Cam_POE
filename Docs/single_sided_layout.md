@@ -216,7 +216,7 @@ Added:
 
 | Zone | Layers | Outline (mm) | Purpose |
 |---|---|---|---|
-| PoE isolation (rule area, no pour; tracks, vias and pads allowed) | F.Cu, In1, In2, B.Cu | 14-point outline: under the cable side of T1 from x 98.6, right to 129.2 (just past U14 pins 5-8), down to the board edge, left to J9 and the Bob Smith parts (to x 85.0) | keeps the ground and +3V3 planes out from under the line side |
+| PoE isolation (rule area, no pour; tracks, vias and pads allowed; redrawn 4 Dec, see the end) | F.Cu, In1, In2, B.Cu | 14-point outline: under the cable side of T1 from x 98.6, right to 129.2 (just past U14 pins 5-8), down to the board edge, left to J9 and the Bob Smith parts (to x 85.0) | keeps the ground and +3V3 planes out from under the line side |
 | Vsys island, net /PMU.Vsys | In2 | 64-80 x 146-158 | all 17 Vsys pads sit above it |
 | 3V3A island, net +3V3A | In2 | 73-94 x 132.5-143.5 | all 13 +3V3A pads (W5500) sit above it |
 | ESP32 3V3 island, net Net-(U7-VDD3P3_RTC) | In2 | 117-129 x 97-110 | all 11 pads of the ESP32's filtered 3.3 V rail sit above it |
@@ -548,3 +548,132 @@ camera side of USB has only 12 usable pins for 14 camera lines. C22 (PCLK filter
 - Still to fix in placement: TP141, TP2 and TP65 overlap BT1's pads (TP141 shorts COM to the battery pad).
 - On the JLC order: ask for U7's thermal-pad vias to be tented/filled; expect edge rails (parts near the edge).
 
+## Pin remap, zones and test points (4 Dec 2026)
+
+After the parts were placed again, the pins of U20, U21, U22 and the non-camera GPIOs of U7 were re-assigned so their
+ratsnest lines cross as little as possible (pairwise swaps that cut crossings first, then length, from the parts' board
+positions). Ratsnest crossings among each chip's own lines:
+
+| Chip | Before | After |
+|---|---|---|
+| U20 PCA9685 | 9 | 0 |
+| U21 TCA9555 | 29 | 0 |
+| U22 TCA9555 | 22 | 0 |
+| U7 ESP32-S3 | 4 | 0 |
+
+Rules used: the camera pins of U7 stay (their tracks are routed), as do USB, flash, the boot straps (GPIO0, 3, 45, 46),
+UART0 (GPIO43 = I2C.SCL, GPIO44) and the PSRAM pins. Pins with nothing on the other end (spare PWM outputs, SETUP, TALK8,
+TALK9, U21 P14, U22 P17) stay. U21 now has outputs and inputs on both ports, so its driver in `main.cpp` writes and reads
+all 16 bits. Where a series resistor was wired straight to a pin (R111, R112 on U22; R99, R100, R96 on U7) the wire was
+split: the resistor keeps its net label and the pin got a short wire with the new one. The firmware follows in
+`board/Pins.h` and `board/Panel.h`. Net names are unchanged: net /BTN.DOWN is still PB5 (the OFFICE cap) and
+/BTN.OFFICE is PB7 (DOWN).
+
+U7 ESP32-S3:
+
+| Pin | Function | Was | Now |
+|---|---|---|---|
+| 6 | GPIO1 | SD.MISO | ETH.MISO |
+| 7 | GPIO2 | SD.CLK | RADAR.TX |
+| 9 | GPIO4 | ETH.SCLK | SD.MISO |
+| 10 | GPIO5 | ETH.MISO | SD.CLK |
+| 11 | GPIO6 | ETH.MOSI | ETH.SCLK |
+| 12 | GPIO7 | ESP.MIC.SD | ETH.MOSI |
+| 13 | GPIO8 | ESP.I2S.WS | ESP.MIC.SD |
+| 14 | GPIO9 | MIC.CLK | ESP.I2S.WS |
+| 15 | GPIO10 | RADAR.TX | SPK.DIN |
+| 16 | GPIO11 | LORA_CS | MIC.CLK |
+| 17 | GPIO12 | I2C.SDA | ETH.CS |
+| 18 | GPIO13 | ETH.CS | LORA_CS |
+| 19 | GPIO14 | SPK.DIN | ESP.MIC.SCK |
+| 22 | XTAL_32K_N | ESP.MIC.SCK | I2C.SDA |
+
+U20 PCA9685:
+
+| Pin | Function | Was | Now |
+|---|---|---|---|
+| 6 | LED0 | RC.PWR | MISC.OUT2 |
+| 7 | LED1 | RC.PAN | RC.PWR |
+| 8 | LED2 | RC.TILT | RC.PAN |
+| 10 | LED4 | RC.ROT | RC.TILT |
+| 11 | LED5 | RC.OTHR | RC.ROT |
+| 15 | LED8 | MISC.OUT1 | RC.OTHR |
+| 16 | LED9 | MISC.OUT3 | LED.WH |
+| 17 | LED10 | MISC.OUT2 | LED.IR |
+| 20 | LED13 | LED.WH | LED.OTH |
+| 21 | LED14 | LED.IR | MISC.OUT1 |
+| 22 | LED15 | LED.OTH | MISC.OUT3 |
+
+U21 TCA9555 (0x20):
+
+| Pin | Function | Was | Now |
+|---|---|---|---|
+| 4 | P00 | PWM.OE | LORA_RST |
+| 5 | P01 | PMU.IRQ | CAM.PWR |
+| 6 | P02 | ETH.RST_EXP | TM.DIO |
+| 7 | P03 | ETH.INT_EXP | TM.CLK |
+| 8 | P04 | CAM.PWR | FLT.RC |
+| 9 | P05 | LORA_RST | FLT.IR |
+| 10 | P06 | TM.CLK | FLT.OTH |
+| 11 | P07 | TM.DIO | FLT.WH |
+| 13 | P10 | FLT.M3 | PWM.OE |
+| 15 | P12 | FLT.M2 | PMU.IRQ |
+| 16 | P13 | FLT.OTH | ETH.RST_EXP |
+| 18 | P15 | FLT.IR | ETH.INT_EXP |
+| 19 | P16 | FLT.WH | FLT.M3 |
+| 20 | P17 | FLT.RC | FLT.M2 |
+
+U22 TCA9555 (0x21, buttons):
+
+| Pin | Function | Was | Now |
+|---|---|---|---|
+| 4 | P00 | BTN.TALK1 | BTN.VOL_DOWN |
+| 5 | P01 | BTN.MODE | BTN.VOL_UP |
+| 6 | P02 | BTN.UP | BTN.TALK1 |
+| 7 | P03 | BTN.DOWN | BTN.TALK11 |
+| 9 | P05 | BTN.OFFICE | BTN.TALK10 |
+| 13 | P10 | BTN.TALK10 | BTN.MODE |
+| 14 | P11 | BTN.TALK11 | BTN.DOWN |
+| 15 | P12 | BTN.TALK12 | LORA_IRQ |
+| 17 | P14 | LORA_IRQ | BTN.TALK12 |
+| 18 | P15 | BTN.VOL_UP | BTN.OFFICE |
+| 19 | P16 | BTN.VOL_DOWN | BTN.UP |
+
+Zones redrawn for the new positions of the Ethernet, PoE and power parts:
+
+| Zone | Layers | Outline (mm) | Purpose |
+|---|---|---|---|
+| PoE isolation (rule area, no pour) | F.Cu, In1, In2, B.Cu | 10 points: x 128.9 (under the middle of T1 and U14) to 146.3, from y 118.0 down; at y 136.9 it steps left to x 124.6 (between U14 pin 1 and J9 pin 1), at y 141.5 to x 117.38 (between the COM and FGND1 pads of C59/C62); right edge x 148.17 below y 145.0 (between the FGND1 and COM pads of C60/C63); bottom past the board edge | keeps the planes out from under the line side: T1 cable side, U14 pins 5-8, D5-D7, C107, R59-R62, C65, C68, J9. J9's shield (FGND1) and the FGND1 pads of C59/C60/C62/C63 are inside too; the design rules count FGND1 as logic side, so this only keeps pour off them |
+| 3V3A island, net +3V3A | In2 | x 99.0-122.2, y 123.0-130.6, notched at the top-left corner | all 13 +3V3A pads; the notch keeps TST-R12's +3V3 pad over the +3V3 plane |
+| Vsys island, net /PMU.Vsys | In2 | x 58.0-81.3, y 133.1-149.1, notched at x 64.5-66.5 down to y 137.9 | all 16 Vsys pads; the notch keeps TST-R29's +3V3 pad over the +3V3 plane |
+
+Kept as they are: the ANT1 and ANT3 keep-outs (both antennas are still where the keep-outs are) and the camera heatsink
+rule area (FPC1 and the heatsink pad have not moved). No zone was found that no longer serves a part, so none was removed.
+
+**Isolation gap to check:** U14 pin 1 (/POE_5V, DC side) is 1.4 mm from J9 pin 1 (line side) at y 137.8-139.0. The
+boundary runs between them, but 1.4 mm is little for the 1500 V test; moving J9 or U14 apart would help.
+
+Test points parked right of the board (TP47, TP49, TP56, TP57, TP63, TP85) now carry `<net>_DISABLED_<ref>` nets like the
+others, so they show no ratsnest. Schematic parity lists them, as it does the other parked test points.
+
+## USB and RF routing (4 Dec 2026)
+
+Placed and routed by script; the rest of the board is still for the router.
+
+- **USB parts.** R11 (D+) and R10 (D-) sit straight beside J1, U3 (USBLC6) left of them with each line passing
+  straight through it (D+ pins 3 to 4, D- pins 1 to 6, joined under the part), TST-R3 below U3. U3's ground pin has a
+  via under the part. U3 moved 1 mm down to clear U19's courtyard.
+- **USB at J1.** The USB-C pads alternate D+, D-, D+, D- (B6, A7, A6, B7). D+ joins on the top layer; A7 drops to
+  the bottom with a via and comes back up beside R10, where B7 joins it. All vias are 0.6/0.3 mm (house rule).
+- **USB to U7.** After U3 the pair drops to the bottom layer, runs at 45 degrees and straight down under the
+  board (over the In2 plane), and comes up through two vias just above U7 pins 25/26. Tracks are 0.2 mm, about
+  1.2 mm apart: the ESP32-S3's USB is full speed (12 Mbit/s), so the pair is not impedance-matched. CC, VBUS and
+  ground at J1 are not routed.
+- **2.4 GHz feed.** U7 pin 1 (0.2 mm for the first 0.65 mm, clear of pin 2), C12, L3, then 0.38 mm down past
+  RST2/BOOT1, along y 109.3, 45 degrees down to C15 and ANT1. About 26 mm.
+- **915 MHz feed.** U19 pin 1, 45 degrees up past C13, along y 66.3, into C104 from below, R85, C105 and ANT3.
+  About 16 mm.
+- **Ground fence.** 34 ground vias beside the feeds at 1.5 mm pitch, 1.05 mm from the centre line, wherever they
+  clear pads and tracks; none inside the antenna keep-outs.
+- **Checked:** DRC with zones refilled shows no copper errors and no unconnected items on these nets. Not
+  checked: the impedance with the board house's calculator, and anything on a real board.
