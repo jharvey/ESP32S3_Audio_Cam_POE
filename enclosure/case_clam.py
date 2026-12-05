@@ -57,7 +57,7 @@ BTN_R = 2.0      # its corner radius
 BTN_FLANGE = 1.0 # rim behind the face that keeps the cap in
 CAP_DY = 0.0     # the switches now sit under the caps (the row was moved 2.5 mm down on the board, clear of the display)
 BTN_PROUD = 1.5  # how far the cap stands out of the face
-SW_TOP = 1.5     # top of the push button above the board (its 3D model; the switch's drawing is not checked)
+SW_TOP = 2.0     # top of the push button above the board: TS-1088-AR02016 (C720477), body 3.9 x 3.0 x 1.5 mm, round button 1.8 mm to 2.0 mm (its 3D model)
 SW_TRAVEL = 0.25 # how far the switch moves to click: A GUESS, check the part
 STOP_EXTRA = 0.15  # the cap's two legs land on the board this much after the click, so a hard press goes into the FR4
 LEG_X0, LEG_HALF_W = 2.95, 0.9   # legs stand left and right of the switch, between its two pads on each side
@@ -522,7 +522,7 @@ board = board.union(slab(u14[0], u14[1], u14[2], u14[3], -PCB_T - POE_H, -PCB_T)
 if BATTERY:
     bt = box_of("BT1"); board = board.union(slab(bt[0], bt[1], bt[2], bt[3], -PCB_T - BT_H, -PCB_T))
 dd = box_of("DISP1"); board = board.union(slab(dd[0], dd[1], dd[2], dd[3], 0, DISP_TOP))
-for bx, by in btn + [RED_AT] + VOL_AT + ([QUIET_AT] if VARIANT == "office" else []): board = board.union(slab(bx - 2.5, by - 2.5, bx + 2.5, by + 2.5, 0, SW_TOP))
+for bx, by in btn + [RED_AT] + VOL_AT + ([QUIET_AT] if VARIANT == "office" else []): board = board.union(slab(bx - 2.0, by - 2.0, bx + 2.0, by + 2.0, 0, SW_TOP))
 if BAY >= 30:  # the RJ45 plug with its boot
     board = board.union(slab(j9[0] + 4, j9[3] - 1, j9[2] - 4, j9[3] + 24, *((-PCB_T - 8.4, -PCB_T - 0.4) if J9_BACK else (0.5, 8.4))))
 

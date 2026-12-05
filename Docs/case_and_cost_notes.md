@@ -49,7 +49,7 @@ Suggestions for the 3D-printed case and for lowering the JLCPCB order cost. Boar
 
 All three: the face is thinned to 1.2 mm from the inside in front of the people sensor (2.0 mm of ASA is close to the thickness that reflects 24 GHz most).
 
-**Volume buttons (29 Nov), all three versions:** two small round caps right of the display (right of the LED driver U11), `+` (PB13) above `-` (PB14), with VOL engraved beside them, well away from TALK and OFFICE. The switches are the same part as the other buttons (C318884) on U22's spare inputs: VOL+ = P15 (expander bit 13), VOL- = P16 (bit 14), pressed = low, each through 1k (R118, R119). Two more printed parts, `clam_vol_plus` and `clam_vol_minus` (the sign is engraved in the cap); they are the QUIET cap's size with shorter, off-centre legs that stand above and below the switch, beside the USB tracks that run under the lower one. Not test printed.
+**Volume buttons (29 Nov), all three versions:** two small round caps right of the display (right of the LED driver U11), `+` (PB13) above `-` (PB14), with VOL engraved beside them, well away from TALK and OFFICE. The switches are the same part as the other buttons (C720477 since 4 Dec, C318884 before) on U22's spare inputs: VOL+ = P15 (expander bit 13), VOL- = P16 (bit 14), pressed = low, each through 1k (R118, R119). Two more printed parts, `clam_vol_plus` and `clam_vol_minus` (the sign is engraved in the cap); they are the QUIET cap's size with shorter, off-centre legs that stand above and below the switch, beside the USB tracks that run under the lower one. Not test printed.
 
 ### Where to print the cases (prices of 28 Nov 2026, 35 units)
 

@@ -59,4 +59,4 @@ power are not part of the test. `boottest run` repeats it; `boottest off` / `boo
 
 - Speaker: 4-8 ohm, 2-3 inch full range, 3 W or more, in a sealed back box, on J10. A better speaker can simply
   replace the stock one; re-run `tune auto` afterwards. Gain jumpers JP3-JP6 set the amp gain (3-15 dB).
-- Buttons: TS-1187A (100,000 presses). Seven of them are TALK buttons, so one worn switch doesn't stop the unit.
+- Buttons: TS-1088-AR02016 (LCSC C720477, 3.9 x 3 mm); its rated number of presses is not checked yet. Seven of them are TALK buttons, so one worn switch doesn't stop the unit.

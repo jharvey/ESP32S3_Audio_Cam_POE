@@ -14748,7 +14748,10 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "JLCPCB-Connectors_Buttons:Tactile Button, 160gf"
+		(symbol "JLC_Convertered:TS-1088-AR02016"
+			(pin_numbers
+				(hide yes)
+			)
 			(pin_names
 				(hide yes)
 			)
@@ -14758,7 +14761,7 @@
 			(in_pos_files yes)
 			(duplicate_pin_numbers_are_jumpers no)
 			(property "Reference" "S"
-				(at 0 1.27 0)
+				(at -2.54 3.81 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
@@ -14767,17 +14770,18 @@
 					)
 				)
 			)
-			(property "Value" "Tactile Button, 160gf"
-				(at 0 -8.89 0)
+			(property "Value" "TS-1088, 160gf"
+				(at -2.54 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
+				(hide yes)
 				(effects
 					(font
-						(size 0.8 0.8)
+						(size 1.27 1.27)
 					)
 				)
 			)
-			(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+			(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 				(at 0 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14785,23 +14789,10 @@
 				(effects
 					(font
 						(size 1.27 1.27)
-						(italic yes)
 					)
 				)
 			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
-				(at -2.286 0.127 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(justify left)
-				)
-			)
-			(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+			(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14812,7 +14803,7 @@
 					)
 				)
 			)
-			(property "LCSC" "C318884"
+			(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14823,7 +14814,7 @@
 					)
 				)
 			)
-			(property "Stock" "468132"
+			(property "LCSC" "C720477"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14834,7 +14825,7 @@
 					)
 				)
 			)
-			(property "Price" "0.025USD"
+			(property "Manufacturer" "XUNPU"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14845,7 +14836,7 @@
 					)
 				)
 			)
-			(property "Process" "SMT"
+			(property "Part" "TS-1088-AR02016"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14856,7 +14847,7 @@
 					)
 				)
 			)
-			(property "Minimum Qty" "10"
+			(property "ki_keywords" "tactile switch push button"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -14867,269 +14858,11 @@
 					)
 				)
 			)
-			(property "Attrition Qty" "5"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Class" "Basic Component"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Category" "Switches,Tactile Switches"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "XKB Connectivity"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Part" "TS-1187A-B-A-B"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Switch Length" "5.1mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Voltage Rating (Dc)" "12V"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "With Lamp" "No"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Operating Force" "160gf"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Actuator/Cap Color" "Golden"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Mechanical Life" "100000 Times"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Strike Gundam" "NO"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Circuit" "SPST"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Switch Height" "1.5mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Actuator Style" "Round Button"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Switch Width" "5.1mm"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Contact Current" "50mA"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Operating Temperature" "-30°C~+85°C"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Mounting Style" "Brick nogging"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "ki_keywords" "C318884"
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "Tactile Button, 160gf_0_1"
+			(symbol "TS-1088-AR02016_0_1"
 				(polyline
-					(pts
-						(xy -2.54 2.54) (xy 2.54 2.54)
-					)
+					(pts (xy 2.54 2.54) (xy 0 2.54) (xy 0 1.524))
 					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -2.54 -5.08) (xy 2.54 -5.08)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -0.508 0.762) (xy -1.27 -2.54)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 0.762) (xy 0 2.54)
-					)
-					(stroke
-						(width 0)
+						(width 0.254)
 						(type default)
 					)
 					(fill
@@ -15137,31 +14870,8 @@
 					)
 				)
 				(circle
-					(center 0 0.508)
-					(radius 0.3175)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(circle
-					(center 0 -2.794)
-					(radius 0.3175)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0 -3.302) (xy 0 -5.08)
-					)
+					(center 0 1.016)
+					(radius 0.508)
 					(stroke
 						(width 0)
 						(type default)
@@ -15170,10 +14880,73 @@
 						(type none)
 					)
 				)
-				(pin unspecified line
-					(at -5.08 2.54 0)
+				(polyline
+					(pts (xy 0 -3.556) (xy 0 -4.064))
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 -3.048)
+					(radius 0.508)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts (xy 0 -5.08) (xy 2.54 -5.08))
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts (xy -0.762 0.508) (xy -1.016 -2.54))
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts (xy -0.889 -1.016) (xy -2.286 -1.016))
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts (xy -2.286 -0.254) (xy -2.286 -1.778))
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TS-1088-AR02016_1_1"
+				(pin passive line
+					(at 5.08 2.54 180)
 					(length 2.54)
-					(name "A"
+					(name "1"
 						(effects
 							(font
 								(size 1 1)
@@ -15188,10 +14961,10 @@
 						)
 					)
 				)
-				(pin unspecified line
-					(at 5.08 2.54 180)
+				(pin passive line
+					(at 5.08 -5.08 180)
 					(length 2.54)
-					(name "B"
+					(name "2"
 						(effects
 							(font
 								(size 1 1)
@@ -15204,55 +14977,6 @@
 								(size 1 1)
 							)
 						)
-					)
-				)
-				(pin unspecified line
-					(at -5.08 -5.08 0)
-					(length 2.54)
-					(name "C"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-				(pin unspecified line
-					(at 5.08 -5.08 180)
-					(length 2.54)
-					(name "D"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1 1)
-							)
-						)
-					)
-				)
-			)
-			(symbol "Tactile Button, 160gf_1_1"
-				(rectangle
-					(start -2.54 5.08)
-					(end 2.54 -7.62)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
 					)
 				)
 			)
@@ -40254,10 +39978,6 @@
 		(uuid "ffd5b9ac-556b-4937-a5e7-265d382c6736")
 	)
 	(no_connect
-		(at 317.5 394.97)
-		(uuid "0288b37b-d95f-479e-b346-77740bce0a14")
-	)
-	(no_connect
 		(at 370.205 182.88)
 		(uuid "0917c25f-1702-4622-b6f2-d382cb02eed3")
 	)
@@ -40318,18 +40038,6 @@
 		(uuid "b6c3eb22-5f45-4265-b200-beab39abf8a9")
 	)
 	(no_connect
-		(at 474.98 242.57)
-		(uuid "bb64e6ff-fc4d-41dd-a535-e227e1cc9ee9")
-	)
-	(no_connect
-		(at 528.32 238.76)
-		(uuid "c01eb19c-cb89-45a6-a5f3-118c7a2d0d87")
-	)
-	(no_connect
-		(at 528.32 246.38)
-		(uuid "c0843b3d-07b4-4d78-b88c-7bfad0dc39a4")
-	)
-	(no_connect
 		(at 41.91 59.69)
 		(uuid "ce448ae9-ca2e-4de5-847c-026a772a02f8")
 	)
@@ -40338,16 +40046,8 @@
 		(uuid "d56d8dd0-fe6f-44f0-a27f-4070dae87d79")
 	)
 	(no_connect
-		(at 474.98 250.19)
-		(uuid "e0bfa6e5-7bb9-4720-a2b8-d2347976e47f")
-	)
-	(no_connect
 		(at 281.94 165.1)
 		(uuid "e0e62d55-2355-4e17-b5db-04619bed8380")
-	)
-	(no_connect
-		(at 317.5 387.35)
-		(uuid "e308836e-7e20-47cb-a046-5e9062d33838")
 	)
 	(no_connect
 		(at 41.91 62.23)
@@ -59868,7 +59568,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 255.27 285.75 0)
 		(unit 1)
 		(body_style 1)
@@ -59888,7 +59588,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 255.27 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -59899,7 +59599,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 255.27 295.91 0)
 			(hide yes)
 			(show_name no)
@@ -59911,7 +59611,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 252.98 285.62 0)
 			(hide yes)
 			(show_name no)
@@ -59923,7 +59623,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 255.27 285.75 0)
 			(hide yes)
 			(show_name no)
@@ -59934,7 +59634,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 255.27 285.75 0)
 			(hide yes)
 			(show_name no)
@@ -59944,18 +59644,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "516809b1-52d7-4cd1-88cd-062fdd46546d")
-		)
-		(pin "2"
-			(uuid "9cd1c085-d0e0-463b-8542-a0a9b4ea45c7")
-		)
-		(pin "4"
-			(uuid "eabfabab-abc5-4da5-ae2b-b29ad2d89ea2")
 		)
 		(pin "1"
-			(uuid "9922e762-4fe3-4c02-b95a-90ed9a7ed608")
+			(uuid "9cd1c085-d0e0-463b-8542-a0a9b4ea45c7")
+		)
+		(pin "2"
+			(uuid "eabfabab-abc5-4da5-ae2b-b29ad2d89ea2")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -69353,7 +69047,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 289.56 257.81 0)
 		(unit 1)
 		(body_style 1)
@@ -69373,7 +69067,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 289.56 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -69384,7 +69078,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 289.56 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -69396,7 +69090,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 287.27 257.68 0)
 			(hide yes)
 			(show_name no)
@@ -69408,7 +69102,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 289.56 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -69419,7 +69113,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 289.56 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -69429,18 +69123,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "3048648b-5c39-4fed-ab2a-bb9cdba0636c")
-		)
-		(pin "2"
-			(uuid "7e270141-2207-44f9-ad38-f19772ed5597")
-		)
-		(pin "4"
-			(uuid "e8910032-df4e-4836-84d8-2649bc3b8198")
 		)
 		(pin "1"
-			(uuid "a7da43bf-744d-46d6-991a-d87fffc7a0dc")
+			(uuid "7e270141-2207-44f9-ad38-f19772ed5597")
+		)
+		(pin "2"
+			(uuid "e8910032-df4e-4836-84d8-2649bc3b8198")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -72845,7 +72533,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 289.56 242.57 0)
 		(unit 1)
 		(body_style 1)
@@ -72865,7 +72553,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 289.56 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -72876,7 +72564,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 289.56 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -72888,7 +72576,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 287.27 242.44 0)
 			(hide yes)
 			(show_name no)
@@ -72900,7 +72588,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 289.56 242.57 0)
 			(hide yes)
 			(show_name no)
@@ -72911,7 +72599,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 289.56 242.57 0)
 			(hide yes)
 			(show_name no)
@@ -72921,18 +72609,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "d7f9d31e-aa7b-4af5-8485-4429c95a368e")
-		)
-		(pin "2"
-			(uuid "7906d1da-1a47-4d81-8cb4-22eebff7d0c4")
-		)
-		(pin "4"
-			(uuid "32f06bf8-6c79-40d7-adfb-6cf64c942a6b")
 		)
 		(pin "1"
-			(uuid "34a84bc7-ea6c-48b9-99b4-2095e45344bd")
+			(uuid "7906d1da-1a47-4d81-8cb4-22eebff7d0c4")
+		)
+		(pin "2"
+			(uuid "32f06bf8-6c79-40d7-adfb-6cf64c942a6b")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -73623,7 +73305,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 255.27 242.57 0)
 		(unit 1)
 		(body_style 1)
@@ -73643,7 +73325,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 255.27 234.95 0)
 			(hide yes)
 			(show_name no)
@@ -73654,7 +73336,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 255.27 252.73 0)
 			(hide yes)
 			(show_name no)
@@ -73666,7 +73348,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 252.98 242.44 0)
 			(hide yes)
 			(show_name no)
@@ -73678,7 +73360,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 255.27 242.57 0)
 			(hide yes)
 			(show_name no)
@@ -73689,7 +73371,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 255.27 242.57 0)
 			(hide yes)
 			(show_name no)
@@ -73699,18 +73381,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "bf69f698-58dd-461a-b427-a5b78cf977d6")
-		)
-		(pin "2"
-			(uuid "890d7c89-7560-4e13-ab72-08db24a5a51c")
-		)
-		(pin "4"
-			(uuid "e010339e-87f0-42b1-9e50-55e20b77b88a")
 		)
 		(pin "1"
-			(uuid "fcf55a6e-399a-4dd5-a606-4f18aa263947")
+			(uuid "890d7c89-7560-4e13-ab72-08db24a5a51c")
+		)
+		(pin "2"
+			(uuid "e010339e-87f0-42b1-9e50-55e20b77b88a")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -73891,8 +73567,9 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 312.42 389.89 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -73911,7 +73588,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 312.42 382.27 0)
 			(hide yes)
 			(show_name no)
@@ -73922,7 +73599,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 312.42 400.05 0)
 			(hide yes)
 			(show_name no)
@@ -73934,7 +73611,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 310.134 389.763 0)
 			(hide yes)
 			(show_name no)
@@ -73946,7 +73623,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 312.42 389.89 0)
 			(hide yes)
 			(show_name no)
@@ -73957,7 +73634,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 312.42 389.89 0)
 			(hide yes)
 			(show_name no)
@@ -73967,18 +73644,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "f70c15d4-714c-40a9-a47a-73a3e01fcf80")
-		)
-		(pin "2"
-			(uuid "80943215-79dc-439b-a33d-9105c3d62b95")
-		)
-		(pin "4"
-			(uuid "a783526f-7211-4211-b15c-2af3d8777e83")
 		)
 		(pin "1"
 			(uuid "2bd88026-0409-40de-9ba3-f0c91baa9f1d")
+		)
+		(pin "2"
+			(uuid "f70c15d4-714c-40a9-a47a-73a3e01fcf80")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -75706,7 +75377,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 255.27 257.81 0)
 		(unit 1)
 		(body_style 1)
@@ -75726,7 +75397,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 255.27 250.19 0)
 			(hide yes)
 			(show_name no)
@@ -75737,7 +75408,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 255.27 267.97 0)
 			(hide yes)
 			(show_name no)
@@ -75749,7 +75420,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 252.98 257.68 0)
 			(hide yes)
 			(show_name no)
@@ -75761,7 +75432,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 255.27 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -75772,7 +75443,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 255.27 257.81 0)
 			(hide yes)
 			(show_name no)
@@ -75782,18 +75453,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "d61a106a-ad90-448d-8f2f-01e2379dc689")
-		)
-		(pin "2"
-			(uuid "8349c81d-4294-457f-a8c4-4d8489b847cc")
-		)
-		(pin "4"
-			(uuid "a8a80536-9d36-4220-9960-286bfc3aa2c4")
 		)
 		(pin "1"
-			(uuid "76b60194-b95f-4a14-88b1-80d436191fe6")
+			(uuid "8349c81d-4294-457f-a8c4-4d8489b847cc")
+		)
+		(pin "2"
+			(uuid "a8a80536-9d36-4220-9960-286bfc3aa2c4")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -78471,7 +78136,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 255.27 299.72 0)
 		(unit 1)
 		(body_style 1)
@@ -78491,7 +78156,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 255.27 292.1 0)
 			(hide yes)
 			(show_name no)
@@ -78502,7 +78167,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 255.27 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -78514,7 +78179,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 252.98 299.59 0)
 			(hide yes)
 			(show_name no)
@@ -78526,7 +78191,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 255.27 299.72 0)
 			(hide yes)
 			(show_name no)
@@ -78537,7 +78202,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 255.27 299.72 0)
 			(hide yes)
 			(show_name no)
@@ -78547,18 +78212,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "994bee8d-6291-4a63-b595-ac597928fa58")
-		)
-		(pin "2"
-			(uuid "e215b52d-6c36-49b3-9f83-10cb7fb81c99")
-		)
-		(pin "4"
-			(uuid "fbe89e3f-99d0-4494-8292-ca270c7c5e51")
 		)
 		(pin "1"
-			(uuid "d89206c2-11b8-4f31-88a8-3d2a1929260f")
+			(uuid "e215b52d-6c36-49b3-9f83-10cb7fb81c99")
+		)
+		(pin "2"
+			(uuid "fbe89e3f-99d0-4494-8292-ca270c7c5e51")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -88714,9 +88373,8 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
-		(at 469.9 247.65 0)
-		(mirror x)
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
+		(at 469.9 247.65 180)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -88735,7 +88393,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 469.9 255.27 0)
 			(hide yes)
 			(show_name no)
@@ -88746,7 +88404,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 469.9 237.49 0)
 			(hide yes)
 			(show_name no)
@@ -88758,7 +88416,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 467.614 247.777 0)
 			(hide yes)
 			(show_name no)
@@ -88770,7 +88428,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 469.9 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -88781,7 +88439,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 469.9 247.65 0)
 			(hide yes)
 			(show_name no)
@@ -88791,18 +88449,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "6ca6402c-cf24-4444-a7a4-1784ef13386c")
-		)
-		(pin "2"
-			(uuid "da95d355-9e98-4838-a574-477136edb168")
-		)
-		(pin "4"
-			(uuid "991cf0bb-ade9-4f70-9b52-50e227c2a3ca")
 		)
 		(pin "1"
 			(uuid "4e7d154a-7cf1-4965-9f26-bfc3925cccdd")
+		)
+		(pin "2"
+			(uuid "6ca6402c-cf24-4444-a7a4-1784ef13386c")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -92444,7 +92096,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 289.56 299.72 0)
 		(unit 1)
 		(body_style 1)
@@ -92464,7 +92116,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 289.56 292.1 0)
 			(hide yes)
 			(show_name no)
@@ -92475,7 +92127,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 289.56 309.88 0)
 			(hide yes)
 			(show_name no)
@@ -92487,7 +92139,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 287.27 299.59 0)
 			(hide yes)
 			(show_name no)
@@ -92499,7 +92151,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 289.56 299.72 0)
 			(hide yes)
 			(show_name no)
@@ -92510,7 +92162,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 289.56 299.72 0)
 			(hide yes)
 			(show_name no)
@@ -92520,18 +92172,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "e8ed49d8-41f1-45dd-9679-18af915dc513")
-		)
-		(pin "2"
-			(uuid "8b65ae2f-a7d0-4164-ac78-f0565d047522")
-		)
-		(pin "4"
-			(uuid "66f3b8d3-ef85-42cf-bf5b-41ba9cf59b13")
 		)
 		(pin "1"
-			(uuid "639c4da8-23da-4319-b3e6-303db516aafb")
+			(uuid "8b65ae2f-a7d0-4164-ac78-f0565d047522")
+		)
+		(pin "2"
+			(uuid "66f3b8d3-ef85-42cf-bf5b-41ba9cf59b13")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -94566,7 +94212,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 289.56 285.75 0)
 		(unit 1)
 		(body_style 1)
@@ -94586,7 +94232,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 289.56 278.13 0)
 			(hide yes)
 			(show_name no)
@@ -94597,7 +94243,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 289.56 295.91 0)
 			(hide yes)
 			(show_name no)
@@ -94609,7 +94255,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 287.27 285.62 0)
 			(hide yes)
 			(show_name no)
@@ -94621,7 +94267,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 289.56 285.75 0)
 			(hide yes)
 			(show_name no)
@@ -94632,7 +94278,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 289.56 285.75 0)
 			(hide yes)
 			(show_name no)
@@ -94642,18 +94288,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "d32f1276-77f9-4f5e-9ff6-852fe34a9e24")
-		)
-		(pin "2"
-			(uuid "4f958399-2203-4598-8121-fc726556d72c")
-		)
-		(pin "4"
-			(uuid "13d81f6e-95a4-4da0-8226-c0e79e15ce6d")
 		)
 		(pin "1"
-			(uuid "16b7def4-58c6-428d-ae46-27cab90c52c2")
+			(uuid "4f958399-2203-4598-8121-fc726556d72c")
+		)
+		(pin "2"
+			(uuid "13d81f6e-95a4-4da0-8226-c0e79e15ce6d")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -94820,7 +94460,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 289.56 271.78 0)
 		(unit 1)
 		(body_style 1)
@@ -94840,7 +94480,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 289.56 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -94851,7 +94491,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 289.56 281.94 0)
 			(hide yes)
 			(show_name no)
@@ -94863,7 +94503,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 287.27 271.65 0)
 			(hide yes)
 			(show_name no)
@@ -94875,7 +94515,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 289.56 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -94886,7 +94526,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 289.56 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -94896,18 +94536,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "e8aecdec-f93f-450d-ad23-ce8b75d4d856")
-		)
-		(pin "2"
-			(uuid "ab03980f-8528-4c01-af95-6de8401b2908")
-		)
-		(pin "4"
-			(uuid "17abe0a2-61f6-4b2b-a2af-13459e55affb")
 		)
 		(pin "1"
-			(uuid "d5177a59-aa03-433a-aec4-a8bf0bddd231")
+			(uuid "ab03980f-8528-4c01-af95-6de8401b2908")
+		)
+		(pin "2"
+			(uuid "17abe0a2-61f6-4b2b-a2af-13459e55affb")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -98073,7 +97707,7 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 255.27 271.78 0)
 		(unit 1)
 		(body_style 1)
@@ -98093,7 +97727,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 255.27 264.16 0)
 			(hide yes)
 			(show_name no)
@@ -98104,7 +97738,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 255.27 281.94 0)
 			(hide yes)
 			(show_name no)
@@ -98116,7 +97750,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 252.98 271.65 0)
 			(hide yes)
 			(show_name no)
@@ -98128,7 +97762,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 255.27 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -98139,7 +97773,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 255.27 271.78 0)
 			(hide yes)
 			(show_name no)
@@ -98149,18 +97783,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "b01b87cc-f073-4540-b70f-d46e79f9eab5")
-		)
-		(pin "2"
-			(uuid "8f0b2a2c-9075-49a1-bc3c-efbe4c42e822")
-		)
-		(pin "4"
-			(uuid "a357f365-3aba-4262-b259-738dd8b745f6")
 		)
 		(pin "1"
-			(uuid "d3937146-752a-48fb-ae23-e082d8d35a4c")
+			(uuid "8f0b2a2c-9075-49a1-bc3c-efbe4c42e822")
+		)
+		(pin "2"
+			(uuid "a357f365-3aba-4262-b259-738dd8b745f6")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
@@ -100807,8 +100435,9 @@
 		)
 	)
 	(symbol
-		(lib_id "JLCPCB-Connectors_Buttons:Tactile Button, 160gf")
+		(lib_id "JLC_Convertered:TS-1088-AR02016")
 		(at 523.24 241.3 0)
+		(mirror y)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -100827,7 +100456,7 @@
 				)
 			)
 		)
-		(property "Value" "Tactile Button, 160gf"
+		(property "Value" "TS-1088, 160gf"
 			(at 523.24 233.68 0)
 			(hide yes)
 			(show_name no)
@@ -100838,7 +100467,7 @@
 				)
 			)
 		)
-		(property "Footprint" "JLCPCB:SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2"
+		(property "Footprint" "Project-specific:SW_SPST_TS-1088-AR02016"
 			(at 523.24 251.46 0)
 			(hide yes)
 			(show_name no)
@@ -100850,7 +100479,7 @@
 				)
 			)
 		)
-		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XKB-Connection-TS-1187A-B-A-B_C318884.pdf"
+		(property "Datasheet" "https://www.lcsc.com/datasheet/lcsc_datasheet_2504101957_XUNPU-TS-1088-AR02016_C720477.pdf"
 			(at 520.954 241.173 0)
 			(hide yes)
 			(show_name no)
@@ -100862,7 +100491,7 @@
 				(justify left)
 			)
 		)
-		(property "Description" "None Without 50mA 5.1mm 100000 Times 160gf 12V 5.1mm 1.5mm Round Button Standing paste SPST SMD Tactile Switches ROHS"
+		(property "Description" "SPST SMD tactile switch 3.9x3.0x2.0 mm, 160gf, 50mA 12V, 2 pads"
 			(at 523.24 241.3 0)
 			(hide yes)
 			(show_name no)
@@ -100873,7 +100502,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C318884"
+		(property "LCSC" "C720477"
 			(at 523.24 241.3 0)
 			(hide yes)
 			(show_name no)
@@ -100883,18 +100512,12 @@
 					(size 1.27 1.27)
 				)
 			)
-		)
-		(pin "3"
-			(uuid "6c7636c1-a449-4020-83dd-428542cd9a1c")
-		)
-		(pin "2"
-			(uuid "6f1efba4-aa7c-4086-88cc-68436751d3f6")
-		)
-		(pin "4"
-			(uuid "2431fec9-e8ce-4634-92e2-660d361acdeb")
 		)
 		(pin "1"
 			(uuid "e196377a-9e81-4a2a-af5a-20ff9aaa098f")
+		)
+		(pin "2"
+			(uuid "6c7636c1-a449-4020-83dd-428542cd9a1c")
 		)
 		(instances
 			(project "ESP32S3_Audio_Cam_POE"
