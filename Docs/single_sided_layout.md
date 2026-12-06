@@ -16,7 +16,7 @@ is right.
 | Below the display | VOL+ PB13 (89.5, 80.55) and VOL- PB14 (106.3, 80.55), with R118/R119 beside them; J20 speaker plug (117.3, 80.2), opening downwards; H1 (97.4, 84.2) |
 | Right edge | J1 USB-C (146.4, 73.8) with U3; CN1 audio jack (144.3, 86.0); U15 amplifier and J10 speaker; CARD1 microSD (142.8, 100.2); ANT1 (148.8, 116.8); D9 status LED; RST2 and BOOT1 |
 | Middle | U7 ESP32-S3 (121.3, 103.5) with U13 flash and Y1; FPC1 camera connector (91.0, 98.2); U5/U6 camera LDOs; U12 temperature sensor |
-| Left middle | the camera lane and heatsink pad (54-72 x 90-106); buttons SETUP PB10, MODE PB1, UP PB12 (y 109.8, under the cover), QUIET PB11, TALK PB2, OFFICE PB7 (y 122.0); functions as of 6 Dec 2026, set in `Panel.h`; U22 TCA9555 between them |
+| Left middle | the camera lane and heatsink pad (54-72 x 90-106); buttons QUIET PB10 (office case), MODE PB1, UP PB12 (y 109.8), TALK PB11, SETUP PB2, OFFICE PB7 (y 122.0); functions as of 6 Dec 2026, set in `Panel.h`; SETUP, MODE, UP and DOWN are under the cover; U22 TCA9555 between them |
 | Bottom left | power: U18 AXP2101 (73.8, 140.9), U1 buck, PB3 POWER, J14-J16; H3 (62.6, 116.2) |
 | Bottom middle | DOWN PB5 (79.6, 134.2); the red LOCKDOWN button is PB4 (117.5, 116.3); J21 LD2410C and J22 LD2450 radar connectors; U9 W5500 (112.0, 128.5) and X1; H4 (112.0, 144.0) |
 | Bottom right | PoE line side: T1, J9 RJ45 (129.2, 142.6) facing down, U14 PoE module on the back (128.9, 129.1), bridges D5-D7 |
@@ -41,6 +41,16 @@ Changes of 6 Dec 2026 after the routing:
   `_DISABLED_` nets, because no clear place was found: TP35-TP38, TP40, TP41, TP49, TP65, TP78, TP80, TP83,
   TP134-TP136; and TP60, TP61 (transformer centre taps), which cannot keep 2.5 mm from the line side. `tools/pcb_place_testpoints.py` does the placing.
 - **Silk:** the button labels name the functions of `Panel.h`; the version reads v0.1.
+- **RJ45 notch:** the board outline now has the notch the sunk jack J9 needs (14.3 mm wide, from the bottom edge up
+  to y 142.5). J9 moved 0.5 mm down so its two peg holes clear U14's pads on the back. The shield link (FGND1) runs
+  round the notch on the back at y 142.05, and the inner VBUS run crosses above it at y 141.8. The two J9 edge
+  clearance errors are gone.
+- **Track tidy** (`tools/pcb_tidy_tracks.py`): stacked duplicate segments removed, segments that were not
+  horizontal, vertical or 45 degrees turned into a 45 plus a straight where there was room, and track ends that
+  stopped inside a pad linked to the pad's middle. RF, USB, the Ethernet line side, the camera bus, the crystal
+  and the flash lines were left alone. About 40 odd-angle segments remain, on those nets or where there is no room.
+- **Schematic:** R22 (ETH.CS) and R110 (LED data) are drawn at the ESP32 like the other series resistors it
+  drives; the W5500 side of R22 is now net ETH.CS.W5500 (the board net was renamed to match).
 - **3D:** the microphones U16/U17 have a model (a plain 2 x 4 x 1 mm can; the height is assumed). C105, C12 and
   C71 are marked do-not-populate, so the 3D viewer hides them unless "show not populated" is on.
 

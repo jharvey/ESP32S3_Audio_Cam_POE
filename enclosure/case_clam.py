@@ -111,7 +111,7 @@ RADAR_AT = (50.0, 122.0)                   # its middle (KiCad x, y): left of th
 RADAR_GAP = 6.0                            # room between the module's front and the inside of the face: about half a wavelength at 24 GHz (6.2 mm)
 RADAR_THIN = 1.2  # the face is thinned to this in front of the sensor, from the inside. 24 GHz passes a thin wall best:
                   # 2.0 mm of ASA is close to a quarter wave in the plastic (about 1.8 mm), which reflects most
-# office version: a small round QUIET cap over PB11 (U22 P03), at the left end of the TALK / OFFICE row.
+# office version: a small round QUIET cap over PB10 (U22 P05), above TALK.
 QUIET_D, QUIET_FL, QUIET_PROUD = 5.5, 7.1, 0.8   # cap, its flange behind the face, how far it stands out
 # Volume, all versions (since 6 Dec 2026): VOL+ over PB13 and VOL- over PB14, below the display. They take the same cap as
 # TALK and OFFICE (print four of clam_button), so the switches were moved 2.05 mm down on the board to clear the display.
@@ -129,11 +129,12 @@ CAM_D = 10.0     # camera lens opening (10 mm: TALK's cap is 14 mm from the lens
 
 def Y(y): return -y  # KiCad y -> model y
 def part(r): return B["parts"].get(r)
-# Buttons: each cap is centred over its switch (board_features.json). Layout of 6 Dec 2026, one row centred under the
-# display: TALK = PB2 and OFFICE = PB7 side by side (16.4 mm apart), LOCKDOWN = PB4 to their right under its lid, and in
-# the office case QUIET = PB11 left of TALK. VOL+ = PB13, VOL- = PB14. Under the cover, with no cap and no hole (they need
-# the cover off): SETUP = PB10, MODE = PB1, UP = PB12, DOWN = PB5. The firmware's map is firmware/src/board/Panel.h.
-TALK_AT = (part("PB2")["x"], part("PB2")["y"])
+# Buttons: each cap is centred over its switch (board_features.json). Layout of 6 Dec 2026, one row under the display:
+# TALK = PB11 at the left, OFFICE = PB7 33 mm right of it (so the wrong one is not pressed by mistake), LOCKDOWN = PB4 at
+# the right under its lid, and in the office case QUIET = PB10 above TALK. VOL+ = PB13, VOL- = PB14. Under the cover, with
+# no cap and no hole (they need the cover off): SETUP = PB2, MODE = PB1, UP = PB12, DOWN = PB5. The firmware's map is
+# firmware/src/board/Panel.h.
+TALK_AT = (part("PB11")["x"], part("PB11")["y"])   # the left end of the row: 33 mm from OFFICE
 OFFICE_AT = (part("PB7")["x"], part("PB7")["y"])
 RED_AT = (part("PB4")["x"], part("PB4")["y"])   # right of the row, between OFFICE and the status light
 SD_OPEN = False   # microSD is reached only with the cover off
@@ -202,9 +203,12 @@ for x, y, dx, dy in ((45, 20, 2, 0), (80, 20, 2, 0), (20, yb, 0, 2), (80, yb, 0,
     back = back.cut(slot(x, y, WALL_SCREW_D, dx, dy))
 for y in (H / 2 - BOX_PITCH / 2, H / 2 + BOX_PITCH / 2):
     back = back.cut(slot(W / 2, y, 4.0, 0, 1.5))
-# the cable comes through a hole in the bay, right behind the plug, and goes straight into the wall
+# The cable comes through a wide opening in the bay: from behind the plug far over to the left (to CABLE_X0), so it can
+# come out of the wall on the left, behind the speaker side, and swing into the jack at an angle with a service
+# loop. Coming straight up behind the plug made it hard to plug in and pull out.
+CABLE_X0 = 26.0   # left end of the opening (KiCad x): 3.5 mm right of the lower left wall-screw slot
 if BAY >= 30 and VARIANT != "mobile":       # (a mobile unit has no wall behind it: its back is closed)
-    back = back.cut(slab(j9[0] - 1, H + 6, j9[2] + 1, H + 32, Z_BACK - 1, Z_FLOOR + 1).edges("|Z").fillet(4.0))   # under the plug
+    back = back.cut(slab(min(CABLE_X0, j9[0] - 1), H + 6, j9[2] + 1, H + 32, Z_BACK - 1, Z_FLOOR + 1).edges("|Z").fillet(4.0))
 if VARIANT == "mobile":                     # gap in the lip where the coupler sits in the cover's bottom wall
     back = back.cut(slab(KEY_X - KEY_W / 2 - 1.5, YB_IN - FIT - LIP_T - 0.1, KEY_X + KEY_W / 2 + 1.5, YB_IN, Z_FLOOR, Z_FLOOR + LIP_H + 1))
 
@@ -243,7 +247,7 @@ cover = cover.cut(slab(d[0], d[1], d[2], d[3], Z_FACE - 1, Z_TOP + 1))
 # a box from the face down to the display, so you see the digits and not the inside of the case
 DISP_TOP = 4.16  # height of the display above the board (its 3D model; the parts list says 3.85)
 cover = cover.union(slab(d[0] - 1.2, d[1] - 1.2, d[2] + 1.2, d[3] + 1.2, DISP_TOP + 0.3, Z_FACE).cut(slab(d[0], d[1], d[2], d[3], DISP_TOP, Z_FACE + 1)))
-# TALK (PB2) and OFFICE (PB7): a guide under the face, bored for the caps
+# TALK (PB11) and OFFICE (PB7): a guide under the face, bored for the caps
 VOL_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB14", "PB13")]   # VOL-, VOL+
 btn = [TALK_AT, OFFICE_AT] + VOL_AT
 FW, FH = BTN_W + 2 * BTN_FLANGE, BTN_H + 2 * BTN_FLANGE
@@ -251,8 +255,8 @@ for bx, by in btn: cover = cover.union(rrect(FW + 2.8, FH + 2.8, BTN_R + 2.2, Z_
 for bx, by in btn:
     cover = cover.cut(rrect(FW + 0.4, FH + 0.4, BTN_R + 1.0, Z_FACE - GUIDE_H - 1, Z_FACE - 0.01, bx, by + CAP_DY))
     cover = cover.cut(rrect(BTN_W + 0.4, BTN_H + 0.4, BTN_R + 0.2, Z_FACE - 1, Z_TOP + 1, bx, by + CAP_DY))
-# office version: the QUIET button, a small round cap over PB11
-QUIET_AT = (part("PB11")["x"], part("PB11")["y"])   # left end of the TALK / OFFICE row
+# office version: the QUIET button, a small round cap over PB10
+QUIET_AT = (part("PB10")["x"], part("PB10")["y"])   # above TALK
 if VARIANT == "office":
     qbx, qby = QUIET_AT
     cover = cover.union(cyl(qbx, qby, QUIET_FL + 3.0, Z_FACE - GUIDE_H, Z_FACE))
@@ -518,21 +522,62 @@ board = board.union(slab(u14[0], u14[1], u14[2], u14[3], -PCB_T - POE_H, -PCB_T)
 if BATTERY:
     bt = box_of("BT1"); board = board.union(slab(bt[0], bt[1], bt[2], bt[3], -PCB_T - BT_H, -PCB_T))
 dd = box_of("DISP1"); board = board.union(slab(dd[0], dd[1], dd[2], dd[3], 0, DISP_TOP))
-UNDER_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB1", "PB5", "PB10", "PB11", "PB12", "RST2") if part(r_)]   # switches with no cap: they must stay clear of the cover
+UNDER_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB1", "PB2", "PB5", "PB10", "PB12", "RST2") if part(r_)]   # switches with no cap: they must stay clear of the cover
 for bx, by in btn + [RED_AT] + VOL_AT + UNDER_AT: board = board.union(slab(bx - 2.0, by - 2.0, bx + 2.0, by + 2.0, 0, SW_TOP))
 if part("J20"): board = board.union(slab(*box_of("J20")[:2], *box_of("J20")[2:], 0, 3.6))   # speaker plug J20 (Molex PicoBlade, 3.4 mm tall)
 if part("J3"): board = board.union(slab(*box_of("J3")[:2], *box_of("J3")[2:], 0, 6.1))   # 2-pin header: HEIGHT ASSUMED (2.5 mm body + pins), check the part fitted
 if BAY >= 30:  # the RJ45 plug with its boot
     board = board.union(slab(j9[0] + 4, j9[3] - 1, j9[2] - 4, j9[3] + 24, *((-PCB_T - 8.4, -PCB_T - 0.4) if J9_BACK else (0.5, 8.4))))
 
+# ---- a clear window over the display (so the LED digits cannot be poked) -----------------------------------
+# Laser cut from the same 2 mm clear acrylic as the lid (out_clam/display_window.dxf). It drops into a pocket in the
+# face from the front, flush with the face, and rests on the box that goes down to the display; a drop of glue in
+# two corners holds it. A push from the front goes into that box, not into the display.
+WIN_M, WIN_PLAY = 1.0, 0.15
+cover = cover.cut(slab(d[0] - WIN_M, d[1] - WIN_M, d[2] + WIN_M, d[3] + WIN_M, Z_FACE - 0.01, Z_TOP + 1))
+window2d = slab(d[0] - WIN_M + WIN_PLAY, d[1] - WIN_M + WIN_PLAY, d[2] + WIN_M - WIN_PLAY, d[3] + WIN_M - WIN_PLAY, 0, FACE)
+window = window2d.translate((0, 0, Z_FACE))
+# ---- inner plate: a thin sheet over the board, under the cover ----------------------------------------------
+# With the cover off you see this plate and not the electronics. It has holes for the four setup switches (named
+# on the plate), for the stems of the button caps and for everything that stands higher than the plate (display,
+# jacks, the microphone tubes, the camera). It stands on three collars round the heads of the board's screws,
+# which also keep it in place; the cover's button guides stop 0.5 mm above it. Lift it off to reach the board.
+PL_T = 1.0
+PL_TOP = BODY_Z0 - 0.6          # under the button caps, also when they are pressed
+PL_BOT = PL_TOP - PL_T
+plate = slab(0.4, 0.4, W - 0.4, H - 0.4, PL_BOT, PL_TOP)
+tall_f = os.path.join(here, "board_tall.json")   # from board_tall.py (the board's STEP export)
+TALL = json.load(open(tall_f))["boxes"] if os.path.exists(tall_f) else []
+if not TALL: print("NO board_tall.json: the inner plate has no cut-outs for tall parts")
+for x0_, y0_, x1_, y1_, h_ in TALL:
+    if h_ > PL_BOT - 0.4: plate = plate.cut(slab(x0_ - 0.7, y0_ - 0.7, x1_ + 0.7, y1_ + 0.7, PL_BOT - 1, PL_TOP + 1))
+for r_ in ("J3", "J20", "DISP1", "J9", "CN1", "J1"):
+    if part(r_): plate = plate.cut(slab(*box_of(r_, 0.5)[:2], *box_of(r_, 0.5)[2:], PL_BOT - 1, PL_TOP + 1))
+for bx, by in btn + [RED_AT] + ([QUIET_AT] if VARIANT == "office" else []):   # the caps' stems and legs
+    plate = plate.cut(rrect(10.6, 5.6, 1.5, PL_BOT - 1, PL_TOP + 1, bx, by))
+for r_ in ("U16", "U17"): plate = plate.cut(cyl(part(r_)["x"], part(r_)["y"], 6.8, PL_BOT - 1, PL_TOP + 1))   # microphone tubes
+if part("D9"): plate = plate.cut(cyl(part("D9")["x"], part("D9")["y"], 4.0, PL_BOT - 1, PL_TOP + 1))            # status light
+if k:   # the camera on its pad, and its flex cable to FPC1
+    fx_ = box_of("FPC1", 0.6)[2] if part("FPC1") else k[2]
+    plate = plate.cut(slab(k[0] - 1.0, k[1] - 1.0, max(k[2] + 1.0, fx_), k[3] + 1.0, PL_BOT - 1, PL_TOP + 1))
+SETUP_KEYS = (("SETUP", "PB2", 5.0), ("MODE", "PB1", 5.0), ("UP", "PB12", 5.0), ("DOWN", "PB5", 5.0))   # name, switch, label below (+) or above (-) the hole
+for txt_, r_, ldy_ in SETUP_KEYS:
+    if not part(r_): continue
+    sx_, sy_ = part(r_)["x"], part(r_)["y"]
+    plate = plate.cut(cyl(sx_, sy_, 6.5, PL_BOT - 1, PL_TOP + 1))
+    plate = plate.cut(cq.Workplane("XY").text(txt_, 2.6, 0.9, halign="center", valign="center", kind="bold").translate((sx_, Y(sy_ + ldy_), PL_TOP - 0.4)))
+for hx, hy in B["holes"]:       # collars round the screw heads: the plate's feet
+    if BATTERY and under_back_part(hx, hy): continue
+    plate = plate.union(cyl(hx, hy, 7.6, 0.05, PL_BOT)).cut(cyl(hx, hy, 6.4, -1, PL_TOP + 1))
 out = os.path.join(here, "out_clam" if VARIANT == "room" else "out_clam_" + VARIANT); os.makedirs(out, exist_ok=True)
 for name, s in (("clam_back", back), ("clam_cover", cover), ("clam_button", cap), ("clam_buttons", caps), ("board_standin", board), ("use_card", use_card), ("paint", paint),
                 ("clam_red_button", red), ("red_at", red_at), ("lid", lid), ("lid_open", lid_open), ("lid_90", lid_90), ("lid_pre", lid_pre),
                 ("lid_clip_left", clip_parts[0]), ("lid_clip_right", clip_parts[1]), ("clips_at", clips), ("clips_pre", clips.translate((0, 0, 9.0))),
-                ("speaker_standin", speaker2), ("radar_standin", radar), ("clam_quiet_button", quiet), ("keystone_standin", keystone), ("shutter_paddle", paddle), ("pad_closed", pad_closed), ("pad_open", pad_open), ("pad_flag", pad_flag), ("servo_standin", servo)):
+                ("speaker_standin", speaker2), ("radar_standin", radar), ("clam_quiet_button", quiet), ("keystone_standin", keystone), ("inner_plate", plate), ("display_window", window), ("shutter_paddle", paddle), ("pad_closed", pad_closed), ("pad_open", pad_open), ("pad_flag", pad_flag), ("servo_standin", servo)):
     if s is None: continue
     if name not in ("clam_buttons", "use_card", "paint", "red_at", "lid_open", "lid_90", "lid_pre", "clips_at", "clips_pre", "pad_closed", "pad_open", "pad_flag"): cq.exporters.export(s, os.path.join(out, name + ".step"))
     cq.exporters.export(s, os.path.join(out, name + ".stl"), tolerance=0.05)
+cq.exporters.export(window2d.faces("<Z"), os.path.join(out, "display_window.dxf"))   # the display window, same sheet as the lid
 cq.exporters.export(lid2d.faces("<Z"), os.path.join(out, "lid.dxf"))   # the lid's outline, for the laser cutter (mm)
 cover_nb = cover
 for b_ in bumps: cover_nb = cover_nb.cut(b_)   # the cover without the bumps, to check that nothing else is in a part's way
@@ -542,6 +587,7 @@ for name, a, b in (("cover/board", cover, board), ("cover/back", cover, back), (
                    ("red/cover", red_at, cover), ("red/board", red_at, board), ("vol/cover", vol_at, cover), ("vol/board", vol_at, board), ("vol/vol", vol.translate((VOL_AT[0][0], Y(VOL_AT[0][1]), 0)), vol.translate((VOL_AT[1][0], Y(VOL_AT[1][1]), 0))), ("quiet/lid", quiet_at, lid), ("quiet/lid open", quiet_at, lid_open), ("quiet/clips", quiet_at, clips),
                    ("coupler/cover", keystone, cover), ("coupler/back", keystone, back), ("coupler/board", keystone, board), ("coupler/radar", keystone, radar), ("coupler/speaker", keystone, speaker2), ("lid/cover", lid, cover), ("lid open/cover", lid_open, cover), ("lid/red", lid, red_at), ("clips/cover", clips, cover), ("clips/lid", clips, lid), ("clips/lid open", clips, lid_open),
                    ("speaker/cover", speaker2, cover), ("speaker/back", speaker2, back), ("speaker/board", speaker2, board), ("speaker way in/cover", speaker_path, cover_nb), ("radar/cover", radar, cover), ("radar/back", radar, back), ("radar/board", radar, board), ("radar way in/cover", radar_path, cover_nb), ("servo/cover", servo, cover), ("servo/back", servo, back), ("servo/board", servo, board),
+                   ("cover/servo", cover, servo), ("caps/servo", caps, servo), ("plate/cover", plate, cover), ("plate/board", plate, board), ("plate/caps", plate, caps), ("plate/red", plate, red_at), ("window/cover", window, cover), ("window/board", window, board),
                    ("paddle closed/cover", pad_closed, cover), ("paddle open/cover", pad_open, cover), ("paddle flag/cover", pad_flag, cover),
                    ("paddle closed/board", pad_closed, board), ("paddle open/board", pad_open, board), ("paddle/servo", pad_closed, servo),
                    ("paddle closed/caps", pad_closed, caps), ("paddle open/caps", pad_open, caps), ("paddle flag/caps", pad_flag, caps)):
@@ -551,14 +597,14 @@ for name, a, b in (("cover/board", cover, board), ("cover/back", cover, back), (
     if v > 0.005:
         bb_ = i_.val().BoundingBox(); where = "  at KiCad x %.1f..%.1f, y %.1f..%.1f, z %.1f..%.1f" % (bb_.xmin, bb_.xmax, -bb_.ymax, -bb_.ymin, bb_.zmin, bb_.zmax)
     print("overlap %-22s %.2f mm3%s" % (name, v, where))
-# SETUP is PB10: it must be out of reach with the cover on (no hole above it) and free to press with the cover off.
-if part("PB10"):
-    sx_, sy_ = part("PB10")["x"], part("PB10")["y"]
+# SETUP is PB2: it must be out of reach with the cover on (no hole above it) and free to press with the cover off.
+if part("PB2"):
+    sx_, sy_ = part("PB2")["x"], part("PB2")["y"]
     col_ = slab(sx_ - 2.0, sy_ - 2.0, sx_ + 2.0, sy_ + 2.0, SW_TOP + 0.01, Z_TOP + 1).intersect(cover)
     skin_ = slab(sx_ - 2.0, sy_ - 2.0, sx_ + 2.0, sy_ + 2.0, Z_FACE + 0.3, Z_TOP - 0.3).intersect(cover)
     shut_ = skin_.vals() and abs(skin_.val().Volume() - 16.0 * (FACE - 0.6)) < 0.05
     gap_ = col_.val().BoundingBox().zmin - SW_TOP if col_.vals() else -1
-    print("SETUP (PB10) at KiCad %.1f, %.1f: %s, %.1f mm of air over the switch" % (sx_ + 50, sy_ + 50, "cover closed above it" if shut_ else "WARNING: HOLE IN THE COVER ABOVE IT", gap_))
+    print("SETUP (PB2) at KiCad %.1f, %.1f: %s, %.1f mm of air over the switch" % (sx_ + 50, sy_ + 50, "cover closed above it" if shut_ else "WARNING: HOLE IN THE COVER ABOVE IT", gap_))
 
 # ---- preview pictures ------------------------------------------------------------------------------------
 import vtk
@@ -594,7 +640,7 @@ def card_face():  # the card's printed front (make_card.py draws it) laid on the
 def black_paint():  # flat black, whatever the light
     a = actor("paint", black); a.GetProperty().LightingOff(); return a
 BOARD_COLOR = (0.08, 0.08, 0.09)   # black solder mask; green is (0.20, 0.50, 0.25)
-front = lambda: [clear("lid"), actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("clam_cover", beige), actor("clam_buttons", dark), actor("red_at", red_c), actor("use_card", white), card_face(), black_paint()]
+front = lambda: [clear("lid"), clear("display_window"), actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("clam_cover", beige), actor("clam_buttons", dark), actor("red_at", red_c), actor("use_card", white), card_face(), black_paint()]
 shot("preview_front.png", front(), (60, -120, 240))
 shot("preview_face.png", front(), (0, -30, 300))
 shot("preview_step2.png", [actor("clam_back", grey), actor("board_standin", green)], (90, -200, 200), (0, 0, 1))
@@ -634,3 +680,5 @@ shot("preview_glass_front.png", seen(), (60, -120, 240))
 shot("preview_glass_left.png", seen("pad_flag"), (-230, -40, 150), (0, 0, 1))
 shot("preview_glass_right.png", seen(), (230, -60, 150), (0, 0, 1))
 shot("preview_bottom.png", [actor("clam_back", grey), actor("clam_cover", blue)], (40, -260, 60), (0, 0, 1))
+# the inner plate, as you see it with the cover off
+shot("preview_plate.png", [actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("inner_plate", white), actor("clam_buttons", dark), actor("red_at", red_c)], (40, -90, 260))

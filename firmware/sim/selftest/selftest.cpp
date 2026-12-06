@@ -953,11 +953,11 @@ static void testPanelDriver() {
                   chip.frames[2] == std::vector<uint8_t>{0x8C};
     CHECK(ok && frames, "display \"21.4\": data command, 3 digits with the dot, display on (chip ACKed every byte)");
 
-    // Buttons are on U22 (TCA9555 0x21), one input each, pressed = 0. Pin map of 6 Dec 2026 (one row on the front; SETUP is PB10).
+    // Buttons are on U22 (TCA9555 0x21), one input each, pressed = 0. Pin map of 6 Dec 2026 (one row on the front; SETUP is PB2).
     struct Case { int bit; Button b; const char* name; };
-    const Case cases[] = {{2, kBtnMode, "PB1 MODE"}, {8, kBtnTalk, "PB2 TALK"}, {14, kBtnRed, "PB4 RED"}, {9, kBtnDown, "PB5 DOWN"},
+    const Case cases[] = {{2, kBtnMode, "PB1 MODE"}, {8, kBtnSetup, "PB2 SETUP"}, {14, kBtnRed, "PB4 RED"}, {9, kBtnDown, "PB5 DOWN"},
                           {4, kBtnSetup, "PB6 SETUP"}, {13, kBtnOffice, "PB7 OFFICE"}, {6, kBtnTalk, "PB8 TALK"}, {7, kBtnTalk, "PB9 TALK"},
-                          {5, kBtnSetup, "PB10 SETUP"}, {3, kBtnQuiet, "PB11 QUIET"}, {12, kBtnUp, "PB12 UP"}};
+                          {5, kBtnQuiet, "PB10 QUIET"}, {3, kBtnTalk, "PB11 TALK"}, {12, kBtnUp, "PB12 UP"}};
     for (const Case& c : cases)
         CHECK(board::buttonsFromInputs(uint16_t(~(1u << c.bit))) == (1u << c.b), "U22 P%d%d low -> %s", c.bit / 8, c.bit % 8, c.name);
     CHECK(board::buttonsFromInputs(0xFFFF) == 0, "nothing pressed -> no buttons");

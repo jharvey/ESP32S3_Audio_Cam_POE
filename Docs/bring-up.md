@@ -77,7 +77,7 @@ download mode: if flashing over USB fails with the camera powered, power-cycle t
 
 - All eleven buttons are on U22 (second TCA9555, I2C 0x21): each switches its own input to ground (internal
   pull-ups). `selftest` must list U22 at 0x21. Press each button and check the console shows it (PB1 MODE,
-  PB2 TALK, PB4 LOCKDOWN, PB5 DOWN, PB7 OFFICE, PB10 SETUP, PB11 QUIET, PB12 UP, PB13 VOL+, PB14 VOL-; the
+  PB2 SETUP, PB4 LOCKDOWN, PB5 DOWN, PB7 OFFICE, PB10 QUIET, PB11 TALK, PB12 UP, PB13 VOL+, PB14 VOL-; the
   map is in `firmware/src/board/Panel.h`).
 - Press two buttons together (e.g. MODE + UP): both must show; the TM1637 key scan could only see one.
 - Short each output's load connector (J11-J13, J17-J19) to ground through a 1 Ω resistor with the output on:

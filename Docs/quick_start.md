@@ -22,7 +22,7 @@ are in the [installation guide](install_guide.md).
 3. **Watch it start.** It shows the room number, `214`, within a few seconds. (From firmware R2 it first tests
    its lights for about 4 seconds: every display segment in turn, `8.8.8.`, then `L1`-`L6` for the lamps and the
    RGB light. A segment or light that stays dark is broken.) If it shows `---`, no room number is
-   set (step 1, or set it on the unit: take the cover off and hold the switch marked SETUP, at the left edge of the board, for 3 s).
+   set (step 1, or set it on the unit: take the cover off and hold SETUP, one of the four named holes in the plate under the cover, for 3 s).
 4. **Tune the echo canceller.** Keep the room quiet and hold **UP** for 5 seconds. The display shows `c` and a
    percentage for about 5 s, then `e` and a number: 15 or more is good in a classroom.
 5. **Test.** Hold **TALK** and speak: the office console shows the room talking and the office hears it. Ask the

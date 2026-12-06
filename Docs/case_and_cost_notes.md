@@ -22,14 +22,23 @@ Positions updated 6 Dec 2026 for the single-sided layout.
 ### Front panel
 - **Display window** over DISP1 (79.0-117.0 x 52.1-73.9), with a smoked or tinted insert.
 - **Caps through the face** (each over its own switch, the labels are also on the board's silk):
-  TALK PB2 (71.4, 122.0), OFFICE PB7 (87.8, 122.0) and LOCKDOWN PB4 (117.5, 116.3) under the clear lid: one row,
-  centred under the display (layout of 6 Dec 2026). VOL+ PB13 (89.5, 80.55) and VOL- PB14 (106.3, 80.55) below the
-  display, and in the office case QUIET PB11 (55.0, 122.0) at the left end of the row.
-- **Under the cover:** SETUP PB10 (55.0, 109.8), MODE PB1 (71.4, 109.8), UP PB12 (87.8, 109.8), DOWN PB5
+  TALK PB11 (55.0, 122.0) at the left, OFFICE PB7 (87.8, 122.0) 33 mm right of it, and LOCKDOWN PB4 (117.5, 116.3)
+  under the clear lid (layout of 6 Dec 2026; TALK and OFFICE are that far apart so the wrong one is not pressed by
+  mistake). VOL+ PB13 (89.5, 80.55) and VOL- PB14 (106.3, 80.55) below the display, and in the office case QUIET
+  PB10 (55.0, 109.8) above TALK.
+- **Under the cover:** SETUP PB2 (71.4, 122.0), MODE PB1 (71.4, 109.8), UP PB12 (87.8, 109.8), DOWN PB5
   (79.6, 134.2), POWER PB3 (53.6, 138.1) for the AXP2101, RESET RST2 and BOOT BOOT1. No version of the case has a
   cap or a hole over SETUP, so the room number can only be changed with the front cover off. The board's silk
   names each switch by its function. The lid's neck is 11 mm wide so its right clip clears the status light, the
   light has no engraved ring, and the red button's guide is cut back round the 2-pin header J3.
+- **Display window** (`display_window`, 6 Dec): a pane of 2 mm clear acrylic, laser cut from the same sheet as the
+  lid (`display_window.dxf`), dropped into a pocket in the face from the front and glued at two corners. It rests
+  on the box that goes down to the display, so a poke goes into the pane and the box, not into the LED digits.
+- **Inner plate** (`inner_plate`, 6 Dec): a 1 mm printed sheet over the board, under the cover. With the cover off
+  you see the plate and not the electronics. It has holes for the four setup switches, with SETUP, MODE, UP and
+  DOWN engraved beside them, and cut-outs for the cap stems, the display, the jacks, the camera and every part
+  taller than 2.5 mm (taken from the board's STEP export by `board_tall.py`). It stands on three collars round
+  the heads of the board's screws and lifts straight off. RESET, BOOT, POWER and the test links are under it.
 - **Room number** printed or engraved on the front, and on the inside of the camera cover (the cover self-test
   reads it).
 
@@ -62,12 +71,14 @@ Positions updated 6 Dec 2026 for the single-sided layout.
   under the plug, and the mobile coupler is left of the plug (case x 47.5).
 - **Board hole H3 at (62.6, 116.2) is behind the battery holder BT1**, so the case gives it no post (the script
   prints a warning). Move that hole clear of BT1, or the board has three posts.
+- The cable opening in the back plate is a wide rectangle (case x 26 to 90, 26 mm tall) from behind the plug far to
+  the left, so the cable can leave the wall on the left and reach the jack at an angle with a service loop.
 - Not test printed or fitted.
 
 `enclosure/case_clam.py` builds one of three versions, chosen with the environment variable `CASE_VARIANT`:
 
 - **room** (default, `out_clam/`): the classroom unit.
-- **office** (`out_clam_office/`): one more small round button, **QUIET**, over PB11 left of TALK. It needs one more printed part, `clam_quiet_button`.
+- **office** (`out_clam_office/`): one more small round button, **QUIET**, over PB10 above TALK. It needs one more printed part, `clam_quiet_button`.
 - **mobile** (`out_clam_mobile/`): the network cable plugs in from outside. A keystone RJ45 coupler (the snap-in kind for wall plates) clicks into the bottom wall, and a short flat patch lead (about 15 cm) goes from it to the board's jack inside. The back plate has no cable hole. The opening is the usual keystone size from published drawings and is NOT test fitted: print the bottom edge alone first and try the coupler.
 
 All three: the face is thinned to 1.2 mm from the inside in front of the people sensor (2.0 mm of ASA is close to the thickness that reflects 24 GHz most).
