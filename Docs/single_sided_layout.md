@@ -3,7 +3,7 @@
 Goal: every JLC-assembled part on one side, on a 4-layer board, with all v0.1b features kept, plus a room-number
 switch. Started from `kicad10-port` at 981c517.
 
-## Current state (6 Dec 2026, board v0.2)
+## Current state (6 Dec 2026, board v0.1, not yet released)
 
 Fully routed (see "Routing finished" below); 100 x 100 mm (KiCad 50, 50 to 150, 150), 4 layers. The tables further down
 ("What changed", "Layout") describe the November placement and are kept as history; where they disagree, this table
@@ -13,7 +13,7 @@ is right.
 |---|---|
 | Top edge | U16 and U17 microphones (61.0, 53.1) and (126.8, 53.5); DISP1 display (98.0, 63.0) with U11 TM1637 left of it; U19 LoRa (127.7, 65.8); ANT3 on the right edge |
 | Upper left | servo headers J5-J8 (x 57, y 62-72), J11-J13, U20 PCA9685 and U21 TCA9555, the lamp FETs Q3-Q8 and their outputs J17-J19 |
-| Below the display | VOL+ PB13 (89.5, 78.5) and VOL- PB14 (106.3, 78.5); J20 speaker plug; H1 (97.4, 84.2) |
+| Below the display | VOL+ PB13 (89.5, 80.55) and VOL- PB14 (106.3, 80.55), with R118/R119 beside them; J20 speaker plug (117.3, 80.2), opening downwards; H1 (97.4, 84.2) |
 | Right edge | J1 USB-C (146.4, 73.8) with U3; CN1 audio jack (144.3, 86.0); U15 amplifier and J10 speaker; CARD1 microSD (142.8, 100.2); ANT1 (148.8, 116.8); D9 status LED; RST2 and BOOT1 |
 | Middle | U7 ESP32-S3 (121.3, 103.5) with U13 flash and Y1; FPC1 camera connector (91.0, 98.2); U5/U6 camera LDOs; U12 temperature sensor |
 | Left middle | the camera lane and heatsink pad (54-72 x 90-106); buttons SETUP PB10, MODE PB1, UP PB12 (y 109.8, under the cover), QUIET PB11, TALK PB2, OFFICE PB7 (y 122.0); functions as of 6 Dec 2026, set in `Panel.h`; U22 TCA9555 between them |
@@ -24,6 +24,25 @@ is right.
 
 Mounting holes: H1 (97.4, 84.2), H2 (135.4, 53.8), H3 (62.6, 116.2), H4 (112.0, 144.0). **H3 is behind the battery
 holder BT1** on the back, so the case gives it no post.
+
+Changes of 6 Dec 2026 after the routing:
+- **Ground:** about 15 patches of top-side pour had ground pads on them and no via to the ground plane. Each now has
+  a via: nine on short stubs, four routed, and one inside the pad at C116 pad 2 and at R55 pad 1 (no room beside
+  them). The ground strip at the antenna end (R86, C68, C60, C63) is linked by a 0.2 mm top track from the via at
+  (144.35, 116.35) along y 116.9 through the ANT1 keep-out and down x 147.55 to C68 pad 2 (2.5 mm from C68 pad 1,
+  as the PoE isolation rule asks). Nothing is unconnected.
+- **Volume switches** PB13/PB14 are 2.05 mm lower (y 80.55) so the full-size button cap clears the display. R118 and
+  R119 moved beside them, below the LORA lines, and VOL+ got a new via at (85.9, 78.1).
+- **J20** is turned so the speaker lead leaves downwards, away from VOL-. SPK.OutPS reaches it through two vias and
+  a short back-side track.
+- **Test points:** 41 of the 57 parked test points are back on their nets, all on the back of the board: on an
+  existing via or back-side track where there was one, otherwise on a new via with a short top-side stub (most
+  under 1.5 mm; TP34, TP39, TP79 and TP133 are 4 to 5 mm). Still parked outside the outline, with
+  `_DISABLED_` nets, because no clear place was found: TP35-TP38, TP40, TP41, TP49, TP65, TP78, TP80, TP83,
+  TP134-TP136; and TP60, TP61 (transformer centre taps), which cannot keep 2.5 mm from the line side. `tools/pcb_place_testpoints.py` does the placing.
+- **Silk:** the button labels name the functions of `Panel.h`; the version reads v0.1.
+- **3D:** the microphones U16/U17 have a model (a plain 2 x 4 x 1 mm can; the height is assumed). C105, C12 and
+  C71 are marked do-not-populate, so the 3D viewer hides them unless "show not populated" is on.
 
 ## What changed
 

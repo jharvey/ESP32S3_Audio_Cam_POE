@@ -23,7 +23,7 @@ Positions updated 6 Dec 2026 for the single-sided layout.
 - **Display window** over DISP1 (79.0-117.0 x 52.1-73.9), with a smoked or tinted insert.
 - **Caps through the face** (each over its own switch, the labels are also on the board's silk):
   TALK PB2 (71.4, 122.0), OFFICE PB7 (87.8, 122.0) and LOCKDOWN PB4 (117.5, 116.3) under the clear lid: one row,
-  centred under the display (layout of 6 Dec 2026). VOL+ PB13 (89.5, 78.5) and VOL- PB14 (106.3, 78.5) below the
+  centred under the display (layout of 6 Dec 2026). VOL+ PB13 (89.5, 80.55) and VOL- PB14 (106.3, 80.55) below the
   display, and in the office case QUIET PB11 (55.0, 122.0) at the left end of the row.
 - **Under the cover:** SETUP PB10 (55.0, 109.8), MODE PB1 (71.4, 109.8), UP PB12 (87.8, 109.8), DOWN PB5
   (79.6, 134.2), POWER PB3 (53.6, 138.1) for the AXP2101, RESET RST2 and BOOT BOOT1. No version of the case has a
@@ -72,7 +72,7 @@ Positions updated 6 Dec 2026 for the single-sided layout.
 
 All three: the face is thinned to 1.2 mm from the inside in front of the people sensor (2.0 mm of ASA is close to the thickness that reflects 24 GHz most).
 
-**Volume buttons (29 Nov, moved 6 Dec), all three versions:** two small round caps below the display, `+` (PB13) left of `-` (PB14), with VOL engraved between them, well away from TALK and OFFICE. The switches are the same part as the other buttons (C720477 since 4 Dec, C318884 before) on U22: VOL+ = P01 (expander bit 1), VOL- = P00 (bit 0) since the 4 Dec remap (P15, P16 before), pressed = low, each through 1k (R118, R119). Two more printed parts, `clam_vol_plus` and `clam_vol_minus` (the sign is engraved in the cap); they are the QUIET cap's size with shorter, off-centre legs that stand above and below the switch, beside the USB tracks that run under the lower one. Not test printed.
+**Volume buttons (29 Nov, moved 6 Dec), all three versions:** below the display, VOL+ (PB13) left of VOL- (PB14), each under the same cap as TALK and OFFICE (print four of `clam_button`; the small round `clam_vol_plus` / `clam_vol_minus` caps are gone) with its name engraved below it. The switches moved 2.05 mm down on the board so the cap's guide clears the display. The switches are the same part as the other buttons (C720477 since 4 Dec, C318884 before) on U22: VOL+ = P01 (expander bit 1), VOL- = P00 (bit 0) since the 4 Dec remap (P15, P16 before), pressed = low, each through 1k (R118, R119). Two more printed parts, `clam_vol_plus` and `clam_vol_minus` (the sign is engraved in the cap); they are the QUIET cap's size with shorter, off-centre legs that stand above and below the switch, beside the USB tracks that run under the lower one. Not test printed.
 
 ### Where to print the cases (prices of 28 Nov 2026, 35 units)
 

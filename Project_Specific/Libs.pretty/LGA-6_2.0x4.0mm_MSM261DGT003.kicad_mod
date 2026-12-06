@@ -177,5 +177,16 @@
 		(layers "F.Cu" "F.Mask" "F.Paste")
 		(uuid "bca3bce1-72ea-4cfe-9df2-2ea717e44647")
 	)
+	(model "${KIPRJMOD}/Project_Specific/Libs.pretty/3D/LGA-6_2.0x4.0mm_MSM261DGT003.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
 	(embedded_fonts no)
 )

@@ -113,15 +113,8 @@ RADAR_THIN = 1.2  # the face is thinned to this in front of the sensor, from the
                   # 2.0 mm of ASA is close to a quarter wave in the plastic (about 1.8 mm), which reflects most
 # office version: a small round QUIET cap over PB11 (U22 P03), at the left end of the TALK / OFFICE row.
 QUIET_D, QUIET_FL, QUIET_PROUD = 5.5, 7.1, 0.8   # cap, its flange behind the face, how far it stands out
-# Volume, all versions: two small round caps right of the display (right of the LED driver U11), VOL+ over PB13 above
-# VOL- over PB14 (U22 P01 and P00 since 4 Dec), well away from TALK and OFFICE. "+" and "-" are engraved in the caps, VOL in the face.
-# The switches lie turned 90 degrees and 8.65 mm apart, so the caps are the QUIET size and their legs stand above and
-# below the switch (not beside it, where U11 and U3 are) and are shorter (VOL_LEG_R). The USB pair runs under the lower
-# switch, 0.5 to 1.1 mm left of its middle, so the legs are off centre (VOL_LEG_X) and stand beside it, not on it.
-# Print clam_vol_plus and clam_vol_minus.
-VOL_D, VOL_FL, VOL_PROUD = 5.5, 7.1, 0.8   # cap, its flange behind the face, how far it stands out
-VOL_LEG_R = 3.6                            # the legs reach this far from the middle (4.5 on the other caps); short, to clear the right microphone's tube
-VOL_LEG_X = (-0.2, 0.6)                    # the legs, across the switch (KiCad x from its middle): clear of the USB tracks and of the pads
+# Volume, all versions (since 6 Dec 2026): VOL+ over PB13 and VOL- over PB14, below the display. They take the same cap as
+# TALK and OFFICE (print four of clam_button), so the switches were moved 2.05 mm down on the board to clear the display.
 # mobile version: a keystone RJ45 coupler (the snap-in kind for wall plates, both ends sockets) clicks into the bottom
 # wall from inside; a short flat patch lead (about 15 cm) goes from its inner end to J9. THE OPENING IS THE USUAL
 # KEYSTONE SIZE FROM PUBLISHED DRAWINGS, NOT TEST FITTED: print the cover's bottom edge alone first and try your coupler.
@@ -251,7 +244,8 @@ cover = cover.cut(slab(d[0], d[1], d[2], d[3], Z_FACE - 1, Z_TOP + 1))
 DISP_TOP = 4.16  # height of the display above the board (its 3D model; the parts list says 3.85)
 cover = cover.union(slab(d[0] - 1.2, d[1] - 1.2, d[2] + 1.2, d[3] + 1.2, DISP_TOP + 0.3, Z_FACE).cut(slab(d[0], d[1], d[2], d[3], DISP_TOP, Z_FACE + 1)))
 # TALK (PB2) and OFFICE (PB7): a guide under the face, bored for the caps
-btn = [TALK_AT, OFFICE_AT]
+VOL_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB14", "PB13")]   # VOL-, VOL+
+btn = [TALK_AT, OFFICE_AT] + VOL_AT
 FW, FH = BTN_W + 2 * BTN_FLANGE, BTN_H + 2 * BTN_FLANGE
 for bx, by in btn: cover = cover.union(rrect(FW + 2.8, FH + 2.8, BTN_R + 2.2, Z_FACE - GUIDE_H, Z_FACE, bx, by + CAP_DY))
 for bx, by in btn:
@@ -263,10 +257,6 @@ if VARIANT == "office":
     qbx, qby = QUIET_AT
     cover = cover.union(cyl(qbx, qby, QUIET_FL + 3.0, Z_FACE - GUIDE_H, Z_FACE))
     cover = cover.cut(cyl(qbx, qby, QUIET_FL + 0.4, Z_FACE - GUIDE_H - 1, Z_FACE - 0.01)).cut(cyl(qbx, qby, QUIET_D + 0.5, Z_FACE - 1, Z_TOP + 1))
-# volume: VOL- (PB14) and VOL+ (PB13), small round caps right of the display
-VOL_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB14", "PB13")]   # from the board file (Dec 2026: PB13 at 89.5, 78.5 and PB14 at 106.25, 78.5, below the display)
-for vx, vy in VOL_AT: cover = cover.union(cyl(vx, vy, VOL_FL + 3.0, Z_FACE - GUIDE_H, Z_FACE))
-for vx, vy in VOL_AT: cover = cover.cut(cyl(vx, vy, VOL_FL + 0.4, Z_FACE - GUIDE_H - 1, Z_FACE - 0.01)).cut(cyl(vx, vy, VOL_D + 0.5, Z_FACE - 1, Z_TOP + 1))
 # mobile version: the opening for the keystone coupler in the bottom wall
 if VARIANT == "mobile":
     cover = cover.cut(slab(KEY_X - KEY_W / 2, YB_IN - 0.1, KEY_X + KEY_W / 2, YB + 0.1, KEY_ZC - KEY_H / 2, KEY_ZC + KEY_H / 2))
@@ -341,7 +331,7 @@ def small(txt, x, y): return cq.Workplane("XY").text(txt, LABEL_H, LABEL_DEPTH +
 engraved = [label("TALK", TALK_AT[0], TALK_AT[1] + BTN_H / 2 + 3.0, "center"), label("OFFICE", OFFICE_AT[0], OFFICE_AT[1] + BTN_H / 2 + 3.0, "center"),
             small("LOCKDOWN", rx, HINGE_Y - 6.5)]   # above the lid's hinge posts
 if VARIANT == "office": engraved.append(small("QUIET", QUIET_AT[0], QUIET_AT[1] + QUIET_D / 2 + 3.0))   # under its cap
-engraved += [small("VOL", (VOL_AT[0][0] + VOL_AT[1][0]) / 2, (VOL_AT[0][1] + VOL_AT[1][1]) / 2)]   # between the two caps
+engraved += [label(t_, vx, vy + BTN_H / 2 + 3.0, "center") for t_, (vx, vy) in zip(("VOL -", "VOL +"), VOL_AT)]   # under each cap
 for e_ in engraved: cover = cover.cut(e_)
 # microphones: a tube from the face down to just above each mic (gasket goes between), with a small port
 for r in ("U16", "U17"):
@@ -514,17 +504,7 @@ if VARIANT == "office":   # the QUIET cap (print one): small and round, with the
     quiet = quiet.union(cyl(0, 0, QUIET_FL, BODY_Z0, Z_FACE - 0.3)).union(cyl(0, 0, 4.0, SW_TOP, BODY_Z0)).union(legs)
     quiet_at = quiet.translate((QUIET_AT[0], Y(QUIET_AT[1]), 0))
     caps = caps.union(quiet_at)
-# the volume caps (print one of each): the QUIET shape, with shorter legs that stand above and below the switch
-vx0_, vx1_ = VOL_LEG_X
-vlegs = slab(vx0_, -VOL_LEG_R, vx1_, VOL_LEG_R, zb, min(BODY_Z0, Z_FACE - GUIDE_H - 0.1)).union(slab(vx0_, -VOL_FL / 2 + 0.1, vx1_, VOL_FL / 2 - 0.1, zb, BODY_Z0))   # bridge; wide only below the guide in the cover
-for s in (-1, 1): vlegs = vlegs.union(slab(vx0_, min(s * LEG_X0, s * VOL_LEG_R), vx1_, max(s * LEG_X0, s * VOL_LEG_R), SW_TRAVEL + STOP_EXTRA, zb))
-vol = cyl(0, 0, VOL_D, Z_FACE - 0.3, Z_TOP + VOL_PROUD).faces(">Z").edges().fillet(0.5)
-vol = vol.union(cyl(0, 0, VOL_FL, BODY_Z0, Z_FACE - 0.3)).union(cyl(0, 0, 4.0, SW_TOP, BODY_Z0)).union(vlegs)
-vols = [vol.cut(cq.Workplane("XY").text(t_, 4.2, 0.6, halign="center", valign="center", kind="bold").translate((0, 0, Z_TOP + VOL_PROUD - 0.5))) for t_ in ("-", "+")]   # minus, plus
-vol_at = None
-for v_, (vx, vy) in zip(vols, VOL_AT):
-    c = v_.translate((vx, Y(vy), 0)); vol_at = c if vol_at is None else vol_at.union(c)
-caps = caps.union(vol_at)
+vol, vols, vol_at = cap, [None, None], None   # the volume buttons use the TALK cap (already in caps, through btn)
 if VARIANT == "mobile":   # the coupler with the inner lead's plug and boot above it, for the fit check and the pictures
     keystone = slab(KEY_X - 7.3, YB - KEY_L, KEY_X + 7.3, YB, KEY_ZC - 8.0, KEY_ZC + 8.0)
     keystone = keystone.union(slab(KEY_X - 6.0, YB - KEY_L - 26.0, KEY_X + 6.0, YB - KEY_L, KEY_ZC - 5.0, KEY_ZC + 5.0))
@@ -540,6 +520,7 @@ if BATTERY:
 dd = box_of("DISP1"); board = board.union(slab(dd[0], dd[1], dd[2], dd[3], 0, DISP_TOP))
 UNDER_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB1", "PB5", "PB10", "PB11", "PB12", "RST2") if part(r_)]   # switches with no cap: they must stay clear of the cover
 for bx, by in btn + [RED_AT] + VOL_AT + UNDER_AT: board = board.union(slab(bx - 2.0, by - 2.0, bx + 2.0, by + 2.0, 0, SW_TOP))
+if part("J20"): board = board.union(slab(*box_of("J20")[:2], *box_of("J20")[2:], 0, 3.6))   # speaker plug J20 (Molex PicoBlade, 3.4 mm tall)
 if part("J3"): board = board.union(slab(*box_of("J3")[:2], *box_of("J3")[2:], 0, 6.1))   # 2-pin header: HEIGHT ASSUMED (2.5 mm body + pins), check the part fitted
 if BAY >= 30:  # the RJ45 plug with its boot
     board = board.union(slab(j9[0] + 4, j9[3] - 1, j9[2] - 4, j9[3] + 24, *((-PCB_T - 8.4, -PCB_T - 0.4) if J9_BACK else (0.5, 8.4))))
@@ -548,7 +529,7 @@ out = os.path.join(here, "out_clam" if VARIANT == "room" else "out_clam_" + VARI
 for name, s in (("clam_back", back), ("clam_cover", cover), ("clam_button", cap), ("clam_buttons", caps), ("board_standin", board), ("use_card", use_card), ("paint", paint),
                 ("clam_red_button", red), ("red_at", red_at), ("lid", lid), ("lid_open", lid_open), ("lid_90", lid_90), ("lid_pre", lid_pre),
                 ("lid_clip_left", clip_parts[0]), ("lid_clip_right", clip_parts[1]), ("clips_at", clips), ("clips_pre", clips.translate((0, 0, 9.0))),
-                ("speaker_standin", speaker2), ("radar_standin", radar), ("clam_quiet_button", quiet), ("clam_vol_minus", vols[0]), ("clam_vol_plus", vols[1]), ("keystone_standin", keystone), ("shutter_paddle", paddle), ("pad_closed", pad_closed), ("pad_open", pad_open), ("pad_flag", pad_flag), ("servo_standin", servo)):
+                ("speaker_standin", speaker2), ("radar_standin", radar), ("clam_quiet_button", quiet), ("keystone_standin", keystone), ("shutter_paddle", paddle), ("pad_closed", pad_closed), ("pad_open", pad_open), ("pad_flag", pad_flag), ("servo_standin", servo)):
     if s is None: continue
     if name not in ("clam_buttons", "use_card", "paint", "red_at", "lid_open", "lid_90", "lid_pre", "clips_at", "clips_pre", "pad_closed", "pad_open", "pad_flag"): cq.exporters.export(s, os.path.join(out, name + ".step"))
     cq.exporters.export(s, os.path.join(out, name + ".stl"), tolerance=0.05)

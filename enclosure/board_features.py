@@ -5,12 +5,13 @@
 import json, os, pcbnew
 
 here = os.path.dirname(os.path.abspath(__file__))
-b = pcbnew.LoadBoard(os.path.join(here, "..", "ESP32S3_Audio_Cam_POE.kicad_pcb"))
+import sys
+b = pcbnew.LoadBoard(sys.argv[1] if len(sys.argv) > 1 else os.path.join(here, "..", "ESP32S3_Audio_Cam_POE.kicad_pcb"))   # optional: another copy of the board
 M = pcbnew.ToMM
 e = b.GetBoardEdgesBoundingBox()
 x0, y0 = round(M(e.GetX()), 1), round(M(e.GetY()), 1)
 out = {"w": round(M(e.GetWidth()), 1), "h": round(M(e.GetHeight()), 1), "holes": [], "parts": {}, "keepouts": {}}
-WANT = {"DISP1", "J3", "RST2", "PB1", "PB2", "PB4", "PB5", "PB7", "PB10", "PB11", "PB12", "PB13", "PB14", "U16", "U17", "J9", "J1", "CARD1", "CN1", "D9", "BT1", "U14", "FPC1", "J10"}
+WANT = {"DISP1", "J3", "J20", "RST2", "PB1", "PB2", "PB4", "PB5", "PB7", "PB10", "PB11", "PB12", "PB13", "PB14", "U16", "U17", "J9", "J1", "CARD1", "CN1", "D9", "BT1", "U14", "FPC1", "J10"}
 for f in b.GetFootprints():
     r = f.GetReference()
     p = f.GetPosition()
