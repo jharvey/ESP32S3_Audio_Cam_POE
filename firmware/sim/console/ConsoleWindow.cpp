@@ -1,4 +1,5 @@
 #include "ConsoleWindow.h"
+#include "Radar.h"
 
 #include <QApplication>
 #include <QCheckBox>
@@ -574,7 +575,7 @@ void ConsoleWindow::refreshTable() {
         }
         seen = u.lastSeen < 0 ? "-" : duration((now - u.lastSeen) / 1000) + " ago";
         QString ppl;  // the unit's mmWave people sensor, if it has one
-        if (u.online && s.radarKind) {
+        if (on && s.radarKind) {
             const int n = s.radarPeople, q = s.radarQuietMin;
             ppl = n ? (s.radarKind == ic::kRadarTracking ? (n >= 3 ? QString("3 or more") : QString::number(n)) : QString("someone"))
                     : q == 255 ? QString("nobody yet") : q >= 254 ? QString("empty > 4 h") : q ? QString("empty %1 min").arg(q) : QString("empty");

@@ -8,7 +8,7 @@ made-up floor plan. Nothing in them is a real building.
 | `people-sensors.mp4` | 33 s | Two people walk the floor 1 hall and one goes into the office (104). A pupil leaves room 110 and goes into 109. Black dots are the people each unit's mmWave sensor sees; the count under each plan is that floor's total. |
 | `normal-idle.mp4` | 27 s | A normal school day: every unit green, no calls, no faults, no emergency. |
 
-The videos were recorded on 2026-11-29 from the page sources in `firmware/src/core/SchoolPage.cpp` and
+The videos were recorded on 2026-12-06 from the page sources in `firmware/src/core/SchoolPage.cpp` and
 `FloorPlanJs.cpp` as they were in the working tree that day.
 
 ## How they are made

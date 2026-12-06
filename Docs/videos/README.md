@@ -4,6 +4,8 @@ Recorded from the simulator (`firmware/sim/record-walkthroughs.ps1`): two unit w
 the office console, with a caption bar explaining each step. Re-record them after a firmware change with
 `powershell -ExecutionPolicy Bypass -File firmware\sim\record-walkthroughs.ps1` (one: `-Only 06-office-calls-a-room`).
 
+All 13 were re-recorded on 6 Dec 2026 from firmware 0.5.8.
+
 ## How the intercom works (R1)
 
 | Video | Shows |

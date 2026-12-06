@@ -1,5 +1,8 @@
 # Routing handoff (23 Nov 2026)
 
+> **Superseded, 6 Dec 2026:** the board is fully routed. The current state, and how each area was routed, is in
+> `single_sided_layout.md` (sections from 5 Dec onwards). This page is kept as a record of the November work.
+
 State of the single-sided board and how to pick the work up in a fresh session. The layout itself (parts, regions,
 what changed from v0.1b) is in `single_sided_layout.md`.
 

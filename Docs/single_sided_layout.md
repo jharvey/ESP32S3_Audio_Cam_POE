@@ -937,6 +937,26 @@ with DRC errors still at the original 15.
   - Plane hookups can end at an existing via.
   - Inner-layer tracks keep vias off them.
 
+## Routing finished (6 Dec 2026)
+
+- **Tidy:** the 64 nets made by the grid router were simplified from 1477 to 625 segments (each chain straightened
+  within 0.08 mm, pads, vias and junctions fixed). Older hand-shaped routes were left as they were. Two dangling
+  MIC.SD pieces were removed.
+- **Hand routing (owner):** LORA_CS, SPK.DIN, CHIP_PU, CHIP_BOOT, OSC_OUT, C3, +2V8, D4, U9-TOCAP, CK_XTAL1 and
+  U3-VBUS, round U7, U9 and FPC1.
+- **Antenna ends:** ANT1 pad 2 to R86 and ANT3 pad 2 to C106 by short direct tracks. These are the antennas' far
+  ends (to ground through a tuning part), not the 50 ohm feeds.
+- **Ground:** C37, X1 pins 2 and 4, and C40 got their own COM vias.
+- **Mounting holes:** moved onto the board by the owner (H1 97.4, 84.2; H2 135.4, 53.8; H3 62.6, 116.2 and
+  112.0, 144.0). Two holes are both named H3.
+- **DRC:** every net is connected. The 15 errors are the placement items listed before (U19 dual-net pads,
+  courtyard overlaps, J9 edge clearance, C23 in a rule area, two footprint-type mismatches). The 15 open items
+  are COM fill scraps: KiCad's connectivity check shows every pad on its plane; removing floating islands in the
+  COM zone settings would clear them.
+- **3D:** every part's 3D model resolves; a full board STEP is on M: (`exports/board_20261206.step`).
+  `enclosure/board_features.json` is refreshed from this board. The case scripts still hard-code the earlier
+  layout (OFFICE position, jack opening on the left wall, camera pod), so the case models were not regenerated.
+
 ## USB and RF routing (4 Dec 2026)
 
 Placed and routed by script; the rest of the board is still for the router.

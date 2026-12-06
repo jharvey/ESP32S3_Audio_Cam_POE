@@ -55,9 +55,11 @@ hardware.
 
 - **Firmware 0.5.8:** builds for the ESP32-S3, and the simulator self-test passes (534 checks). The radio
   messages also pass a test against the reference Python LXMF, both ways.
-- **Board:** every assembled part is placed on the top side of a 4-layer board. Routing and the
-  design-rule check are not finished ([Docs/routing_handoff.md](Docs/routing_handoff.md)).
-- **Cases:** three versions (room, office, mobile) are modelled; none has been printed and test fitted.
+- **Board:** every assembled part is placed on the top side of a 4-layer board, and every net is
+  routed (6 Dec 2026). The design-rule check still lists placement items and a few loose scraps of ground
+  fill ([Docs/single_sided_layout.md](Docs/single_sided_layout.md)). Not yet reviewed for an order.
+- **Cases:** three versions (room, office, mobile) are modelled for an earlier layout and need updating to
+  the current board; none has been printed and test fitted.
 - **Not yet tested:** audio on a real speaker and microphones, the lockdown voice, LoRa range and
   interop with other Reticulum radios, and the 1500 V isolation test on the PoE side.
 
