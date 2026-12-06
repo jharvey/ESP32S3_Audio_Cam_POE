@@ -3,7 +3,7 @@
 Goal: every JLC-assembled part on one side, on a 4-layer board, with all v0.1b features kept, plus a room-number
 switch. Started from `kicad10-port` at 981c517.
 
-## Current state (6 Dec 2026, board v0.1, not yet released)
+## Current state (6 Dec 2026, board R0.1, not yet released)
 
 Fully routed (see "Routing finished" below); 100 x 100 mm (KiCad 50, 50 to 150, 150), 4 layers. The tables further down
 ("What changed", "Layout") describe the November placement and are kept as history; where they disagree, this table
@@ -22,8 +22,9 @@ is right.
 | Bottom right | PoE line side: T1, J9 RJ45 (129.2, 142.6) facing down, U14 PoE module on the back (128.9, 129.1), bridges D5-D7 |
 | Back | BT1 18650 holder (62.2, 99.5, along the left side) and U14 |
 
-Mounting holes: H1 (97.4, 84.2), H2 (135.4, 53.8), H3 (62.6, 116.2), H4 (112.0, 144.0). **H3 is behind the battery
-holder BT1** on the back, so the case gives it no post.
+Mounting holes: H1 (97.4, 84.2), H2 (135.4, 53.8), H3 (112.0, 109.0), H4 (112.0, 144.0). H3 moved on 6 Dec from
+(62.6, 116.2), behind the battery holder, to beside the LOCKDOWN button: it is the one spot near the buttons with no
+copper to move and clear of BT1, U14, the PoE isolation area and the J21 radar module. All four holes get a post.
 
 Changes of 6 Dec 2026 after the routing:
 - **Ground:** about 15 patches of top-side pour had ground pads on them and no via to the ground plane. Each now has
@@ -40,7 +41,7 @@ Changes of 6 Dec 2026 after the routing:
   under 1.5 mm; TP34, TP39, TP79 and TP133 are 4 to 5 mm). Still parked outside the outline, with
   `_DISABLED_` nets, because no clear place was found: TP35-TP38, TP40, TP41, TP49, TP65, TP78, TP80, TP83,
   TP134-TP136; and TP60, TP61 (transformer centre taps), which cannot keep 2.5 mm from the line side. `tools/pcb_place_testpoints.py` does the placing.
-- **Silk:** the button labels name the functions of `Panel.h`; the version reads v0.1.
+- **Silk:** the button labels name the functions of `Panel.h`; the version reads R0.1, as in the title blocks.
 - **RJ45 notch:** the board outline now has the notch the sunk jack J9 needs (14.3 mm wide, from the bottom edge up
   to y 142.5). J9 moved 0.5 mm down so its two peg holes clear U14's pads on the back. The shield link (FGND1) runs
   round the notch on the back at y 142.05, and the inner VBUS run crosses above it at y 141.8. The two J9 edge
@@ -49,6 +50,16 @@ Changes of 6 Dec 2026 after the routing:
   horizontal, vertical or 45 degrees turned into a 45 plus a straight where there was room, and track ends that
   stopped inside a pad linked to the pad's middle. RF, USB, the Ethernet line side, the camera bus, the crystal
   and the flash lines were left alone. About 40 odd-angle segments remain, on those nets or where there is no room.
+- **Placement fixes:** C23 0.2 mm right (out of Y1's keep-out), R111 0.12 mm right (clear of PB1, which stays put; the PMU.IRQ track beside R111 jogs 0.2 mm further right), TST-R24 0.07 mm
+  right and C116 0.07 mm left (clear of each other; C116's in-pad via stays where it was), R63 0.15 mm down (clear of
+  C115). Their tracks were stretched to follow. U7 and J1 are typed as through-hole (their thermal vias and shell
+  pins are plated holes); they are still in the placement file for JLC. DRC errors left: the J5-J8 header row
+  (courtyards touch at 2.54 mm pitch) and U19's four DIO pads with two net names each.
+- **J5-J8 courtyards** narrowed to the 2.54 mm width of the header on the board (the library's is 3.54 mm), so
+  the four servo headers no longer overlap; they sit at 3.39 mm centres. 
+- **U19 (LoRa module):** its footprint has a through-hole and a surface pad for each pin (either fitting works).
+  For DIO1-DIO4 the surface pad had a copy net (DIO1_1 ...); both pads of each pin are now on one net. DIO1-DIO4
+  go nowhere else, so no copper changed. **DRC: 0 errors, 0 unconnected.**
 - **Schematic:** R22 (ETH.CS) and R110 (LED data) are drawn at the ESP32 like the other series resistors it
   drives; the W5500 side of R22 is now net ETH.CS.W5500 (the board net was renamed to match).
 - **3D:** the microphones U16/U17 have a model (a plain 2 x 4 x 1 mm can; the height is assumed). C105, C12 and

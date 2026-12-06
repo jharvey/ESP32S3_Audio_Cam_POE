@@ -1,5 +1,5 @@
 (module USB-C-SMD_TYPE-C-16PIN-2MD-073 (layer F.Cu) (tedit 5DC5F6A4)
-	(attr smd)
+	(attr through_hole)
 	(fp_text reference REF** (at 0.000 -6.375) (layer F.SilkS)
 		(effects (font (size 1 1) (thickness 0.15)))
 	)
