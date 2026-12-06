@@ -18,13 +18,13 @@ is right.
 | Middle | U7 ESP32-S3 (121.3, 103.5) with U13 flash and Y1; FPC1 camera connector (91.0, 98.2); U5/U6 camera LDOs; U12 temperature sensor |
 | Left middle | the camera lane and heatsink pad (54-72 x 90-106); buttons QUIET PB10 (office case), MODE PB1, UP PB12 (y 109.8), TALK PB11, SETUP PB2, OFFICE PB7 (y 122.0); functions as of 6 Dec 2026, set in `Panel.h`; SETUP, MODE, UP and DOWN are under the cover; U22 TCA9555 between them |
 | Bottom left | power: U18 AXP2101 (73.8, 140.9), U1 buck, PB3 POWER, J14-J16 |
-| Bottom middle | DOWN PB5 (79.6, 134.2); the red LOCKDOWN button is PB4 (117.5, 116.3); J21 LD2410C and J22 LD2450 radar connectors; U9 W5500 (112.0, 128.5) and X1; H3 (112.0, 109.0) beside LOCKDOWN; H4 (112.0, 144.0) |
+| Bottom middle | DOWN PB5 (79.6, 134.2); the red LOCKDOWN button is PB4 (117.5, 116.3); J21 LD2410C and J22 LD2450 radar connectors; U9 W5500 (112.0, 128.5) and X1; H3 (96.5, 119.5) between OFFICE and LOCKDOWN; H4 (112.0, 144.0) |
 | Bottom right | PoE line side: T1, J9 RJ45 (129.2, 142.6) facing down, U14 PoE module on the back (128.9, 129.1), bridges D5-D7 |
 | Back | BT1 18650 holder (62.2, 99.5, along the left side) and U14 |
 
-Mounting holes: H1 (97.4, 84.2), H2 (135.4, 53.8), H3 (112.0, 109.0), H4 (112.0, 144.0). H3 moved on 6 Dec from
-(62.6, 116.2), behind the battery holder, to beside the LOCKDOWN button: it is the one spot near the buttons with no
-copper to move and clear of BT1, U14, the PoE isolation area and the J21 radar module. All four holes get a post.
+Mounting holes: H1 (97.4, 84.2), H2 (135.4, 53.8), H3 (96.5, 119.5), H4 (112.0, 144.0). H3 moved on 6 Dec from
+(62.6, 116.2), behind the battery holder, to between OFFICE and LOCKDOWN, in the button row; I2C.SCL and SDA bend up
+round it with 45-degree jogs (SCL still above SDA). All four holes get a post.
 
 Changes of 6 Dec 2026 after the routing:
 - **Ground:** about 15 patches of top-side pour had ground pads on them and no via to the ground plane. Each now has
@@ -39,7 +39,7 @@ Changes of 6 Dec 2026 after the routing:
 - **Test points:** 41 of the 57 parked test points are back on their nets, all on the back of the board: on an
   existing via or back-side track where there was one, otherwise on a new via with a short top-side stub (most
   under 1.5 mm; TP34, TP39, TP79 and TP133 are 4 to 5 mm). Still parked outside the outline, with
-  `_DISABLED_` nets, because no clear place was found: TP35-TP38, TP40, TP41, TP49, TP65, TP78, TP80, TP83,
+  their real nets again (so KiCad shows their ratsnest lines; DRC lists them as the 16 unconnected items), because no clear place was found: TP35-TP38, TP40, TP41, TP49, TP65, TP78, TP80, TP83,
   TP134-TP136; and TP60, TP61 (transformer centre taps), which cannot keep 2.5 mm from the line side. `tools/pcb_place_testpoints.py` does the placing.
 - **Silk:** the button labels name the functions of `Panel.h`; the version reads R0.1, as in the title blocks.
 - **RJ45 notch:** the board outline now has the notch the sunk jack J9 needs (14.3 mm wide, from the bottom edge up

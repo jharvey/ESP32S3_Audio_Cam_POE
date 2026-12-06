@@ -69,8 +69,8 @@ Positions updated 6 Dec 2026 for the single-sided layout.
   slot runs from y 23.5 to 56.5 (case y) for it, and the cover is cleared along its whole swing.
 - The people sensor sits left of the RJ45 plug (case x 50), the cable hole in the back plate and the knock-out are
   under the plug, and the mobile coupler is left of the plug (case x 47.5).
-- **Board hole H3** moved on 6 Dec from behind the battery holder to (112.0, 109.0), beside the LOCKDOWN button, so
-  the case has four posts again and the hardest-pressed button has a post right behind it.
+- **Board hole H3** moved on 6 Dec from behind the battery holder to (96.5, 119.5), between OFFICE and LOCKDOWN, so
+  the case has four posts again, with one in the middle of the button row.
 - Every cap has two stop legs either side of its switch, so a hard press goes into the board, not the switch. The red
   cap's right foot is cut back to 1.05 x 1.55 mm so it misses two vias (ETH.MISO, ETH.CS.W5500) beside PB4. The
   switch travel the stop is set for (0.25 mm) is assumed, not measured: check the click comes before the stop.
