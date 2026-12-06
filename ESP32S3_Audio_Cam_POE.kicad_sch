@@ -38006,6 +38006,17 @@
 		)
 		(uuid "53994e73-a5ff-41b0-8aaf-781d42324ead")
 	)
+	(text "BUTTONS on U22 TCA9555 (I2C 0x21), pressed = low.\nFunction is set in firmware (src/board/Panel.h,\n6 Dec 2026); the net names are older.\nCaps on the front:\n  PB11 P03 TALK     PB7 P15 OFFICE\n  PB4 P16 LOCKDOWN (red, under the lid)\n  PB10 P05 QUIET (office case only)\n  PB13 P01 VOL+     PB14 P00 VOL-\nUnder the cover (no cap, cover off):\n  PB2 P10 SETUP     PB1 P02 MODE\n  PB12 P14 UP       PB5 P11 DOWN\nNot fitted: PB6 P04, PB8 P06, PB9 P07."
+		(exclude_from_sim no)
+		(at 238.76 206.375 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left top)
+		)
+		(uuid "57e30879-06cb-41bf-8feb-8d4e357daddb")
+	)
 	(text "I2S CHANNEL \nLR = HI = RIGHT\nLR = LOW = LEFT "
 		(exclude_from_sim no)
 		(at 494.03 169.164 0)
@@ -38641,17 +38652,6 @@
 			(justify left bottom)
 		)
 		(uuid "cd846fed-f526-4027-81b8-e0c1c4b030ec")
-	)
-	(text "BUTTONS on U22 TCA9555 (I2C 0x21), pressed = low.\nFunction is set in firmware (src/board/Panel.h,\n6 Dec 2026); the net names are older.\nCaps on the front:\n  PB11 P03 TALK     PB7 P15 OFFICE\n  PB4 P16 LOCKDOWN (red, under the lid)\n  PB10 P05 QUIET (office case only)\n  PB13 P01 VOL+     PB14 P00 VOL-\nUnder the cover (no cap, cover off):\n  PB2 P10 SETUP     PB1 P02 MODE\n  PB12 P14 UP       PB5 P11 DOWN\nNot fitted: PB6 P04, PB8 P06, PB9 P07."
-		(exclude_from_sim no)
-		(at 238.76 206.375 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left top)
-		)
-		(uuid "57e30879-06cb-41bf-8feb-8d4e357daddb")
 	)
 	(text "GPIO2"
 		(exclude_from_sim no)
@@ -40069,6 +40069,10 @@
 		(uuid "d56d8dd0-fe6f-44f0-a27f-4070dae87d79")
 	)
 	(no_connect
+		(at 358.14 276.86)
+		(uuid "dfd4c8c5-b5e2-4c92-ae4e-c756b01e408a")
+	)
+	(no_connect
 		(at 281.94 165.1)
 		(uuid "e0e62d55-2355-4e17-b5db-04619bed8380")
 	)
@@ -40093,26 +40097,6 @@
 			(type default)
 		)
 		(uuid "0005e1f5-ed57-4d0e-a88d-cb80185cc10a")
-	)
-	(wire
-		(pts
-			(xy 173.99 142.24) (xy 182.88 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6380ee9a-ee00-4a46-95ba-ff32bd65a7d8")
-	)
-	(wire
-		(pts
-			(xy 300.99 45.72) (xy 308.61 45.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d2840952-4028-477d-acaf-4e1b80cf3ce0")
 	)
 	(polyline
 		(pts
@@ -41036,7 +41020,7 @@
 	)
 	(wire
 		(pts
-			(xy 274.32 45.72) (xy 300.99 45.72)
+			(xy 274.32 45.72) (xy 308.61 45.72)
 		)
 		(stroke
 			(width 0)
@@ -43153,6 +43137,16 @@
 			(type default)
 		)
 		(uuid "633cf1ba-3426-4e23-bc21-6ed2788093a0")
+	)
+	(wire
+		(pts
+			(xy 173.99 142.24) (xy 201.93 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6380ee9a-ee00-4a46-95ba-ff32bd65a7d8")
 	)
 	(wire
 		(pts
@@ -46766,16 +46760,6 @@
 	)
 	(wire
 		(pts
-			(xy 182.88 142.24) (xy 201.93 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "cfb9d399-ecc0-49bf-930b-44996aa028fb")
-	)
-	(wire
-		(pts
 			(xy 375.92 247.65) (xy 396.24 247.65)
 		)
 		(stroke
@@ -50164,16 +50148,6 @@
 		)
 		(uuid "39c2fd06-2828-4789-ac81-10f795e5d9b0")
 	)
-	(label "ETH.CS.W5500"
-		(at 166.37 172.72 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "839d234a-9a2a-4d8d-a75c-322eab76aa32")
-	)
 	(label "SPK.OutN"
 		(at 524.51 182.88 180)
 		(effects
@@ -51155,6 +51129,16 @@
 		)
 		(uuid "794388d9-f565-4f4b-a7bc-940fd9ec1c09")
 	)
+	(label "LED.DIN"
+		(at 166.37 142.24 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "796d9460-8491-459e-8f01-e7758ef287f4")
+	)
 	(label "PMU.Vo2"
 		(at 275.59 397.51 0)
 		(effects
@@ -51335,6 +51319,16 @@
 		)
 		(uuid "83025bcf-2675-4e3c-aa8b-2191d0ca463d")
 	)
+	(label "ETH.CS.W5500"
+		(at 166.37 172.72 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "839d234a-9a2a-4d8d-a75c-322eab76aa32")
+	)
 	(label "I2C.SCL"
 		(at 266.7 443.23 0)
 		(effects
@@ -51514,16 +51508,6 @@
 			(justify left bottom)
 		)
 		(uuid "9252d107-8eb4-4bf1-b283-721191cf25b1")
-	)
-	(label "PMU.Vref"
-		(at 309.88 354.33 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "925cdc13-e003-4934-a3c7-2f9814b100f5")
 	)
 	(label "LED.VDD"
 		(at 419.1 279.4 90)
@@ -52545,16 +52529,6 @@
 			(justify left bottom)
 		)
 		(uuid "dbc2a25a-2a66-4713-a38d-5886c80ebd54")
-	)
-	(label "LED.DIN"
-		(at 166.37 142.24 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "796d9460-8491-459e-8f01-e7758ef287f4")
 	)
 	(label "RADAR.OUT"
 		(at 210.82 323.85 180)
@@ -96707,85 +96681,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 358.14 276.86 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "bc659256-d3ce-4978-b7af-3256c0ec6e3b")
-		(property "Reference" "TP49"
-			(at 358.14 271.78 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 360.68 274.8279 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 363.22 276.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 363.22 276.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 358.14 276.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b031c1e6-2e6e-41d3-a08f-719345404445")
-		)
-		(instances
-			(project "ESP32S3_Audio_Cam_POE"
-				(path "/c5870406-763b-471e-b639-251ff1f3739e"
-					(reference "TP49")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:Earth")
 		(at 378.46 160.02 90)
 		(unit 1)
@@ -101931,85 +101826,6 @@
 			(project "ESP32S3_Audio_Cam_POE"
 				(path "/c5870406-763b-471e-b639-251ff1f3739e"
 					(reference "C70")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 309.88 354.33 270)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "d3a46c7e-8c4d-49ae-be2a-98a16e275ac0")
-		(property "Reference" "TP83"
-			(at 314.96 354.33 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "TestPoint"
-			(at 311.9121 356.87 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 309.88 359.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 309.88 359.41 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" "test point"
-			(at 309.88 354.33 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "111834ca-de4d-46aa-b1d5-e76ae6737ada")
-		)
-		(instances
-			(project "ESP32S3_Audio_Cam_POE"
-				(path "/c5870406-763b-471e-b639-251ff1f3739e"
-					(reference "TP83")
 					(unit 1)
 				)
 			)

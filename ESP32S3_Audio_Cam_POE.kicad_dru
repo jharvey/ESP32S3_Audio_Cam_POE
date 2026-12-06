@@ -46,3 +46,17 @@
 	(severity warning)
 	(condition "A.NetName == '/CAM.PCLK' && A.Type == 'Track' && (B.Type == 'Track' || B.Type == 'Via')")
 	(constraint clearance (min 0.4mm)))
+
+# Board edges. JLC wants copper at least 0.2 mm from a routed edge or cut-out, and pours 0.3 mm, so a pour
+# never ends right at the cut and burrs cannot short it. (The board setting alone allows 0.058 mm.)
+(rule "Copper 0.2 mm from the board edge"
+	(constraint edge_clearance (min 0.2mm)))
+
+(rule "Pours 0.3 mm from the board edge"
+	(condition "A.Type == 'Zone'")
+	(constraint edge_clearance (min 0.3mm)))
+
+# J9's own shield tabs sit at the RJ45 notch, and U14's corner pads 0.19 mm from J9's peg holes: set by the parts.
+(rule "J9 and U14 pads at the RJ45 notch and peg holes"
+	(condition "A.memberOfFootprint('J9') || A.memberOfFootprint('U14')")
+	(constraint edge_clearance (min 0.15mm)))
