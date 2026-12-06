@@ -17,8 +17,8 @@ is right.
 | Right edge | J1 USB-C (146.4, 73.8) with U3; CN1 audio jack (144.3, 86.0); U15 amplifier and J10 speaker; CARD1 microSD (142.8, 100.2); ANT1 (148.8, 116.8); D9 status LED; RST2 and BOOT1 |
 | Middle | U7 ESP32-S3 (121.3, 103.5) with U13 flash and Y1; FPC1 camera connector (91.0, 98.2); U5/U6 camera LDOs; U12 temperature sensor |
 | Left middle | the camera lane and heatsink pad (54-72 x 90-106); buttons QUIET PB10 (office case), MODE PB1, UP PB12 (y 109.8), TALK PB11, SETUP PB2, OFFICE PB7 (y 122.0); functions as of 6 Dec 2026, set in `Panel.h`; SETUP, MODE, UP and DOWN are under the cover; U22 TCA9555 between them |
-| Bottom left | power: U18 AXP2101 (73.8, 140.9), U1 buck, PB3 POWER, J14-J16; H3 (62.6, 116.2) |
-| Bottom middle | DOWN PB5 (79.6, 134.2); the red LOCKDOWN button is PB4 (117.5, 116.3); J21 LD2410C and J22 LD2450 radar connectors; U9 W5500 (112.0, 128.5) and X1; H4 (112.0, 144.0) |
+| Bottom left | power: U18 AXP2101 (73.8, 140.9), U1 buck, PB3 POWER, J14-J16 |
+| Bottom middle | DOWN PB5 (79.6, 134.2); the red LOCKDOWN button is PB4 (117.5, 116.3); J21 LD2410C and J22 LD2450 radar connectors; U9 W5500 (112.0, 128.5) and X1; H3 (112.0, 109.0) beside LOCKDOWN; H4 (112.0, 144.0) |
 | Bottom right | PoE line side: T1, J9 RJ45 (129.2, 142.6) facing down, U14 PoE module on the back (128.9, 129.1), bridges D5-D7 |
 | Back | BT1 18650 holder (62.2, 99.5, along the left side) and U14 |
 
@@ -53,13 +53,18 @@ Changes of 6 Dec 2026 after the routing:
 - **Placement fixes:** C23 0.2 mm right (out of Y1's keep-out), R111 0.12 mm right (clear of PB1, which stays put; the PMU.IRQ track beside R111 jogs 0.2 mm further right), TST-R24 0.07 mm
   right and C116 0.07 mm left (clear of each other; C116's in-pad via stays where it was), R63 0.15 mm down (clear of
   C115). Their tracks were stretched to follow. U7 and J1 are typed as through-hole (their thermal vias and shell
-  pins are plated holes); they are still in the placement file for JLC. DRC errors left: the J5-J8 header row
-  (courtyards touch at 2.54 mm pitch) and U19's four DIO pads with two net names each.
+  pins are plated holes); they are still in the placement file for JLC.
 - **J5-J8 courtyards** narrowed to the 2.54 mm width of the header on the board (the library's is 3.54 mm), so
   the four servo headers no longer overlap; they sit at 3.39 mm centres. 
 - **U19 (LoRa module):** its footprint has a through-hole and a surface pad for each pin (either fitting works).
   For DIO1-DIO4 the surface pad had a copy net (DIO1_1 ...); both pads of each pin are now on one net. DIO1-DIO4
   go nowhere else, so no copper changed. **DRC: 0 errors, 0 unconnected.**
+- **Silkscreen references** (`tools/pcb_silk_refs.py`): every visible reference was placed again, centred, next to
+  its part and clear of pads, other silk and the board edge; 25 went down to 0.8 mm text to fit. 36 references found
+  no clear place and are hidden on the print (they stay in KiCad and the fabrication layer), as are the 19 test
+  points parked outside the board and J9 (its middle is in the notch). Silk warnings: 416 before, 43 after, none on a
+  reference; the rest are footprint outlines (BT1, ANT3, the edge connectors, test-point circles on the back), which
+  JLC clips where they cross pads.
 - **Schematic:** R22 (ETH.CS) and R110 (LED data) are drawn at the ESP32 like the other series resistors it
   drives; the W5500 side of R22 is now net ETH.CS.W5500 (the board net was renamed to match).
 - **3D:** the microphones U16/U17 have a model (a plain 2 x 4 x 1 mm can; the height is assumed). C105, C12 and

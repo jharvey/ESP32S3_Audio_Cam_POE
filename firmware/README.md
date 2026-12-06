@@ -44,8 +44,8 @@ unit can measure itself, and every setting can be changed by hand.
 Start it by holding **UP for 5 s** on the panel, or with the console command `cal` (or the web page).
 It takes about 6 s and needs a quiet room. TALK cancels it. The display shows `c42` (progress) while it runs.
 
-> The board reads its buttons through the TM1637 display chip, which reports **one key at a time**,
-> so two-button combos can't work on the hardware. MODE + UP for 3 s still works in the simulator.
+> Every button has its own input on the U22 port expander (since board 75d75fb), so the board sees several
+> buttons held at once: two-button holds such as MODE + UP work on the hardware as in the simulator.
 
 On the ESP32 the analysis after the measurement runs in a low-priority task, so audio keeps
 playing while it works (it takes a few seconds on the S3).

@@ -19,7 +19,7 @@
   fetched and built by CMake the first time (needs git and internet).
 - **Linux (no Qt needed for the tests):**
   `cmake -S firmware/sim -B build && cmake --build build --target ic-selftest && build/ic-selftest`.
-- **`ic-selftest`** (must print `ALL PASS`, about 115 checks): packets and Opus, jitter buffer, mixer, echo canceller
+- **`ic-selftest`** (must print `ALL PASS`, about 500 checks): packets and Opus, jitter buffer, mixer, echo canceller
   in a classroom and a gym, echo from the board layout, echo between rooms, the 4-unit intercom on an in-memory
   network (talk, mixing, groups, failover, fault codes, duplicates, codecs), tuning, auto-tune, console, signed
   commands, web interface, panel driver.

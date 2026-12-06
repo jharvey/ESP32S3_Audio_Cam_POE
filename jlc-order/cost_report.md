@@ -2,20 +2,21 @@
 
 Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; stock is not checked. Confirm in JLCPCB's quote.
 
-- Parts placed by JLCPCB (top side): **288**, 86 different part numbers: 44 basic, 9 preferred, 33 extended.
+- Parts placed by JLCPCB (top side): **312**, 89 different part numbers: 45 basic, 9 preferred, 35 extended.
 - Placed parts with no LCSC number: none
 - Fitted by hand: 4 items (see `hand_fit_lcsc.csv`).
 
 | Order size | Placed parts, each | Extended fees, each | Setup + stencil, each | Hand-fit parts, each | Electronics, each (no bare board, no shipping) |
 |---|---|---|---|---|---|
-| 5 | $38.38 | $19.80 | $1.90 | $9.24 | **$69.32** |
-| 45 | $38.38 | $2.20 | $0.21 | $9.24 | **$50.03** |
+| 5 | $44.57 | $21.00 | $1.90 | $9.24 | **$76.71** |
+| 45 | $44.57 | $2.33 | $0.21 | $9.24 | **$56.35** |
 
 ## Extended parts (each adds a one-time fee per order, about $3)
 
 | LCSC | Part | Qty | Used at |
 |---|---|---|---|
 | C2844473 | DL-RFM95-915M | 1 | U19 |
+| C19723500 | HLK-LD2410C-P | 1 | J21 |
 | C2678753 | PCA9685PW,118 | 1 | U20 |
 | C2913194 | ESP32-S3R8 | 1 | U7 |
 | C32843 | W5500 | 1 | U9 |
@@ -35,6 +36,7 @@ Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; s
 | C177225 | 532610271 | 1 | J20 |
 | C262276 | AFC01-S24FCC-00 | 1 | FPC1 |
 | C9010 | X322540MPB4SI | 1 | Y1 |
+| C157997 | B4B-ZR(LF)(SN) | 1 | J22 |
 | C163219 | TLV62568DBVR | 1 | U1 |
 | C2765186 | TYPE-C 16PIN 2MD(073) | 1 | J1 |
 | C393941 | TF PUSH | 1 | CARD1 |
@@ -57,4 +59,4 @@ Total 141 cm3 per unit (at most 151 g in ASA, printed solid); the two case halve
 
 ## Check these turns in JLCPCB's placement preview
 
-ANT1 ANT3 BOOT1 CARD1 CN1 D1 D10 D11 D12 D13 D14 D15 D16 D17 D18 D3 D4 D5 D6 D7 D8 D9 DISP1 FPC1 J1 J20 PB1 PB10 PB11 PB12 PB2 PB3 PB4 PB5 PB7 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 T1 U1 U11 U12 U13 U15 U16 U17 U18 U19 U20 U21 U22 U3 U5 U6 U7 U9 X1 Y1
+ANT1 ANT3 BOOT1 CARD1 CN1 D1 D10 D11 D12 D13 D14 D15 D16 D17 D18 D3 D4 D5 D6 D7 D8 D9 DISP1 FPC1 J1 J20 J21 J22 PB1 PB10 PB11 PB12 PB13 PB14 PB2 PB3 PB4 PB5 PB7 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 T1 U1 U11 U12 U13 U15 U16 U17 U18 U19 U20 U21 U22 U3 U5 U6 U7 U9 X1 Y1

@@ -53,11 +53,11 @@ recorded from the simulator are listed in [Docs/videos](Docs/videos/README.md).
 Pre-hardware (6 Dec 2026). No board has been made yet, so nothing here has run on real
 hardware.
 
-- **Firmware 0.5.8:** builds for the ESP32-S3, and the simulator self-test passes (534 checks). The radio
+- **Firmware 0.5.8:** builds for the ESP32-S3 (6 Dec 2026), and the simulator self-test prints `ALL PASS`. The radio
   messages also pass a test against the reference Python LXMF, both ways.
-- **Board:** every assembled part is placed on the top side of a 4-layer board, and every net is
-  routed (6 Dec 2026). The design-rule check still lists placement items and a few loose scraps of ground
-  fill ([Docs/single_sided_layout.md](Docs/single_sided_layout.md)). Not yet reviewed for an order.
+- **Board R0.1:** every assembled part is placed on the top side of a 4-layer board and every net is
+  routed. The design-rule check shows no errors and nothing unconnected (6 Dec 2026); what is left are
+  warnings ([Docs/single_sided_layout.md](Docs/single_sided_layout.md)). Not yet reviewed for an order.
 - **Cases:** three versions (room, office, mobile) are modelled for the current board (6 Dec 2026); none has
   been printed and test fitted.
 - **Not yet tested:** audio on a real speaker and microphones, the lockdown voice, LoRa range and

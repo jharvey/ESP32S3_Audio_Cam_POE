@@ -1097,5 +1097,54 @@
   "is_basic": false,
   "is_preferred": false,
   "stock_checked_at": "2026-11-03T21:32:23.000Z"
+ },
+ "C157997": {
+  "lcsc": 157997,
+  "mfr": "B4B-ZR(LF)(SN)",
+  "package": "Plugin,P=1.5mm",
+  "description": "-25℃~+85℃ 1 1.5mm 1A 1x4P 3.5mm 4 4.5mm 4P 50V 7.5mm Brass Glass-Fiber Reinforced PA66 Through Hole Tin UL94V-0 White ZH 插件,P=1.5mm Wire To Board Connector ROHS",
+  "price": 0.0973,
+  "category": "Connectors",
+  "subcategory": "Wire To Board Connector",
+  "is_basic": false,
+  "is_preferred": false,
+  "stock_checked_at": "2026-11-03T10:29:14.000Z"
+ },
+ "C19723500": {
+  "lcsc": 19723500,
+  "mfr": "HLK-LD2410C-P",
+  "package": "SMD,22x16mm",
+  "description": "-40℃~+85℃ 16mm 22mm 5V~12V 79mA Human sensing 数字通信接口、阈值检测/事件检测 SMD,22x16mm Sensor Modules ROHS",
+  "price": 5.3437,
+  "category": "Sensors",
+  "subcategory": "Sensor Modules",
+  "is_basic": false,
+  "is_preferred": false,
+  "is_standard_only": false,
+  "stock_checked_at": "2026-11-12T01:32:26.000Z"
+ },
+ "C25804": {
+  "lcsc": 25804,
+  "mfr": "0603WAF1002T5E",
+  "package": "0603",
+  "description": "-55℃~+155℃ 100mW 10kΩ 75V Thick Film Resistor ±1% ±100ppm/℃ 0603 Chip Resistor - Surface Mount ROHS",
+  "price": 0.0024,
+  "category": "Resistors",
+  "subcategory": "Chip Resistor - Surface Mount",
+  "is_basic": true,
+  "is_preferred": false,
+  "stock_checked_at": "2026-11-03T22:33:32.000Z"
+ },
+ "C720477": {
+  "lcsc": 720477,
+  "mfr": "TS-1088-AR02016",
+  "package": "SMD,4x3mm",
+  "description": "-30℃~+80℃ 1.6N 100,000 cycles 12V 2mm 3.9mm 3mm 50mA Black Round Button SMD(SMT) Tab SPST Surface Mount,Vertical Without Bracket SMD,4x3mm Tactile Switches ROHS",
+  "price": 0.0529,
+  "category": "Switches",
+  "subcategory": "Tactile Switches",
+  "is_basic": true,
+  "is_preferred": false,
+  "stock_checked_at": "2026-11-03T22:33:33.000Z"
  }
 }

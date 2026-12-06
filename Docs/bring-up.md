@@ -43,11 +43,11 @@ download mode: if flashing over USB fails with the camera powered, power-cycle t
 
 - [ ] The display shows the room number (`  0` before it's set). Blinking `---` means no network link.
 - [ ] Press each button and check what it does:
-  - TALK (PB1): the first decimal point lights while held, and the other board plays this one's mic.
-  - MODE (PB2) held 3 s: room setup starts (the first digit blinks).
-  - UP (PB12) / DOWN (PB5): change digits in setup.
+  - TALK (PB11): the first decimal point lights while held, and the other board plays this one's mic.
+  - SETUP (PB2, under the cover) held 3 s: room setup starts (the first digit blinks). MODE alone does not start it.
+  - UP (PB12) / DOWN (PB5): change digits in setup; MODE (PB1) moves to the next digit.
   - UP alone held 5 s: auto-tune starts (`c..` on the display).
-- [ ] If a button does the wrong thing, fix the table in `firmware/src/board/Panel.h`. The PB → function mapping is a guess until the case labels are final.
+- [ ] If a button does the wrong thing, fix the table in `firmware/src/board/Panel.h`. The PB → function mapping matches the case and the board's silk (6 Dec 2026).
 - [ ] Known limit: the TM1637 reports one key at a time, so two-button combos can't work.
 
 ## 5. Audio
