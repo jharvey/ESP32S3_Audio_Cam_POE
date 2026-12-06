@@ -45,7 +45,7 @@ download mode: if flashing over USB fails with the camera powered, power-cycle t
 - [ ] Press each button and check what it does:
   - TALK (PB1): the first decimal point lights while held, and the other board plays this one's mic.
   - MODE (PB2) held 3 s: room setup starts (the first digit blinks).
-  - UP (PB4) / DOWN (PB5): change digits in setup.
+  - UP (PB12) / DOWN (PB5): change digits in setup.
   - UP alone held 5 s: auto-tune starts (`c..` on the display).
 - [ ] If a button does the wrong thing, fix the table in `firmware/src/board/Panel.h`. The PB → function mapping is a guess until the case labels are final.
 - [ ] Known limit: the TM1637 reports one key at a time, so two-button combos can't work.
@@ -76,8 +76,9 @@ download mode: if flashing over USB fails with the camera powered, power-cycle t
 ## Front-panel buttons
 
 - All eleven buttons are on U22 (second TCA9555, I2C 0x21): each switches its own input to ground (internal
-  pull-ups). `selftest` must list U22 at 0x21. Press each button and check the console shows it (PB1 and
-  PB7-PB12 = TALK, PB2 MODE, PB4 UP, PB5 DOWN, PB6 = hidden SETUP).
+  pull-ups). `selftest` must list U22 at 0x21. Press each button and check the console shows it (PB1 MODE,
+  PB2 TALK, PB4 LOCKDOWN, PB5 DOWN, PB7 OFFICE, PB10 SETUP, PB11 QUIET, PB12 UP, PB13 VOL+, PB14 VOL-; the
+  map is in `firmware/src/board/Panel.h`).
 - Press two buttons together (e.g. MODE + UP): both must show; the TM1637 key scan could only see one.
 - Short each output's load connector (J11-J13, J17-J19) to ground through a 1 Ω resistor with the output on:
   the console must print `OUTPUT FAULT` for that output within about 0.1 s and the 5 V rail must stay up.

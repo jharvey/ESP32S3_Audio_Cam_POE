@@ -22,11 +22,14 @@ Positions updated 6 Dec 2026 for the single-sided layout.
 ### Front panel
 - **Display window** over DISP1 (79.0-117.0 x 52.1-73.9), with a smoked or tinted insert.
 - **Caps through the face** (each over its own switch, the labels are also on the board's silk):
-  TALK PB1 (71.4, 109.8), LOCKDOWN PB12 (87.8, 109.8) under the clear lid, OFFICE PB5 (79.6, 134.2),
-  VOL+ PB13 (89.5, 78.5) and VOL- PB14 (106.3, 78.5) below the display, and in the office case QUIET PB10 (55.0, 109.8).
-- **Under the cover:** a second TALK PB11 (55.0, 122.0), MODE PB2 (71.4, 122.0), DOWN PB7 (87.8, 122.0), UP PB4
-  (117.5, 116.3), POWER PB3 (53.6, 138.1) for the AXP2101, RESET RST2 and BOOT BOOT1. There is no hidden SETUP switch
-  on this board (PB6 is not fitted).
+  TALK PB2 (71.4, 122.0), OFFICE PB7 (87.8, 122.0) and LOCKDOWN PB4 (117.5, 116.3) under the clear lid: one row,
+  centred under the display (layout of 6 Dec 2026). VOL+ PB13 (89.5, 78.5) and VOL- PB14 (106.3, 78.5) below the
+  display, and in the office case QUIET PB11 (55.0, 122.0) at the left end of the row.
+- **Under the cover:** SETUP PB10 (55.0, 109.8), MODE PB1 (71.4, 109.8), UP PB12 (87.8, 109.8), DOWN PB5
+  (79.6, 134.2), POWER PB3 (53.6, 138.1) for the AXP2101, RESET RST2 and BOOT BOOT1. No version of the case has a
+  cap or a hole over SETUP, so the room number can only be changed with the front cover off. The board's silk
+  names each switch by its function. The lid's neck is 11 mm wide so its right clip clears the status light, the
+  light has no engraved ring, and the red button's guide is cut back round the 2-pin header J3.
 - **Room number** printed or engraved on the front, and on the inside of the camera cover (the cover self-test
   reads it).
 
@@ -64,7 +67,7 @@ Positions updated 6 Dec 2026 for the single-sided layout.
 `enclosure/case_clam.py` builds one of three versions, chosen with the environment variable `CASE_VARIANT`:
 
 - **room** (default, `out_clam/`): the classroom unit.
-- **office** (`out_clam_office/`): one more small round button, **QUIET**, over PB10 left of TALK. It needs one more printed part, `clam_quiet_button`.
+- **office** (`out_clam_office/`): one more small round button, **QUIET**, over PB11 left of TALK. It needs one more printed part, `clam_quiet_button`.
 - **mobile** (`out_clam_mobile/`): the network cable plugs in from outside. A keystone RJ45 coupler (the snap-in kind for wall plates) clicks into the bottom wall, and a short flat patch lead (about 15 cm) goes from it to the board's jack inside. The back plate has no cable hole. The opening is the usual keystone size from published drawings and is NOT test fitted: print the bottom edge alone first and try the coupler.
 
 All three: the face is thinned to 1.2 mm from the inside in front of the people sensor (2.0 mm of ASA is close to the thickness that reflects 24 GHz most).

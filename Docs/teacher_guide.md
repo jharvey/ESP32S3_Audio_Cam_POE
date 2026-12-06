@@ -33,7 +33,8 @@ A light on the unit *(planned)* pulses slowly for a call to your room and flashe
 ## Setting the room number (new or replacement unit)
 
 1. Take the front cover off.
-2. Hold the small **SETUP** button inside for 3 seconds. The first digit blinks.
+2. Hold the **SETUP** switch on the board for 3 seconds (the board names each switch; SETUP is the top one at the
+   left edge, above QUIET). The first digit blinks.
 3. Press **UP** or **DOWN** to change the blinking digit, **MODE** to move to the next digit.
 4. Press **MODE** on the last digit to save. The unit restarts on its new number.
 5. Put the cover back. The number stays, even through power cuts.

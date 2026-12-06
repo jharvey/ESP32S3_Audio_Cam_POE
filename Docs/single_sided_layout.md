@@ -16,9 +16,9 @@ is right.
 | Below the display | VOL+ PB13 (89.5, 78.5) and VOL- PB14 (106.3, 78.5); J20 speaker plug; H1 (97.4, 84.2) |
 | Right edge | J1 USB-C (146.4, 73.8) with U3; CN1 audio jack (144.3, 86.0); U15 amplifier and J10 speaker; CARD1 microSD (142.8, 100.2); ANT1 (148.8, 116.8); D9 status LED; RST2 and BOOT1 |
 | Middle | U7 ESP32-S3 (121.3, 103.5) with U13 flash and Y1; FPC1 camera connector (91.0, 98.2); U5/U6 camera LDOs; U12 temperature sensor |
-| Left middle | the camera lane and heatsink pad (54-72 x 90-106); buttons QUIET PB10, TALK PB1, LOCKDOWN PB12 (y 109.8), TALK PB11, MODE PB2, DOWN PB7 (y 122.0); U22 TCA9555 between them |
+| Left middle | the camera lane and heatsink pad (54-72 x 90-106); buttons SETUP PB10, MODE PB1, UP PB12 (y 109.8, under the cover), QUIET PB11, TALK PB2, OFFICE PB7 (y 122.0); functions as of 6 Dec 2026, set in `Panel.h`; U22 TCA9555 between them |
 | Bottom left | power: U18 AXP2101 (73.8, 140.9), U1 buck, PB3 POWER, J14-J16; H3 (62.6, 116.2) |
-| Bottom middle | OFFICE PB5 (79.6, 134.2); J21 LD2410C and J22 LD2450 radar connectors; U9 W5500 (112.0, 128.5) and X1; H4 (112.0, 144.0) |
+| Bottom middle | DOWN PB5 (79.6, 134.2); the red LOCKDOWN button is PB4 (117.5, 116.3); J21 LD2410C and J22 LD2450 radar connectors; U9 W5500 (112.0, 128.5) and X1; H4 (112.0, 144.0) |
 | Bottom right | PoE line side: T1, J9 RJ45 (129.2, 142.6) facing down, U14 PoE module on the back (128.9, 129.1), bridges D5-D7 |
 | Back | BT1 18650 holder (62.2, 99.5, along the left side) and U14 |
 

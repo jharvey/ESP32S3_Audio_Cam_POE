@@ -67,7 +67,7 @@ FACE_R = 2.5     # rounding of the front edge
 CARD_W, CARD_H = 80.0, 42.0   # the use card (paper or laminated, up to 0.8 mm thick), in the area below the board
 CARD_TOP = 103.5 # its top edge, below the jack's bump (KiCad y); it slides down into its holder from above
 CARD_RAIL, CARD_LIP, CARD_SLOT = 2.4, 2.0, 0.9   # rail width, how far the rail grips over the card, room for the card
-# The red LOCKDOWN button: a round red cap over PB12 (U22 P14), right of TALK in the upper switch row (Dec 2026 layout).
+# The red LOCKDOWN button: a round red cap over PB4 (U22 P16), right of OFFICE (6 Dec 2026 layout).
 # The lid has a notch at the left microphone port only if it reaches the port.
 # inside a raised rim, under a clear flip-up lid. The lid is laser cut from 2 mm clear acrylic (out_clam/lid.dxf):
 # it hangs on two ears in the hinge posts, falls shut by its own weight and opens to about 135 degrees.
@@ -111,9 +111,7 @@ RADAR_AT = (50.0, 122.0)                   # its middle (KiCad x, y): left of th
 RADAR_GAP = 6.0                            # room between the module's front and the inside of the face: about half a wavelength at 24 GHz (6.2 mm)
 RADAR_THIN = 1.2  # the face is thinned to this in front of the sensor, from the inside. 24 GHz passes a thin wall best:
                   # 2.0 mm of ASA is close to a quarter wave in the plastic (about 1.8 mm), which reflects most
-# office version: a small round QUIET cap over PB10, the top switch of the left column (wired to U22 P05 since 4 Dec). It sits above
-# the lockdown lid's hinge, between the two hinge posts and left of the microphone port. The switches between TALK and
-# OFFICE are only 9.5 mm apart, too close for a cap of their own.
+# office version: a small round QUIET cap over PB11 (U22 P03), at the left end of the TALK / OFFICE row.
 QUIET_D, QUIET_FL, QUIET_PROUD = 5.5, 7.1, 0.8   # cap, its flange behind the face, how far it stands out
 # Volume, all versions: two small round caps right of the display (right of the LED driver U11), VOL+ over PB13 above
 # VOL- over PB14 (U22 P01 and P00 since 4 Dec), well away from TALK and OFFICE. "+" and "-" are engraved in the caps, VOL in the face.
@@ -138,12 +136,13 @@ CAM_D = 10.0     # camera lens opening (10 mm: TALK's cap is 14 mm from the lens
 
 def Y(y): return -y  # KiCad y -> model y
 def part(r): return B["parts"].get(r)
-# Buttons: each cap is centred over its switch (board_features.json). Dec 2026 layout: TALK = PB1, OFFICE = PB5 (net
-# /BTN.DOWN, which Panel.h maps to OFFICE), LOCKDOWN = PB12, QUIET = PB10, VOL+ = PB13, VOL- = PB14. PB2 (MODE), PB7 (DOWN),
-# PB4 (UP) and PB11 (a second TALK) stay under the cover.
-TALK_AT = (part("PB1")["x"], part("PB1")["y"])
-OFFICE_AT = (part("PB5")["x"], part("PB5")["y"])
-RED_AT = (part("PB12")["x"], part("PB12")["y"])   # the third switch of the left column: low enough that the hinge is clear of the microphone
+# Buttons: each cap is centred over its switch (board_features.json). Layout of 6 Dec 2026, one row centred under the
+# display: TALK = PB2 and OFFICE = PB7 side by side (16.4 mm apart), LOCKDOWN = PB4 to their right under its lid, and in
+# the office case QUIET = PB11 left of TALK. VOL+ = PB13, VOL- = PB14. Under the cover, with no cap and no hole (they need
+# the cover off): SETUP = PB10, MODE = PB1, UP = PB12, DOWN = PB5. The firmware's map is firmware/src/board/Panel.h.
+TALK_AT = (part("PB2")["x"], part("PB2")["y"])
+OFFICE_AT = (part("PB7")["x"], part("PB7")["y"])
+RED_AT = (part("PB4")["x"], part("PB4")["y"])   # right of the row, between OFFICE and the status light
 SD_OPEN = False   # microSD is reached only with the cover off
 def box_of(r, grow=0.0):
     x0, y0, x1, y1 = part(r)["box"]
@@ -251,15 +250,15 @@ cover = cover.cut(slab(d[0], d[1], d[2], d[3], Z_FACE - 1, Z_TOP + 1))
 # a box from the face down to the display, so you see the digits and not the inside of the case
 DISP_TOP = 4.16  # height of the display above the board (its 3D model; the parts list says 3.85)
 cover = cover.union(slab(d[0] - 1.2, d[1] - 1.2, d[2] + 1.2, d[3] + 1.2, DISP_TOP + 0.3, Z_FACE).cut(slab(d[0], d[1], d[2], d[3], DISP_TOP, Z_FACE + 1)))
-# TALK (PB1) and OFFICE (PB7): a guide under the face, bored for the caps
+# TALK (PB2) and OFFICE (PB7): a guide under the face, bored for the caps
 btn = [TALK_AT, OFFICE_AT]
 FW, FH = BTN_W + 2 * BTN_FLANGE, BTN_H + 2 * BTN_FLANGE
 for bx, by in btn: cover = cover.union(rrect(FW + 2.8, FH + 2.8, BTN_R + 2.2, Z_FACE - GUIDE_H, Z_FACE, bx, by + CAP_DY))
 for bx, by in btn:
     cover = cover.cut(rrect(FW + 0.4, FH + 0.4, BTN_R + 1.0, Z_FACE - GUIDE_H - 1, Z_FACE - 0.01, bx, by + CAP_DY))
     cover = cover.cut(rrect(BTN_W + 0.4, BTN_H + 0.4, BTN_R + 0.2, Z_FACE - 1, Z_TOP + 1, bx, by + CAP_DY))
-# office version: the QUIET button, a small round cap over PB10
-QUIET_AT = (part("PB10")["x"], part("PB10")["y"]) if part("PB10") else (5.35, 6.35)   # from the board file (PB10 at 55.35, 56.35)
+# office version: the QUIET button, a small round cap over PB11
+QUIET_AT = (part("PB11")["x"], part("PB11")["y"])   # left end of the TALK / OFFICE row
 if VARIANT == "office":
     qbx, qby = QUIET_AT
     cover = cover.union(cyl(qbx, qby, QUIET_FL + 3.0, Z_FACE - GUIDE_H, Z_FACE))
@@ -280,16 +279,18 @@ if VARIANT == "mobile":
 # above the ear and its split pin clicks in behind the face (a barb, as on the push buttons of the FPGA camera case).
 # After that the lid cannot be taken off without opening the case. The clips leave the upper half of each post free,
 # which is where the lid's shoulders land when it is flipped up.
-# Everything is placed from the switch (PB12), wherever it is moved.
+# Everything is placed from the switch (PB4), wherever it is moved.
 rx, ry = RED_AT
 LID_X = (rx - 10.0, rx + 10.0)                  # lid body, left and right edge
 HINGE_Y = ry - 8.5                              # hinge axis (KiCad y)
 LID_Y1 = ry + 8.5                               # lid's lower edge
-NECK_X = (rx - 6.5, rx + 6.5)                   # the lid is narrower at the hinge
+NECK_X = (rx - 5.5, rx + 5.5)                   # the lid is narrower at the hinge (11 mm: the right clip must stay clear of the status light)
 RED_DOWN = 0.8                                  # the cap's top is this far below the face
 Z_AX = Z_TOP + LID_T / 2                        # hinge axis: the middle of the lid's thickness
 cover = cover.union(cyl(rx, ry, RED_FL + 3.0, Z_FACE - GUIDE_H, Z_FACE))
 cover = cover.cut(cyl(rx, ry, RED_FL + 0.4, Z_FACE - GUIDE_H - 1, Z_FACE - 0.01)).cut(cyl(rx, ry, RED_D + 0.5, Z_FACE - 1, Z_TOP + 1))
+if part("J3"):   # the 2-pin header J3 stands beside PB4: the guide is cut back round it
+    j3_ = box_of("J3", 0.5); cover = cover.cut(slab(j3_[0], j3_[1], j3_[2], j3_[3], Z_FACE - GUIDE_H - 1, Z_FACE - 0.01))
 cover = cover.cut(cq.Workplane("XY").circle(RED_D / 2 + 0.25).workplane(offset=1.0).circle(RED_D / 2 + 1.25).loft().translate((rx, Y(ry), Z_TOP - 0.99)))   # a bevel round the hole, for the fingertip
 cover = cover.cut(slab(NECK_X[0] - HGAP, HINGE_Y - 2.4, NECK_X[1] + HGAP, HINGE_Y + 0.8, Z_TOP - 1.4, Z_TOP + 1))    # a groove for the lid's tail, which dips as the lid opens
 SCOOP_R, SCOOP_DEEP = 9.0, 1.5   # the finger scoop: a hollow rounded like the inside of a pipe, deepest right under the lid's lower edge and
@@ -312,7 +313,7 @@ for side_, (x0_, x1_) in ((-1, (NECK_X[0] - HGAP - POST_W, NECK_X[0] - HGAP)), (
     pxc = (x0_ if side_ < 0 else x1_) + side_ * CLIP_PIN_OUT; pyc = HINGE_Y + 0.5
     cover = cover.cut(cyl(pxc, pyc, CLIP_PIN_D + 0.25, Z_FACE - 1, Z_TOP + 1))                       # the hole the pin clicks into
     cover = cover.cut(cyl(pxc, pyc, CLIP_BARB_D + 1.2, Z_FACE - 3.4, Z_FACE - 0.01))                # room for its barb behind the face (TALK's guide is close)
-    xa, xb = min(x0_, pxc - 3.0), max(x1_, pxc + 3.0)
+    xa, xb = min(x0_, pxc - 2.6), max(x1_, pxc + 2.6)
     c_ = slab(xa, HINGE_Y - 1.5, xb, HINGE_Y + 3.2, Z_AX + 2.6, Z_AX + 4.2).edges("|Z").fillet(1.0)                          # cap
     c_ = c_.union(slab(max(x0_ + 0.1, NECK_X[0] - EAR - 0.6), HINGE_Y - 1.25, min(x1_ - 0.1, NECK_X[1] + EAR + 0.6), HINGE_Y + 1.25, Z_AX + 1.9, Z_AX + 2.7))   # tongue in the notch, just clear of the ear
     pin = cyl(pxc, pyc, CLIP_PIN_D, Z_FACE - 0.15, Z_AX + 2.7)
@@ -479,7 +480,7 @@ if RADAR:
 # ---- looks: an engraved ring round the speaker and round the status light, a bevel on the camera opening ------
 def ring(x, y, d_out, width):
     return cyl(x, y, d_out, Z_TOP - LABEL_DEPTH, Z_TOP + 1).cut(cyl(x, y, d_out - 2 * width, Z_TOP - LABEL_DEPTH - 1, Z_TOP + 2))
-rings = ([ring(part("D9")["x"], part("D9")["y"], 7.0, 0.8)] if part("D9") else [])
+rings = ([ring(part("D9")["x"], part("D9")["y"], 7.0, 0.8)] if part("D9") and abs(part("D9")["x"] - RED_AT[0]) > 20 else [])   # no ring when the lid's clip is beside the light
 for e_ in rings: cover = cover.cut(e_)
 # the paint in the engraving, for the pictures only: a thin layer on the bottom of every engraved shape
 paint = None
@@ -537,7 +538,9 @@ board = board.union(slab(u14[0], u14[1], u14[2], u14[3], -PCB_T - POE_H, -PCB_T)
 if BATTERY:
     bt = box_of("BT1"); board = board.union(slab(bt[0], bt[1], bt[2], bt[3], -PCB_T - BT_H, -PCB_T))
 dd = box_of("DISP1"); board = board.union(slab(dd[0], dd[1], dd[2], dd[3], 0, DISP_TOP))
-for bx, by in btn + [RED_AT] + VOL_AT + ([QUIET_AT] if VARIANT == "office" else []): board = board.union(slab(bx - 2.0, by - 2.0, bx + 2.0, by + 2.0, 0, SW_TOP))
+UNDER_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB1", "PB5", "PB10", "PB11", "PB12", "RST2") if part(r_)]   # switches with no cap: they must stay clear of the cover
+for bx, by in btn + [RED_AT] + VOL_AT + UNDER_AT: board = board.union(slab(bx - 2.0, by - 2.0, bx + 2.0, by + 2.0, 0, SW_TOP))
+if part("J3"): board = board.union(slab(*box_of("J3")[:2], *box_of("J3")[2:], 0, 6.1))   # 2-pin header: HEIGHT ASSUMED (2.5 mm body + pins), check the part fitted
 if BAY >= 30:  # the RJ45 plug with its boot
     board = board.union(slab(j9[0] + 4, j9[3] - 1, j9[2] - 4, j9[3] + 24, *((-PCB_T - 8.4, -PCB_T - 0.4) if J9_BACK else (0.5, 8.4))))
 
@@ -567,6 +570,14 @@ for name, a, b in (("cover/board", cover, board), ("cover/back", cover, back), (
     if v > 0.005:
         bb_ = i_.val().BoundingBox(); where = "  at KiCad x %.1f..%.1f, y %.1f..%.1f, z %.1f..%.1f" % (bb_.xmin, bb_.xmax, -bb_.ymax, -bb_.ymin, bb_.zmin, bb_.zmax)
     print("overlap %-22s %.2f mm3%s" % (name, v, where))
+# SETUP is PB10: it must be out of reach with the cover on (no hole above it) and free to press with the cover off.
+if part("PB10"):
+    sx_, sy_ = part("PB10")["x"], part("PB10")["y"]
+    col_ = slab(sx_ - 2.0, sy_ - 2.0, sx_ + 2.0, sy_ + 2.0, SW_TOP + 0.01, Z_TOP + 1).intersect(cover)
+    skin_ = slab(sx_ - 2.0, sy_ - 2.0, sx_ + 2.0, sy_ + 2.0, Z_FACE + 0.3, Z_TOP - 0.3).intersect(cover)
+    shut_ = skin_.vals() and abs(skin_.val().Volume() - 16.0 * (FACE - 0.6)) < 0.05
+    gap_ = col_.val().BoundingBox().zmin - SW_TOP if col_.vals() else -1
+    print("SETUP (PB10) at KiCad %.1f, %.1f: %s, %.1f mm of air over the switch" % (sx_ + 50, sy_ + 50, "cover closed above it" if shut_ else "WARNING: HOLE IN THE COVER ABOVE IT", gap_))
 
 # ---- preview pictures ------------------------------------------------------------------------------------
 import vtk
