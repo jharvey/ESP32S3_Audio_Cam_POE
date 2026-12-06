@@ -50,7 +50,7 @@ recorded from the simulator are listed in [Docs/videos](Docs/videos/README.md).
 
 ## State
 
-Pre-hardware (30 Nov 2026). No board has been made yet, so nothing here has run on real
+Pre-hardware (6 Dec 2026). No board has been made yet, so nothing here has run on real
 hardware.
 
 - **Firmware 0.5.8:** builds for the ESP32-S3, and the simulator self-test passes (534 checks). The radio
@@ -58,8 +58,8 @@ hardware.
 - **Board:** every assembled part is placed on the top side of a 4-layer board, and every net is
   routed (6 Dec 2026). The design-rule check still lists placement items and a few loose scraps of ground
   fill ([Docs/single_sided_layout.md](Docs/single_sided_layout.md)). Not yet reviewed for an order.
-- **Cases:** three versions (room, office, mobile) are modelled for an earlier layout and need updating to
-  the current board; none has been printed and test fitted.
+- **Cases:** three versions (room, office, mobile) are modelled for the current board (6 Dec 2026); none has
+  been printed and test fitted.
 - **Not yet tested:** audio on a real speaker and microphones, the lockdown voice, LoRa range and
   interop with other Reticulum radios, and the 1500 V isolation test on the PoE side.
 

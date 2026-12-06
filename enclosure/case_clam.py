@@ -32,8 +32,8 @@ BT_H = 20.5      # holder with a cell in it, above the board. The holder alone i
                  # of the cell ends up is AN ESTIMATE, measure one
 POE_H = 13.85    # PoE module U14, on the back of the board: 13.35 +/- 0.5 mm (SDAPO DP9900M drawing, page 7)
 BACK_H = (BT_H if BATTERY else POE_H) + 0.55    # room behind the board
-FRONT_H = 6.55 + 0.55   # room in front of the board: the Ethernet transformer T1 (6.55 mm, its 3D model) is the tallest
-                 # part there, apart from the RJ45 J9 (8.85 mm), which gets a raised bump in the face (JACK_BUMP).
+FRONT_H = 8.85 + 0.55   # room in front of the board: the RJ45 J9 (8.85 mm, HCTL drawing) is the tallest part there. With the
+                 # jack at the lower right of the board since Dec 2026 the whole face clears it, so the face is flat (no JACK_BUMP step).
                  # The 3-pin headers J5-J8 must be left off or fitted lying down (upright they are about 8.5 mm).
 BAY = 48.0       # room below the board for the RJ45 plug and the cable's bend (0 = no bay)
 LIP_T, LIP_H = 1.6, 4.0   # lip on the back plate that the cover fits around
@@ -51,8 +51,8 @@ SNAP_X = (20.0, 60.0)     # two snap tongues at the bottom: the cover clicks shu
 SNAP_W, SNAP_T, SNAP_H = 10.0, 1.2, 10.5
 SNAP_Z = 9.0     # height of the snap ridge above the back plate
 SNAP_R = 0.7     # ridge radius; it sits 0.5 mm into a groove in the cover wall
-KNOCK_X = (46.0, 54.0)    # thin spot in the bottom wall to break out for a cable run on the wall surface
-BTN_W, BTN_H = 14.0, 9.5   # button cap: a rounded rectangle, 0.375 in tall
+KNOCK_X = (74.0, 82.0)    # thin spot in the bottom wall to break out for a cable run on the wall surface (under the plug)
+BTN_W, BTN_H = 10.5, 9.5   # button cap: a rounded rectangle, 0.375 in tall; 10.5 mm wide so TALK clears the LOCKDOWN lid (switches 16.4 mm apart)
 BTN_R = 2.0      # its corner radius
 BTN_FLANGE = 1.0 # rim behind the face that keeps the cap in
 CAP_DY = 0.0     # the switches now sit under the caps (the row was moved 2.5 mm down on the board, clear of the display)
@@ -67,8 +67,8 @@ FACE_R = 2.5     # rounding of the front edge
 CARD_W, CARD_H = 80.0, 42.0   # the use card (paper or laminated, up to 0.8 mm thick), in the area below the board
 CARD_TOP = 103.5 # its top edge, below the jack's bump (KiCad y); it slides down into its holder from above
 CARD_RAIL, CARD_LIP, CARD_SLOT = 2.4, 2.0, 0.9   # rail width, how far the rail grips over the card, room for the card
-# The red LOCKDOWN button: a round red cap over PB11 (wired to U22 P03 since 4 Dec), which was moved to x 9.5, y 14.0 on the board
-# (U22 has to move out of its way). The lid has a notch at the left microphone port, so it never covers the port.
+# The red LOCKDOWN button: a round red cap over PB12 (U22 P14), right of TALK in the upper switch row (Dec 2026 layout).
+# The lid has a notch at the left microphone port only if it reaches the port.
 # inside a raised rim, under a clear flip-up lid. The lid is laser cut from 2 mm clear acrylic (out_clam/lid.dxf):
 # it hangs on two ears in the hinge posts, falls shut by its own weight and opens to about 135 degrees.
 RED_D, RED_FL = 14.0, 15.6   # red cap and its flange behind the face
@@ -87,12 +87,13 @@ SERVO_W, SERVO_L, SERVO_BODY_H = 12.2, 22.7, 22.7   # body: across, along, tall 
 SERVO_EAR, SERVO_EAR_Z, SERVO_EAR_T = 4.7, 15.9, 2.5  # each ear sticks out this far; its underside is this high above the bottom
 SERVO_SHAFT_IN = 5.9   # shaft axis from the nearer end of the body
 SERVO_TOP = 30.0       # bottom of the body to the tip of the shaft
-PIVOT = (-6.9, 51.5)   # shaft axis (KiCad x, y): beside the board, as high as the audio jack's opening allows
-PAD_D, PAD_T, ARM_W = 15.0, 1.2, 6.0   # the disc over the lens, paddle thickness, arm width
+PIVOT = (-6.9, 50.0)   # shaft axis (KiCad x, y): beside the board, level with the camera (lens at about x 13, y 48)
+PAD_D, PAD_T, ARM_W = 11.6, 1.2, 6.0   # the disc over the lens (0.8 mm past the opening all round; TALK's cap is 0.4 mm beyond it), paddle thickness, arm width
 SHUT_GAP = 2.0         # room between the lens and the face that the paddle turns in
 POD_X0 = -15.5         # inside of the case's left wall (it was -GAP before the servo)
-POD_Y = (40.5, 80.5)   # where the servo and the paddle are (KiCad y)
-SLOT_Y0 = 47.0         # the slot in the left wall runs from here to POD_Y[1]
+POD_Y = (25.0, 72.0)   # where the servo and the paddle are (KiCad y); the paddle now turns up, away from TALK
+SLOT_Y0 = 23.5         # the slot in the left wall that the paddle passes on its way up and out (to SLOT_Y1)
+SLOT_Y1 = 56.5
 CARD_DX = 6.0    # the card holder sits this far right of the board's middle, to leave the lower left of the face for the speaker
 # Box speaker (35 x 25 mm, 4 ohm 3 W, 1.25 mm plug; LCSC C49247004 or the like): in the lower left of the case, beside
 # the Ethernet plug, firing through its own grille. It is as far from the two microphones as the case allows, and the
@@ -106,7 +107,7 @@ SPK2_AT = (-1.9, 124.0)                    # its middle (KiCad x, y)
 # soldered wires are free if its pins are on a long edge (NOT CHECKED on a real module).
 RADAR = True
 RADAR_W, RADAR_H, RADAR_PCB = 22.0, 16.0, 1.0   # across, tall, board thickness
-RADAR_AT = (82.0, 120.0)                   # its middle (KiCad x, y)
+RADAR_AT = (50.0, 122.0)                   # its middle (KiCad x, y): left of the RJ45 plug, which is at the lower right since Dec 2026
 RADAR_GAP = 6.0                            # room between the module's front and the inside of the face: about half a wavelength at 24 GHz (6.2 mm)
 RADAR_THIN = 1.2  # the face is thinned to this in front of the sensor, from the inside. 24 GHz passes a thin wall best:
                   # 2.0 mm of ASA is close to a quarter wave in the plastic (about 1.8 mm), which reflects most
@@ -126,23 +127,22 @@ VOL_LEG_X = (-0.2, 0.6)                    # the legs, across the switch (KiCad 
 # mobile version: a keystone RJ45 coupler (the snap-in kind for wall plates, both ends sockets) clicks into the bottom
 # wall from inside; a short flat patch lead (about 15 cm) goes from its inner end to J9. THE OPENING IS THE USUAL
 # KEYSTONE SIZE FROM PUBLISHED DRAWINGS, NOT TEST FITTED: print the cover's bottom edge alone first and try your coupler.
-KEY_X = 75.0                # middle of the coupler (KiCad x): right of the plug, clear of the board's post and the snaps
+KEY_X = 47.5                # middle of the coupler (KiCad x): left of the plug (J9 at x 79), between the cover screw and the right snap
 KEY_W, KEY_H = 14.9, 16.4   # the opening in the outer skin of the wall
 KEY_H_IN = 19.6             # ... and behind that skin, where the coupler's two catches spread
 KEY_SKIN = 1.8              # thickness the catches grip
 KEY_ZC = -10.7              # middle of the coupler above the board's front face (it lies behind the board's plane)
 KEY_L = 35.0                # coupler length, for the fit check only (30 to 36 mm, by maker)
 MIC_D = 1.5      # microphone ports
-CAM_D = 12.0     # camera lens opening
+CAM_D = 10.0     # camera lens opening (10 mm: TALK's cap is 14 mm from the lens since Dec 2026)
 
 def Y(y): return -y  # KiCad y -> model y
 def part(r): return B["parts"].get(r)
-# Buttons, spread out, each cap centred over a switch that is already on the board. The row under the display is
-# PB7 (x 23.50), PB1 (33.05), PB2 (42.50), PB4 (51.95), PB5 (61.45), all at y 25.49.
-# TALK on the left is PB1 (wired as TALK). OFFICE on the right is over PB5, which is wired as DOWN today:
-# the firmware (or the board) has to make that switch the OFFICE button.
+# Buttons: each cap is centred over its switch (board_features.json). Dec 2026 layout: TALK = PB1, OFFICE = PB5 (net
+# /BTN.DOWN, which Panel.h maps to OFFICE), LOCKDOWN = PB12, QUIET = PB10, VOL+ = PB13, VOL- = PB14. PB2 (MODE), PB7 (DOWN),
+# PB4 (UP) and PB11 (a second TALK) stay under the cover.
 TALK_AT = (part("PB1")["x"], part("PB1")["y"])
-OFFICE_AT = (61.45, TALK_AT[1])
+OFFICE_AT = (part("PB5")["x"], part("PB5")["y"])
 RED_AT = (part("PB12")["x"], part("PB12")["y"])   # the third switch of the left column: low enough that the hinge is clear of the microphone
 SD_OPEN = False   # microSD is reached only with the cover off
 def box_of(r, grow=0.0):
@@ -179,7 +179,14 @@ l0 = (XL_IN + FIT, YT_IN + FIT, XR_IN - FIT, YB_IN - FIT)
 lip = slab(l0[0], l0[1], l0[2], l0[3], Z_FLOOR, Z_FLOOR + LIP_H).edges("|Z").fillet(CORNER_R - WALL - FIT).cut(
       slab(l0[0] + LIP_T, l0[1] + LIP_T, l0[2] - LIP_T, l0[3] - LIP_T, Z_FLOOR - 1, Z_FLOOR + LIP_H + 1).edges("|Z").fillet(CORNER_R - WALL - FIT - LIP_T))
 back = back.union(lip)
+def under_back_part(hx, hy):                    # a hole behind a part on the back of the board (BT1, U14) gets no post
+    for r_ in ("BT1", "U14"):
+        p_ = B["parts"].get(r_)
+        if p_ and p_["back"] and p_["box"][0] - POST_D / 2 < hx < p_["box"][2] + POST_D / 2 and p_["box"][1] - POST_D / 2 < hy < p_["box"][3] + POST_D / 2:
+            print("NO POST: board hole at %.1f, %.1f is behind %s (move the hole)" % (hx, hy, r_)); return True
+    return False
 for hx, hy in B["holes"]:                       # posts for the board
+    if BATTERY and under_back_part(hx, hy): continue
     back = back.union(cyl(hx, hy, POST_D, Z_FLOOR, -PCB_T)).cut(cyl(hx, hy, PILOT_D, Z_FLOOR + 1.0, 0))
 for hx in HOOK_X:                               # hooks at the top, pointing up into pockets in the cover wall
     back = back.union(slab(hx - HOOK_W / 2, YT_IN - 1.5, hx + HOOK_W / 2, YT_IN + FIT + LIP_T, Z_FLOOR + 1.5, Z_FLOOR + LIP_H))
@@ -205,7 +212,7 @@ for y in (H / 2 - BOX_PITCH / 2, H / 2 + BOX_PITCH / 2):
     back = back.cut(slot(W / 2, y, 4.0, 0, 1.5))
 # the cable comes through a hole in the bay, right behind the plug, and goes straight into the wall
 if BAY >= 30 and VARIANT != "mobile":       # (a mobile unit has no wall behind it: its back is closed)
-    back = back.cut(slab(40, H + 6, 62, H + 32, Z_BACK - 1, Z_FLOOR + 1).edges("|Z").fillet(4.0))
+    back = back.cut(slab(j9[0] - 1, H + 6, j9[2] + 1, H + 32, Z_BACK - 1, Z_FLOOR + 1).edges("|Z").fillet(4.0))   # under the plug
 if VARIANT == "mobile":                     # gap in the lip where the coupler sits in the cover's bottom wall
     back = back.cut(slab(KEY_X - KEY_W / 2 - 1.5, YB_IN - FIT - LIP_T - 0.1, KEY_X + KEY_W / 2 + 1.5, YB_IN, Z_FLOOR, Z_FLOOR + LIP_H + 1))
 
@@ -258,7 +265,7 @@ if VARIANT == "office":
     cover = cover.union(cyl(qbx, qby, QUIET_FL + 3.0, Z_FACE - GUIDE_H, Z_FACE))
     cover = cover.cut(cyl(qbx, qby, QUIET_FL + 0.4, Z_FACE - GUIDE_H - 1, Z_FACE - 0.01)).cut(cyl(qbx, qby, QUIET_D + 0.5, Z_FACE - 1, Z_TOP + 1))
 # volume: VOL- (PB14) and VOL+ (PB13), small round caps right of the display
-VOL_AT = [(part(r_)["x"], part(r_)["y"]) if part(r_) else d_ for r_, d_ in (("PB14", (83.8, 19.4)), ("PB13", (83.8, 10.75)))]   # from the board file (PB14 at 133.8, 69.4; PB13 at 133.8, 60.75)
+VOL_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB14", "PB13")]   # from the board file (Dec 2026: PB13 at 89.5, 78.5 and PB14 at 106.25, 78.5, below the display)
 for vx, vy in VOL_AT: cover = cover.union(cyl(vx, vy, VOL_FL + 3.0, Z_FACE - GUIDE_H, Z_FACE))
 for vx, vy in VOL_AT: cover = cover.cut(cyl(vx, vy, VOL_FL + 0.4, Z_FACE - GUIDE_H - 1, Z_FACE - 0.01)).cut(cyl(vx, vy, VOL_D + 0.5, Z_FACE - 1, Z_TOP + 1))
 # mobile version: the opening for the keystone coupler in the bottom wall
@@ -304,6 +311,7 @@ clip_parts = []
 for side_, (x0_, x1_) in ((-1, (NECK_X[0] - HGAP - POST_W, NECK_X[0] - HGAP)), (1, (NECK_X[1] + HGAP, NECK_X[1] + HGAP + POST_W))):
     pxc = (x0_ if side_ < 0 else x1_) + side_ * CLIP_PIN_OUT; pyc = HINGE_Y + 0.5
     cover = cover.cut(cyl(pxc, pyc, CLIP_PIN_D + 0.25, Z_FACE - 1, Z_TOP + 1))                       # the hole the pin clicks into
+    cover = cover.cut(cyl(pxc, pyc, CLIP_BARB_D + 1.2, Z_FACE - 3.4, Z_FACE - 0.01))                # room for its barb behind the face (TALK's guide is close)
     xa, xb = min(x0_, pxc - 3.0), max(x1_, pxc + 3.0)
     c_ = slab(xa, HINGE_Y - 1.5, xb, HINGE_Y + 3.2, Z_AX + 2.6, Z_AX + 4.2).edges("|Z").fillet(1.0)                          # cap
     c_ = c_.union(slab(max(x0_ + 0.1, NECK_X[0] - EAR - 0.6), HINGE_Y - 1.25, min(x1_ - 0.1, NECK_X[1] + EAR + 0.6), HINGE_Y + 1.25, Z_AX + 1.9, Z_AX + 2.7))   # tongue in the notch, just clear of the ear
@@ -327,11 +335,12 @@ lid_pre = lid_90.translate((0, 0, 7.0))                                       # 
 # engraved labels under the buttons
 def label(txt, x, y, halign):
     return cq.Workplane("XY").text(txt, LABEL_H, LABEL_DEPTH + 0.5, halign=halign, valign="center", kind="bold").translate((x, Y(y), Z_TOP - LABEL_DEPTH))
-LABEL_Y = TALK_AT[1] + CAP_DY + BTN_H / 2 + 3.0   # every button's name is written under it, on one line
 def small(txt, x, y): return cq.Workplane("XY").text(txt, LABEL_H, LABEL_DEPTH + 0.5, halign="center", valign="center", kind="bold").translate((x, Y(y), Z_TOP - LABEL_DEPTH))
-engraved = [small("LOCKDOWN", rx + 1.5, LABEL_Y), label("TALK", TALK_AT[0], LABEL_Y, "center"), label("OFFICE", OFFICE_AT[0], LABEL_Y, "center")]
-if VARIANT == "office": engraved.append(small("QUIET", QUIET_AT[0] - 10.8, QUIET_AT[1] - 4.6))   # above and left of its cap, clear of the hinge post
-engraved += [small("VOL", VOL_AT[1][0] - 9.5, (VOL_AT[0][1] + VOL_AT[1][1]) / 2)]   # left of the two caps, over the LED driver
+# each button's name under its own cap; LOCKDOWN under the lid's finger scoop
+engraved = [label("TALK", TALK_AT[0], TALK_AT[1] + BTN_H / 2 + 3.0, "center"), label("OFFICE", OFFICE_AT[0], OFFICE_AT[1] + BTN_H / 2 + 3.0, "center"),
+            small("LOCKDOWN", rx, HINGE_Y - 6.5)]   # above the lid's hinge posts
+if VARIANT == "office": engraved.append(small("QUIET", QUIET_AT[0], QUIET_AT[1] + QUIET_D / 2 + 3.0))   # under its cap
+engraved += [small("VOL", (VOL_AT[0][0] + VOL_AT[1][0]) / 2, (VOL_AT[0][1] + VOL_AT[1][1]) / 2)]   # between the two caps
 for e_ in engraved: cover = cover.cut(e_)
 # microphones: a tube from the face down to just above each mic (gasket goes between), with a small port
 for r in ("U16", "U17"):
@@ -358,11 +367,11 @@ if USB_OPEN and part("J1"):
 if SD_OPEN and part("CARD1"):
     b1 = box_of("CARD1", 0.5); cover = cover.cut(slab(XL - 1, b1[1], XL_IN + 1, b1[3], -0.5, 3.0))
 if part("CN1"):
-    # the audio jack now sits 15 mm inside the left wall, so the opening is big enough for the plug's body to go in
-    b1 = box_of("CN1", 1.0); cover = cover.cut(slab(XL - 1, b1[1], XL_IN + 1, b1[3], -2.5, 6.9).edges("|X").fillet(2.0))
+    # the audio jack is at the right edge of the board (Dec 2026): an opening in the right wall, big enough for the plug's body
+    b1 = box_of("CN1", 1.0); cover = cover.cut(slab(XR_IN - 1, b1[1], XR + 1, b1[3], -2.5, 6.9).edges("|X").fillet(2.0))
 
 # ---- camera shutter: the slot in the left wall that the flag comes out of ----
-cover = cover.cut(slab(POD_X0 - WALL - 1, SLOT_Y0, POD_X0 + 0.1, POD_Y[1], Z_FACE - SHUT_GAP, Z_FACE))
+cover = cover.cut(slab(POD_X0 - WALL - 1, SLOT_Y0, POD_X0 + 0.1, SLOT_Y1, Z_FACE - SHUT_GAP, Z_FACE))
 # finger recess under the lid's lower edge
 # (the finger scoop is cut with the lid's recess, above)
 # the paddle (print one): hub on the servo's shaft, arm, disc
@@ -374,9 +383,15 @@ paddle = paddle.union(cq.Workplane("XY").box(ARM_L, ARM_W, PAD_T, centered=(Fals
 paddle = paddle.union(cq.Workplane("XY").circle(4.5).extrude(PZ1 - (SV_Z0 + SERVO_TOP - 3.1)).translate((0, 0, SV_Z0 + SERVO_TOP - 3.1)))
 paddle = paddle.cut(cq.Workplane("XY").circle(2.4).extrude(5.0).translate((0, 0, SV_Z0 + SERVO_TOP - 3.5)))   # socket for the shaft's spline (fit it to yours)
 A0 = math.degrees(math.atan2(Y(CAM_AT[1]) - Y(PIVOT[1]), CAM_AT[0] - PIVOT[0]))
-def paddle_at(turn):   # 0 = closed, 90 = open, 180 = flag out; it turns downwards, away from the audio jack
-    return paddle.rotate((0, 0, 0), (0, 0, 1), A0 - turn).translate((PIVOT[0], Y(PIVOT[1]), 0))
+def paddle_at(turn):   # 0 = closed, 90 = open, 180 = flag out; it turns upwards, away from the TALK button below the camera
+    return paddle.rotate((0, 0, 0), (0, 0, 1), A0 + turn).translate((PIVOT[0], Y(PIVOT[1]), 0))
 pad_closed, pad_open, pad_flag = paddle_at(0), paddle_at(90), paddle_at(180)
+# clear the paddle's whole swing (closed -> up -> flag) out of the button guides under the face
+sweep = None
+for t_ in range(0, 181, 10):
+    d_ = paddle_at(t_).intersect(slab(XL - 5, YT - 5, XR + 5, YB + 5, PZ0 - 0.3, PZ1 + 0.3))
+    sweep = d_ if sweep is None else sweep.union(d_)
+cover = cover.cut(sweep.translate((0, 0, 0)))
 servo = slab(SV_X0, SV_Y0, SV_X1, SV_Y0 + SERVO_L, SV_Z0, SV_Z0 + SERVO_BODY_H)
 servo = servo.union(slab(SV_X0, SV_Y0 - SERVO_EAR, SV_X1, SV_Y0 + SERVO_L + SERVO_EAR, SV_Z0 + SERVO_EAR_Z, SV_Z0 + SERVO_EAR_Z + SERVO_EAR_T))
 servo = servo.union(cyl(PIVOT[0], PIVOT[1], 11.8, SV_Z0 + SERVO_BODY_H, SV_Z0 + SERVO_BODY_H + 4.0)).union(cyl(PIVOT[0], PIVOT[1], 4.6, SV_Z0, SV_Z0 + SERVO_TOP))
@@ -544,10 +559,14 @@ for name, a, b in (("cover/board", cover, board), ("cover/back", cover, back), (
                    ("coupler/cover", keystone, cover), ("coupler/back", keystone, back), ("coupler/board", keystone, board), ("coupler/radar", keystone, radar), ("coupler/speaker", keystone, speaker2), ("lid/cover", lid, cover), ("lid open/cover", lid_open, cover), ("lid/red", lid, red_at), ("clips/cover", clips, cover), ("clips/lid", clips, lid), ("clips/lid open", clips, lid_open),
                    ("speaker/cover", speaker2, cover), ("speaker/back", speaker2, back), ("speaker/board", speaker2, board), ("speaker way in/cover", speaker_path, cover_nb), ("radar/cover", radar, cover), ("radar/back", radar, back), ("radar/board", radar, board), ("radar way in/cover", radar_path, cover_nb), ("servo/cover", servo, cover), ("servo/back", servo, back), ("servo/board", servo, board),
                    ("paddle closed/cover", pad_closed, cover), ("paddle open/cover", pad_open, cover), ("paddle flag/cover", pad_flag, cover),
-                   ("paddle closed/board", pad_closed, board), ("paddle open/board", pad_open, board), ("paddle/servo", pad_closed, servo)):
+                   ("paddle closed/board", pad_closed, board), ("paddle open/board", pad_open, board), ("paddle/servo", pad_closed, servo),
+                   ("paddle closed/caps", pad_closed, caps), ("paddle open/caps", pad_open, caps), ("paddle flag/caps", pad_flag, caps)):
     if a is None or b is None: continue
-    v = a.intersect(b).val().Volume() if a.intersect(b).vals() else 0.0
-    print("overlap %-22s %.2f mm3" % (name, v))
+    i_ = a.intersect(b); v = i_.val().Volume() if i_.vals() else 0.0
+    where = ""
+    if v > 0.005:
+        bb_ = i_.val().BoundingBox(); where = "  at KiCad x %.1f..%.1f, y %.1f..%.1f, z %.1f..%.1f" % (bb_.xmin, bb_.xmax, -bb_.ymax, -bb_.ymin, bb_.zmin, bb_.zmax)
+    print("overlap %-22s %.2f mm3%s" % (name, v, where))
 
 # ---- preview pictures ------------------------------------------------------------------------------------
 import vtk
@@ -611,9 +630,9 @@ def glass(name):
 orange = (0.95, 0.55, 0.10)
 for tag in ("closed", "open", "flag"):
     shot_at("preview_shutter_%s.png" % tag, [actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("servo_standin", blue), actor("pad_" + tag, orange), glass("clam_cover"), actor("clam_buttons", dark), actor("red_at", red_c)],
-            (8, Y(62), 0), (-30, -25, 190), (0, 1, 0))
+            (8, Y(50), 0), (-30, -25, 190), (0, 1, 0))
     shot_at("preview_shutter_side_%s.png" % tag, [actor("clam_back", grey), actor("clam_cover", beige), actor("pad_" + tag, orange), actor("clam_buttons", dark), actor("red_at", red_c), black_paint(), clear("lid")],
-            (20, Y(62), 0), (-150, -40, 110), (0, 0, 1))
+            (20, Y(50), 0), (-150, -40, 110), (0, 0, 1))
 # the whole case with a see-through front, to look at the inside and the outside together
 def seen(pad="pad_closed"):
     return [actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("servo_standin", blue), actor("speaker_standin", (0.15, 0.15, 0.17)), actor(pad, orange), actor("clam_buttons", dark),

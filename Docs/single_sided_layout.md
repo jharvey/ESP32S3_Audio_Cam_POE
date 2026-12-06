@@ -3,6 +3,28 @@
 Goal: every JLC-assembled part on one side, on a 4-layer board, with all v0.1b features kept, plus a room-number
 switch. Started from `kicad10-port` at 981c517.
 
+## Current state (6 Dec 2026, board v0.2)
+
+Fully routed (see "Routing finished" below); 100 x 100 mm (KiCad 50, 50 to 150, 150), 4 layers. The tables further down
+("What changed", "Layout") describe the November placement and are kept as history; where they disagree, this table
+is right.
+
+| Region | Parts (KiCad x, y) |
+|---|---|
+| Top edge | U16 and U17 microphones (61.0, 53.1) and (126.8, 53.5); DISP1 display (98.0, 63.0) with U11 TM1637 left of it; U19 LoRa (127.7, 65.8); ANT3 on the right edge |
+| Upper left | servo headers J5-J8 (x 57, y 62-72), J11-J13, U20 PCA9685 and U21 TCA9555, the lamp FETs Q3-Q8 and their outputs J17-J19 |
+| Below the display | VOL+ PB13 (89.5, 78.5) and VOL- PB14 (106.3, 78.5); J20 speaker plug; H1 (97.4, 84.2) |
+| Right edge | J1 USB-C (146.4, 73.8) with U3; CN1 audio jack (144.3, 86.0); U15 amplifier and J10 speaker; CARD1 microSD (142.8, 100.2); ANT1 (148.8, 116.8); D9 status LED; RST2 and BOOT1 |
+| Middle | U7 ESP32-S3 (121.3, 103.5) with U13 flash and Y1; FPC1 camera connector (91.0, 98.2); U5/U6 camera LDOs; U12 temperature sensor |
+| Left middle | the camera lane and heatsink pad (54-72 x 90-106); buttons QUIET PB10, TALK PB1, LOCKDOWN PB12 (y 109.8), TALK PB11, MODE PB2, DOWN PB7 (y 122.0); U22 TCA9555 between them |
+| Bottom left | power: U18 AXP2101 (73.8, 140.9), U1 buck, PB3 POWER, J14-J16; H3 (62.6, 116.2) |
+| Bottom middle | OFFICE PB5 (79.6, 134.2); J21 LD2410C and J22 LD2450 radar connectors; U9 W5500 (112.0, 128.5) and X1; H4 (112.0, 144.0) |
+| Bottom right | PoE line side: T1, J9 RJ45 (129.2, 142.6) facing down, U14 PoE module on the back (128.9, 129.1), bridges D5-D7 |
+| Back | BT1 18650 holder (62.2, 99.5, along the left side) and U14 |
+
+Mounting holes: H1 (97.4, 84.2), H2 (135.4, 53.8), H3 (62.6, 116.2), H4 (112.0, 144.0). **H3 is behind the battery
+holder BT1** on the back, so the case gives it no post.
+
 ## What changed
 
 | Area | Change |
@@ -954,8 +976,8 @@ with DRC errors still at the original 15.
   are COM fill scraps: KiCad's connectivity check shows every pad on its plane; removing floating islands in the
   COM zone settings would clear them.
 - **3D:** every part's 3D model resolves; a full board STEP is on M: (`exports/board_20261206.step`).
-  `enclosure/board_features.json` is refreshed from this board. The case scripts still hard-code the earlier
-  layout (OFFICE position, jack opening on the left wall, camera pod), so the case models were not regenerated.
+  `enclosure/board_features.json` is refreshed from this board and the three case versions are rebuilt for it
+  (see `case_and_cost_notes.md`, "6 Dec rework").
 
 ## USB and RF routing (4 Dec 2026)
 

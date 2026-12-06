@@ -1,16 +1,17 @@
 # Case and JLC cost notes (23 Nov 2026)
 
 Suggestions for the 3D-printed case and for lowering the JLCPCB order cost. Board positions are from
-`ESP32S3_Audio_Cam_POE.kicad_pcb` (mm, board origin at the top-left corner, about 100 x 112 mm).
+`ESP32S3_Audio_Cam_POE.kicad_pcb` in KiCad coordinates (mm; the board is 100 x 100 mm, from 50, 50 to 150, 150).
+Positions updated 6 Dec 2026 for the single-sided layout.
 
 ## 3D case
 
 ### Sound (matters most for echo)
 - **Separate, sealed chambers** for the speaker and for each mic; gasket (foam or TPU) between the case and the
   board around each mic port. Sound reaching a mic through the inside of the case can't be cancelled well.
-- **Mic ports over U16 (64.0, 55.8) and U17 (136.7, 55.6)**, top corners, about 1 mm holes with acoustic mesh.
+- **Mic ports over U16 (61.0, 53.1) and U17 (126.8, 53.5)**, top corners, about 1 mm holes with acoustic mesh.
   Check the MSM261DGT003 datasheet for which side its port is on (top or through the board) before placing them.
-- **Speaker away from the mics, facing the room.** It plugs into J10 (64.4, 91.1) on the left, near U16. A speaker
+- **Speaker away from the mics, facing the room.** It plugs into J10 (138.1, 83.1) on the right (or J20). A speaker
   at the bottom centre puts both mics about 100 mm from it (`firmware/tools/echo_predict.py --speaker X,Y`). In a
   classroom the reverb dominates, so this helps less than the sealed chambers (see `echo_prediction.md` on the
   firmware branch).
@@ -19,11 +20,13 @@ Suggestions for the 3D-printed case and for lowering the JLCPCB order cost. Boar
 - Re-run auto-tune after the board goes in the case (`unit_tool.py tune auto`).
 
 ### Front panel
-- **Display window** over DISP1 (78.6-116.7 x 50.9-72.7), with a smoked or tinted insert.
-- **Button plungers** for PB1, PB2, PB4, PB5 (row at y 78.5), PB7 (73.5, 78.5), PB8/PB9 (103/111.5, 84.2) and
-  PB10-PB12 (column at x 73.5, y 59.5 / 65.5 / 71.5). Any of PB1 and PB7-PB12 talks, so one big TALK cap can press
-  two or three of them.
-- **Hidden SETUP button PB6 (83, 84.2):** no plunger; reachable only with the front cover off.
+- **Display window** over DISP1 (79.0-117.0 x 52.1-73.9), with a smoked or tinted insert.
+- **Caps through the face** (each over its own switch, the labels are also on the board's silk):
+  TALK PB1 (71.4, 109.8), LOCKDOWN PB12 (87.8, 109.8) under the clear lid, OFFICE PB5 (79.6, 134.2),
+  VOL+ PB13 (89.5, 78.5) and VOL- PB14 (106.3, 78.5) below the display, and in the office case QUIET PB10 (55.0, 109.8).
+- **Under the cover:** a second TALK PB11 (55.0, 122.0), MODE PB2 (71.4, 122.0), DOWN PB7 (87.8, 122.0), UP PB4
+  (117.5, 116.3), POWER PB3 (53.6, 138.1) for the AXP2101, RESET RST2 and BOOT BOOT1. There is no hidden SETUP switch
+  on this board (PB6 is not fitted).
 - **Room number** printed or engraved on the front, and on the inside of the camera cover (the cover self-test
   reads it).
 
@@ -34,22 +37,39 @@ Suggestions for the 3D-printed case and for lowering the JLCPCB order cost. Boar
 - An IR-clear window if the IR LED (LED.IR) is used for night images.
 
 ### Mounting, heat, access
-- Fits a single-gang box or surface mount; the RJ45 (J9) enters from the bottom edge.
+- Fits a single-gang box or surface mount; the RJ45 (J9, 129.3, 142.6) enters from the bottom edge, lower right.
 - **PoE module U14 and the bridge diodes get warm:** vents low and high on that side, away from the mic chambers.
-- Access with the cover off: USB-C J1 (right edge), the microSD slot (left edge), the battery holder BT1 on the back.
+- Access with the cover off: USB-C J1, the microSD slot CARD1 and the audio jack CN1 (all on the right edge), the
+  battery holder BT1 on the back (along the left side).
 - **ASA** for the ordered cases (does not yellow or turn brittle with age; JLC3DP prints it in black or white). PETG for prototypes, not PLA or ABS. Tamper-resistant screws for hallway units.
 
-### Three versions of the case (28 Nov)
+### Three versions of the case (28 Nov; reworked for the Dec 2026 board on 6 Dec)
+
+**6 Dec rework** (`case_clam.py`, all three versions rebuilt; the script's fit check shows no new interference):
+- Every cap and opening comes from `board_features.json` (run `board_features.py` after a layout change): OFFICE is
+  now PB5's own position, not a fixed one.
+- TALK and OFFICE caps are 10.5 x 9.5 mm (were 14 mm wide): TALK is 16.4 mm from LOCKDOWN and must clear the lid.
+- The face is flat and 2.3 mm further out (FRONT_H 9.4 mm, over the RJ45 jack's 8.85 mm), so there is no raised step
+  over the jack: the jack moved to the lower right, under where OFFICE now sits.
+- The audio jack opening is in the right wall (CN1 moved to the right edge).
+- Camera shutter: the lens opening is 10 mm and the paddle disc 11.6 mm (were 12 and 15), because TALK's cap is
+  14 mm from the lens. The paddle now turns UP to open and on to the flag position, away from TALK; the left wall's
+  slot runs from y 23.5 to 56.5 (case y) for it, and the cover is cleared along its whole swing.
+- The people sensor sits left of the RJ45 plug (case x 50), the cable hole in the back plate and the knock-out are
+  under the plug, and the mobile coupler is left of the plug (case x 47.5).
+- **Board hole H3 at (62.6, 116.2) is behind the battery holder BT1**, so the case gives it no post (the script
+  prints a warning). Move that hole clear of BT1, or the board has three posts.
+- Not test printed or fitted.
 
 `enclosure/case_clam.py` builds one of three versions, chosen with the environment variable `CASE_VARIANT`:
 
 - **room** (default, `out_clam/`): the classroom unit.
-- **office** (`out_clam_office/`): one more small round button, **QUIET**, over the spare switch PB10 above the lockdown lid. It needs one more printed part, `clam_quiet_button`. The switches between TALK and OFFICE are 9.5 mm apart, too close for a cap of their own.
+- **office** (`out_clam_office/`): one more small round button, **QUIET**, over PB10 left of TALK. It needs one more printed part, `clam_quiet_button`.
 - **mobile** (`out_clam_mobile/`): the network cable plugs in from outside. A keystone RJ45 coupler (the snap-in kind for wall plates) clicks into the bottom wall, and a short flat patch lead (about 15 cm) goes from it to the board's jack inside. The back plate has no cable hole. The opening is the usual keystone size from published drawings and is NOT test fitted: print the bottom edge alone first and try the coupler.
 
 All three: the face is thinned to 1.2 mm from the inside in front of the people sensor (2.0 mm of ASA is close to the thickness that reflects 24 GHz most).
 
-**Volume buttons (29 Nov), all three versions:** two small round caps right of the display (right of the LED driver U11), `+` (PB13) above `-` (PB14), with VOL engraved beside them, well away from TALK and OFFICE. The switches are the same part as the other buttons (C720477 since 4 Dec, C318884 before) on U22: VOL+ = P01 (expander bit 1), VOL- = P00 (bit 0) since the 4 Dec remap (P15, P16 before), pressed = low, each through 1k (R118, R119). Two more printed parts, `clam_vol_plus` and `clam_vol_minus` (the sign is engraved in the cap); they are the QUIET cap's size with shorter, off-centre legs that stand above and below the switch, beside the USB tracks that run under the lower one. Not test printed.
+**Volume buttons (29 Nov, moved 6 Dec), all three versions:** two small round caps below the display, `+` (PB13) left of `-` (PB14), with VOL engraved between them, well away from TALK and OFFICE. The switches are the same part as the other buttons (C720477 since 4 Dec, C318884 before) on U22: VOL+ = P01 (expander bit 1), VOL- = P00 (bit 0) since the 4 Dec remap (P15, P16 before), pressed = low, each through 1k (R118, R119). Two more printed parts, `clam_vol_plus` and `clam_vol_minus` (the sign is engraved in the cap); they are the QUIET cap's size with shorter, off-centre legs that stand above and below the switch, beside the USB tracks that run under the lower one. Not test printed.
 
 ### Where to print the cases (prices of 28 Nov 2026, 35 units)
 
