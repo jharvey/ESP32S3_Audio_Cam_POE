@@ -495,9 +495,15 @@ legs = slab(-R, -LEG_HALF_W, R, LEG_HALF_W, zb, BODY_Z0)                  # brid
 for s in (-1, 1):                                                                   # two legs down to just above the board
     legs = legs.union(slab(min(s * LEG_X0, s * R), -LEG_HALF_W, max(s * LEG_X0, s * R), LEG_HALF_W, SW_TRAVEL + STOP_EXTRA, zb))
 cap = cap.union(legs)
-# the red cap (print one, in red): round, with the same stem and legs
+# the red cap (print one, in red): round, with the same stem and legs, except that the foot of its right leg is cut
+# back on the side towards the board's bottom edge: two vias (ETH.MISO and ETH.CS.W5500, 0.65 mm below the switch's
+# middle, 3.6 to 5.0 mm to its right) would otherwise take the hardest presses. The foot keeps 1.05 x 1.55 mm.
+RED_FOOT_CUT = 0.15   # the right foot ends 0.15 mm below the switch's middle (KiCad y; the vias start at +0.35)
+red_legs = slab(-R, -LEG_HALF_W, R, LEG_HALF_W, zb, BODY_Z0)
+red_legs = red_legs.union(slab(-R, -LEG_HALF_W, -LEG_X0, LEG_HALF_W, SW_TRAVEL + STOP_EXTRA, zb))
+red_legs = red_legs.union(slab(LEG_X0, -LEG_HALF_W, R, RED_FOOT_CUT, SW_TRAVEL + STOP_EXTRA, zb))
 red = cyl(0, 0, RED_D, Z_FACE - 0.3, Z_TOP - RED_DOWN).faces(">Z").edges().fillet(0.6)
-red = red.union(cyl(0, 0, RED_FL, BODY_Z0, Z_FACE - 0.3)).union(cyl(0, 0, 4.0, SW_TOP, BODY_Z0)).union(legs)
+red = red.union(cyl(0, 0, RED_FL, BODY_Z0, Z_FACE - 0.3)).union(cyl(0, 0, 4.0, SW_TOP, BODY_Z0)).union(red_legs)
 red_at = red.translate((rx, Y(ry), 0))
 caps = None
 for bx, by in btn:
@@ -537,6 +543,8 @@ WIN_M, WIN_PLAY = 1.0, 0.15
 cover = cover.cut(slab(d[0] - WIN_M, d[1] - WIN_M, d[2] + WIN_M, d[3] + WIN_M, Z_FACE - 0.01, Z_TOP + 1))
 window2d = slab(d[0] - WIN_M + WIN_PLAY, d[1] - WIN_M + WIN_PLAY, d[2] + WIN_M - WIN_PLAY, d[3] + WIN_M - WIN_PLAY, 0, FACE)
 window = window2d.translate((0, 0, Z_FACE))
+red_via_keep = None   # the two vias under the red cap's right foot, for the fit check (0.6 mm, plus 0.1 mm)
+red_via_keep = cyl(rx + 3.9, ry + 0.65, 0.8, 0, 1.0).union(cyl(rx + 4.7, ry + 0.65, 0.8, 0, 1.0))
 # ---- inner plate: a thin sheet over the board, under the cover ----------------------------------------------
 # With the cover off you see this plate and not the electronics. It has holes for the four setup switches (named
 # on the plate), for the stems of the button caps and for everything that stands higher than the plate (display,
@@ -587,7 +595,7 @@ for name, a, b in (("cover/board", cover, board), ("cover/back", cover, back), (
                    ("red/cover", red_at, cover), ("red/board", red_at, board), ("vol/cover", vol_at, cover), ("vol/board", vol_at, board), ("vol/vol", vol.translate((VOL_AT[0][0], Y(VOL_AT[0][1]), 0)), vol.translate((VOL_AT[1][0], Y(VOL_AT[1][1]), 0))), ("quiet/lid", quiet_at, lid), ("quiet/lid open", quiet_at, lid_open), ("quiet/clips", quiet_at, clips),
                    ("coupler/cover", keystone, cover), ("coupler/back", keystone, back), ("coupler/board", keystone, board), ("coupler/radar", keystone, radar), ("coupler/speaker", keystone, speaker2), ("lid/cover", lid, cover), ("lid open/cover", lid_open, cover), ("lid/red", lid, red_at), ("clips/cover", clips, cover), ("clips/lid", clips, lid), ("clips/lid open", clips, lid_open),
                    ("speaker/cover", speaker2, cover), ("speaker/back", speaker2, back), ("speaker/board", speaker2, board), ("speaker way in/cover", speaker_path, cover_nb), ("radar/cover", radar, cover), ("radar/back", radar, back), ("radar/board", radar, board), ("radar way in/cover", radar_path, cover_nb), ("servo/cover", servo, cover), ("servo/back", servo, back), ("servo/board", servo, board),
-                   ("cover/servo", cover, servo), ("caps/servo", caps, servo), ("plate/cover", plate, cover), ("plate/board", plate, board), ("plate/caps", plate, caps), ("plate/red", plate, red_at), ("window/cover", window, cover), ("window/board", window, board),
+                   ("cover/servo", cover, servo), ("caps/servo", caps, servo), ("red feet/vias", red_at, red_via_keep), ("plate/cover", plate, cover), ("plate/board", plate, board), ("plate/caps", plate, caps), ("plate/red", plate, red_at), ("window/cover", window, cover), ("window/board", window, board),
                    ("paddle closed/cover", pad_closed, cover), ("paddle open/cover", pad_open, cover), ("paddle flag/cover", pad_flag, cover),
                    ("paddle closed/board", pad_closed, board), ("paddle open/board", pad_open, board), ("paddle/servo", pad_closed, servo),
                    ("paddle closed/caps", pad_closed, caps), ("paddle open/caps", pad_open, caps), ("paddle flag/caps", pad_flag, caps)):

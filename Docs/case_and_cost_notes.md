@@ -71,6 +71,9 @@ Positions updated 6 Dec 2026 for the single-sided layout.
   under the plug, and the mobile coupler is left of the plug (case x 47.5).
 - **Board hole H3 at (62.6, 116.2) is behind the battery holder BT1**, so the case gives it no post (the script
   prints a warning). Move that hole clear of BT1, or the board has three posts.
+- Every cap has two stop legs either side of its switch, so a hard press goes into the board, not the switch. The red
+  cap's right foot is cut back to 1.05 x 1.55 mm so it misses two vias (ETH.MISO, ETH.CS.W5500) beside PB4. The
+  switch travel the stop is set for (0.25 mm) is assumed, not measured: check the click comes before the stop.
 - The cable opening in the back plate is a wide rectangle (case x 26 to 90, 26 mm tall) from behind the plug far to
   the left, so the cable can leave the wall on the left and reach the jack at an angle with a service loop.
 - Not test printed or fitted.
