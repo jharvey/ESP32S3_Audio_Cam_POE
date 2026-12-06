@@ -111,11 +111,11 @@ public:
     void begin() {
         I2cLock lock;
         out_ = 0;  // TM1637 CLK/DIO output latches stay 0: they are driven open-drain via cfg_
-        out_ |= 1u << pins::exp::ETH_RST | 1u << pins::exp::LORA_RST;
+        out_ |= 1u << pins::exp::LORA_RST;
         out_ |= 1u << pins::exp::PWM_OE;   // /OE high: PCA9685 outputs LOW (MODE2 OUTNE = 00) = all switches off
         out_ |= 1u << pins::exp::CAM_PWR;  // high = Q1 (P-FET) off = camera unpowered
         write();
-        // Directions: 1 = input. Everything but the four outputs is an input; the TM1637 lines start
+        // Directions: 1 = input. Everything but the three outputs is an input; the TM1637 lines start
         // released (input, pulled up by R38/R39).
         cfg_ = uint16_t(~pins::exp::kOutputs);
         writeCfg();
@@ -281,6 +281,15 @@ void checkOutputFaults() {
             Serial.printf("OUTPUT FAULT: %s over-current or overheated, switched off\n", o.name);
         }
     }
+}
+
+// W5500 reset on U22 P12 (port 1, bit 2): high = run. Sets the latch first, then makes P12 an output, so the line
+// never glitches low; the other U22 pins stay inputs (config register 7 bit = 1).
+void ethReset(bool run) {
+    I2cLock lock;
+    const int b = pins::exp2::ETH_RST - 8;
+    i2cWrite(board::kButtonExpanderAddr, 3, run ? uint8_t(0xff) : uint8_t(~(1u << b)));
+    i2cWrite(board::kButtonExpanderAddr, 7, uint8_t(~(1u << b)));
 }
 
 void panelTask(void*) {
@@ -575,7 +584,7 @@ Board gBoard;
 // same bus with its own chip select (GPIO13). The driver gives the bus to one device at a time, so the Ethernet
 // task and the audio task cannot talk on it at once. To check on hardware: that Ethernet keeps working with the
 // radio on, and how long a radio access waits while the W5500 reads a full frame (expected: under 1 ms).
-// No interrupt: DIO0 is on U22 P12 (board::kLoraIrqBit), which the panel task reads only every 30 ms, so this
+// No interrupt: DIO0 is on U21 P14 (pins::exp::LORA_IRQ), an I2C expander input, so this
 // driver reads the radio's own interrupt flags over SPI instead (the core asks once per 20 ms audio frame).
 // Each access is a few bytes at 4 MHz. Only begin() is slow (an 11 ms reset): it runs at start or on "lora on".
 // 125, 250 and 500 kHz (errata 2.1 is applied for each; 2.3 is only for bandwidths under 62.5 kHz). Frames up to 255
@@ -942,10 +951,11 @@ void setup() {
     // whether the radio is used or not.
     pinMode(pins::LORA_CS, OUTPUT);
     digitalWrite(pins::LORA_CS, HIGH);
-    // W5500 in polled mode: no INT pin on a GPIO (irq = -1), reset through the expander.
-    gExp.set(pins::exp::ETH_RST, false);
+    // W5500 in polled mode: no INT pin on a GPIO (irq = -1), reset through the button expander U22 (P12, its only
+    // output; every other U22 pin stays an input, so the rest of each port's output latch does not matter).
+    ethReset(false);
     delay(2);
-    gExp.set(pins::exp::ETH_RST, true);
+    ethReset(true);
     delay(10);
     ETH.begin(ETH_PHY_W5500, 1, pins::ETH_CS, -1, -1, SPI3_HOST, pins::SPI_SCLK, pins::SPI_MISO, pins::SPI_MOSI);
 

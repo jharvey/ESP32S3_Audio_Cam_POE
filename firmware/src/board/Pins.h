@@ -19,12 +19,13 @@ constexpr int I2C_SDA = 16;  // XTAL_32K_N (no 32 kHz crystal fitted)
 
 // Shared SPI: W5500 Ethernet (U9) and RFM95 LoRa (U19)
 constexpr int SPI_MOSI = 7;     // GPIO matrix
-constexpr int SPI_MISO = 1;
+constexpr int SPI_MISO = 5;    // U7 pin 10, beside SCLK (pin 11) and MOSI (pin 12)
 constexpr int SPI_SCLK = 6;
 constexpr int ETH_CS = 12;
 constexpr int LORA_CS = 13;
-constexpr int RADAR_RX = 2;   // /RADAR.TX: the mmWave people sensor's data line (J21 LD2410C or J22 LD2450), 256000 baud
-// LoRa DIO0 (LORA_IRQ) is on U22 P12, and the LD2410C's OUT pin is on U22 P13 (board/Panel.h): both are read through the expander
+constexpr int RADAR_RX = 1;   // U7 pin 6. /RADAR.TX: the mmWave people sensor's data line (J21 LD2410C or J22 LD2450), 256000 baud
+// LoRa DIO0 (LORA_IRQ) is on U21 P14 (exp::LORA_IRQ), and the LD2410C's OUT pin is on U22 P13 (board/Panel.h): both are
+// read through an expander
 
 // PDM microphones U16/U17 (L/R by JP7/JP8) on I2S0
 constexpr int MIC_CLK = 11;
@@ -36,9 +37,10 @@ constexpr int SPK_WS = 9;     // net /ESP.I2S.WS
 constexpr int SPK_DOUT = 10;  // net /SPK.DIN
 
 // SD card, SDMMC 1-bit (DAT3 pulled up by R29, not on a GPIO)
-constexpr int SD_CLK = 5;
-constexpr int SD_CMD = 3;    // net /SD.MOSI. GPIO3 is the JTAG-source strap, ignored unless its eFuse is burned
-constexpr int SD_D0 = 4;
+// Order on U7 (pins 9, 8, 7) matches the card's CMD, CLK, D0 (remapped 2026-12-05 so the tracks do not cross).
+constexpr int SD_CMD = 4;    // net /SD.MOSI
+constexpr int SD_CLK = 3;    // GPIO3 is the JTAG-source strap, ignored unless its eFuse is burned (R31 pulls CLK up)
+constexpr int SD_D0 = 2;     // net /SD.MISO
 
 // Camera (OV2640 / OV5640). No PWDN/RESET GPIOs; power via TCA9555 U21 P01 (exp::CAM_PWR).
 constexpr int CAM_XCLK = 45;  // net /CAM.MCLK, U7 pin 51. Strapping pin, but only the ESP32 drives it
@@ -54,7 +56,7 @@ constexpr int CAM_D4 = 40, CAM_D5 = 42, CAM_D6 = 44, CAM_D7 = 46;  // pins 45, 4
 // GPIO46 = 1 is not a valid boot mode. At power-up the camera is off (U21's pins are inputs at reset, R14
 // holds Q1 off), so this only bites if the camera is powered when BOOT is held. Keep it that way: power the camera off (CAM_PWR high) before
 // any restart. Normal SPI boot (GPIO0 high) ignores GPIO46.
-// GPIO3 (SD.MOSI = SD CMD) is the JTAG-source strap; it is ignored unless the STRAP_JTAG_SEL eFuse is burned.
+// GPIO3 (SD.CLK, pulled up by R31) is the JTAG-source strap; it is ignored unless the STRAP_JTAG_SEL eFuse is burned.
 
 // TCA9555 (U21) bits, 0..15 = P00..P17. Outputs and inputs are on both ports (2026-12-04 remap).
 namespace exp {
@@ -64,16 +66,23 @@ constexpr int TM_DIO = 2;      // P02  TM1637 DIO
 constexpr int TM_CLK = 3;      // P03  TM1637 CLK (display + key scan)
 constexpr int PWM_OE = 8;      // P10  PCA9685 /OE, high = outputs LOW = every output switch off
 constexpr int PMU_IRQ = 10;    // P12  AXP2101 IRQ, input
-constexpr int ETH_RST = 11;    // P13  W5500 reset (via R27)
-constexpr int ETH_INT = 13;    // P15  W5500 INT, input (W5500 runs polled)
+constexpr int LORA_IRQ = 12;   // P14  RFM95 DIO0, input (not read yet: the LoRa driver polls the radio over SPI)
 // The output switches' fault flags (SY6288 OCB, open-drain, low = over-current / thermal shutdown; TCA9555
 // internal pull-ups): inputs.
 constexpr int FLT_RC = 4, FLT_IR = 5, FLT_OTH = 6, FLT_WH = 7;  // P04..P07
 constexpr int FLT_M1 = 9, FLT_M3 = 14, FLT_M2 = 15;             // P11, P16, P17
-constexpr int P14_SPARE = 12;                                    // P14
+constexpr int P13_SPARE = 11, P15_SPARE = 13;                    // P13, P15 (2026-12-05: the W5500 lines moved to U22)
 // Inputs: everything that is not driven. Bits not listed here or in kOutputs stay inputs.
-constexpr unsigned kOutputs = 1u << LORA_RST | 1u << CAM_PWR | 1u << PWM_OE | 1u << ETH_RST;
+constexpr unsigned kOutputs = 1u << LORA_RST | 1u << CAM_PWR | 1u << PWM_OE;
 }  // namespace exp
+
+// The W5500's two expander lines are on the button expander U22 (0x21), next to the Ethernet corner of the board.
+// Every other U22 pin is a button input (board/Panel.h).
+namespace exp2 {
+constexpr int ETH_RST = 10;    // P12  W5500 reset (via R27), the only U22 output. Input with pull-up at power-up = not in reset
+constexpr int ETH_INT = 15;    // P17  W5500 INT, input (W5500 runs polled)
+// (swapped 2026-12-05 so the two lines reach R26/R27 without crossing)
+}  // namespace exp2
 
 // PCA9685 (U20) channels, push-pull (MODE2.OUTDRV = 1). Output switches are SY6288 (EN high = on, 100k
 // pull-down: off at power-up, when U20 is unpowered and while /OE is high).

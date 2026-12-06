@@ -11,9 +11,9 @@
 //   P05 PB10 QUIET: top of the left column; only the office version of the case has a cap over it
 //   P06 PB8  P07 PB9 (not fitted)  P03 PB11: more TALK buttons, any one talks
 //   P13 RADAR.OUT: the LD2410C's OUT pin on J21 through the 0R link (high = someone there)
-//   P12 LORA_IRQ: the RFM95's DIO0
+//   P12 ETH.RST_EXP (W5500 reset, an output) and P17 ETH.INT_EXP (W5500 INT): not buttons (Pins.h, pins::exp2)
 //   P01 PB13 VOL+   P00 PB14 VOL-: the speaker volume, one step a press (kept inside the school's volume limits)
-//   P17 free.  (PB3 is the AXP2101 power button, not on U22.)
+//   (PB3 is the AXP2101 power button, not on U22.)
 #pragma once
 #include <cstdint>
 
@@ -24,7 +24,6 @@ namespace board {
 constexpr uint8_t kButtonExpanderAddr = 0x21;
 constexpr int kRadarOutBit = 11;  // P13
 constexpr int kVolUpBit = 1, kVolDownBit = 0;  // P01, P00
-constexpr int kLoraIrqBit = 10;   // P12 (not read yet: the LoRa driver in main.cpp polls the radio over SPI instead)
 
 struct PinMap {
     int bit;  // 0..15 = P00..P17

@@ -563,7 +563,7 @@ positions). Ratsnest crossings among each chip's own lines:
 
 Rules used: the camera pins of U7 stay (their tracks are routed), as do USB, flash, the boot straps (GPIO0, 3, 45, 46),
 UART0 (GPIO43 = I2C.SCL, GPIO44) and the PSRAM pins. Pins with nothing on the other end (spare PWM outputs, SETUP, TALK8,
-TALK9, U21 P14, U22 P17) stay. U21 now has outputs and inputs on both ports, so its driver in `main.cpp` writes and reads
+TALK9, U21 P14, U22 P17) stay (U21 P14 and U22 P17 were used on 5 Dec, below). U21 now has outputs and inputs on both ports, so its driver in `main.cpp` writes and reads
 all 16 bits. Where a series resistor was wired straight to a pin (R111, R112 on U22; R99, R100, R96 on U7) the wire was
 split: the resistor keeps its net label and the pin got a short wire with the new one. The firmware follows in
 `board/Pins.h` and `board/Panel.h`. Net names are unchanged: net /BTN.DOWN is still PB5 (the OFFICE cap) and
@@ -639,6 +639,42 @@ U22 TCA9555 (0x21, buttons):
 | 18 | P15 | BTN.VOL_UP | BTN.OFFICE |
 | 19 | P16 | BTN.VOL_DOWN | BTN.UP |
 
+**Later move (5 Dec 2026): W5500 lines to U22.** The W5500's reset and interrupt ran from U21 (top left) to R27/R26
+(bottom middle), about 70 mm. They now come from U22, about 30 mm, and LORA_IRQ takes U21's spare P14 (U19 is at the
+top, nearer U21):
+
+| Chip | Pin | Function | Was | Now |
+|---|---|---|---|---|
+| U21 | 16 | P13 | ETH.RST_EXP | spare (EXP.P13) |
+| U21 | 17 | P14 | spare (EXP.P14) | LORA_IRQ |
+| U21 | 18 | P15 | ETH.INT_EXP | spare (EXP.P15) |
+| U22 | 15 | P12 | LORA_IRQ | ETH.INT_EXP |
+| U22 | 20 | P17 | not connected | ETH.RST_EXP |
+
+U22 P17 is U22's only output; firmware sets its latch high before making it an output, so the W5500 is never held in
+reset by accident (at power-up the pin is an input with the TCA9555's pull-up, as on U21 before). Firmware:
+`pins::exp2` in `board/Pins.h`, `ethReset()` in `main.cpp`. ETH.CS stays on GPIO12: it frames every SPI transfer, which an
+I2C expander is far too slow for.
+
+**SD remap (5 Dec 2026).** With R23/R25 moved next to U7 and the SD lines routed from the card on F.Cu (top to bottom
+CMD, CLK, D0), U7's SD pins were put in the same order so the lines go straight in without crossing or vias:
+
+ETH.MISO moved up beside the other two SPI lines (it goes up to U19 with them), and the SD lines and RADAR.TX each moved
+down one pin:
+
+| Pin | GPIO | Was | Now |
+|---|---|---|---|
+| 6 | GPIO1 | ETH.MISO | RADAR.TX |
+| 7 | GPIO2 | RADAR.TX | SD.MISO (D0) |
+| 8 | GPIO3 | SD.MOSI (CMD) | SD.CLK |
+| 9 | GPIO4 | SD.MISO (D0) | SD.MOSI (CMD) |
+| 10 | GPIO5 | SD.CLK | ETH.MISO |
+
+Pins 11 (ETH.SCLK) and 12 (ETH.MOSI) are unchanged. Firmware: `SPI_MISO = 5`, `RADAR_RX = 1`, `SD_CMD = 4`, `SD_CLK = 3`,
+`SD_D0 = 2` in `board/Pins.h`. GPIO3 (the JTAG-source strap) now carries SD CLK, pulled up by R31; the strap is ignored
+unless its eFuse is burned. ETH.MISO has no room for a via to the right of pin 10 (R23 and the SD lines), so its first
+via goes under U7 beside the ETH.SCLK and ETH.MOSI vias.
+
 Zones redrawn for the new positions of the Ethernet, PoE and power parts:
 
 | Zone | Layers | Outline (mm) | Purpose |
@@ -655,6 +691,251 @@ boundary runs between them, but 1.4 mm is little for the 1500 V test; moving J9 
 
 Test points parked right of the board (TP47, TP49, TP56, TP57, TP63, TP85) now carry `<net>_DISABLED_<ref>` nets like the
 others, so they show no ratsnest. Schematic parity lists them, as it does the other parked test points.
+
+## Ethernet and I2S routing (5 Dec 2026)
+
+Hand-routed by script (the rules-based router found no path for these nets).
+
+- **U7 to the LoRa module U19 (ETH.SCLK, ETH.MOSI, ETH.MISO).** From the three vias under U7 the lines run up the B.Cu
+  corridor between MIC.CLK (x 123.5) and MIC.SD (x 125.25): SCLK x 123.856, MOSI 124.188, MISO 124.719. Leaving U7 the
+  order is MOSI, SCLK, MISO; U19 needs SCLK, MOSI, MISO, so MOSI hops over SCLK on F.Cu above U7 (vias at 124.8, 97.6
+  and 126.0, 96.6). U7's back ground pad reaches x 123.45, so nothing passes left of the vias. At y 71-74 the lines
+  change to F.Cu and fan out to U19's pins 10-12.
+- **ETH.CS**: U7 pin 17 straight up into R22.
+- **U9 (W5500).** Its SPI pins face away from U7, into a 1.2 mm gap beside R24/C37, so pins 32, 33 and 35 drop through
+  vias just inside the pin row (SCS 109.25, 129.1; MOSI 110.05, 130.79; SCLK 110.85, 129.79) and continue on B.Cu under the chip. R24 to
+  pin 34 on F.Cu. R26 and R27 traded places so INT (pin 36, round the corner) and RST (pin 37, straight down) reach their
+  resistors without crossing.
+- **ETH.INT_EXP / ETH.RST_EXP** (U22 to R26/R27): on F.Cu, down from U22, along y 124 under PB7, down between J21 pads
+  4 and 5, along y 136. To keep them from crossing, U22's two lines were swapped: RST on pin 15 (P12), INT on pin 20 (P17);
+  firmware `pins::exp2` follows. They pass under U22 pins 16-19 (RADAR.OUT, BTN.TALK12, BTN.OFFICE, BTN.UP), which will
+  need vias to get out.
+- **I2S.SCK / I2S.WS** (R96/R100 to the amp U15): F.Cu across the MIC.SD diagonal, B.Cu straight up at x 127.9 and
+  129.5, F.Cu into U15 pins 16 and 14 (the SCK via sits in the 1.0 mm gap between JP5 and JP6).
+
+- **U7 side to U9 (SCS, ETH.SCLK.W5500, ETH.MOSI.W5500, the ETH.MISO branch to R24).**
+  - SCS leaves R22 over the top of U7 on F.Cu at y 95.9, between I2S.SCK and the MOSI hop, then drops to B.Cu at
+    (127.15, 97.55).
+  - B.Cu columns run down the right of U7 (MISO x 126.6, SCS 127.15, MOSI 127.85, SCLK 128.6). Each makes one
+    45-degree jog left under Y1, passing the COM via at (127.05, 107.6), to vias at y 116.9 (x 121.4 to 123.8).
+  - An F.Cu band runs left under PB4, top to bottom MISO, SCS, MOSI, SCLK at y 117.55 to 118.6. Left of PB4 the
+    top three step up 0.2 mm so C39's COM pad keeps its thermal spokes.
+  - B.Cu columns then run down under U9 to the pin vias. MISO comes up at (106.4, 129.2) and goes into R24.1 on F.Cu.
+  - Script: `tools-scratch/hand_eth4.py`. All Ethernet and I2S lines are now routed.
+
+## Power area, bottom left (5 Dec 2026)
+
+Hand-routed by script (`tools-scratch/hand_pm1.py`); the rules-based router timed out here.
+
+- **TLV62568 buck (U1).**
+  - VIN: from TST-R1 down the left of TST-R2 into U1 pin 4, with C1 beside it and R3 off C1.
+  - SW: U1 pin 3 to L1 pin 1 (0.6 mm).
+  - Output: L1 pin 2 to C8, a sense line along y 131.4 to the divider top R76, and a B.Cu hop to TST-R2.
+  - Divider: R76 to R74 on F.Cu, R74 to R75 on B.Cu, R75 to U1 FB and R9.
+  - EN: a via in the gap under U1, then B.Cu to R3.
+  - U1's ground pin has a via under the part.
+- **D10/R53** joined. R53 and TST-R2 each have a +3V3 via to the VCC plane.
+- **Vdrive:** TST-R1 to R108 on F.Cu (0.6 mm). From R108 a 0.6 mm F.Cu track runs east along y 124.9, down x 85.6
+  and back west along y 149.0 to TST-R28.
+- **Ground vias** for C1 and R9, whose pads the new tracks hem in.
+- **Schematic fix (same day):** DCDC1 and DCDC4 were wired backwards. LX1 (pin 22) and LX4 (pin 8) were on the
+  output nets and FB1/FB4 on the inductors. L8 and L6 moved up one pin row, so LX1/LX4 now go to the inductors
+  (nets Net-(U18-LX1), Net-(U18-LX4)) and FB1/FB4 to /PMU.Vo1 and /PMU.Vo4.
+
+### AXP2101 (U18) placement and routing
+
+Script: `tools-scratch/pm_place_route.py`.
+
+- **U18 moved 4.15 mm east.** BT1's large B.Cu pad (x 58.4-66.0, y 138.3-143.4) is under the old left side, so no
+  via could go there. BT1 also has a 2.4 mm hole at (70.23, 135.34) just above U18.
+- **Top (LDO outputs):**
+  - The ten top pins run straight up between the BT1 hole and PB5. The two Vsys pins (17, 13) drop to vias at
+    y 137.0 on the way.
+  - The eight 2.2 uF LDO caps sit in pin order in one row at y 130-131 (C83 Vd1 ... C87 Vd2), each with a COM via
+    above.
+- **West:**
+  - Vsys 23/24 go to a via at (70.3, 140.1), with C93 beside it.
+  - DCDC1: L8 is upright at x 66.9, with C78 and TST-R29 beside it. TST-R29's +3V3 pad has a via north of the Vsys
+    island.
+  - DCDC2: L7 and C77 sit over BT1 on F.Cu.
+  - VBACKUP, VRTC and PWROK step down to J15, C90 and D15/R67.
+  - PWRON drops to B.Cu and runs along y 137.5 to PB3.
+- **East:**
+  - Vcpu goes to C86.
+  - DCDC4 (L6) and DCDC3 (L5) sit side by side, with FB4 around the top of L6 and FB3 under L5.
+  - C76, C75 and C91 sit in a column at x 83.4. C73 (VREF) and D14/R66 (CHGLED) are below.
+- **South:**
+  - Bottom-row fan-out to vias: TS, BAT, two Vsys, IRQ, SCL and SDA.
+  - DCDC5: L9 with C95/C97 along the board edge.
+  - VBUS goes to C74 and TST-R28.
+  - BAT runs on B.Cu into BT1's pad. J14 joins BT1 on B.Cu, and C96 has a via into BT1's pad.
+  - TS runs on B.Cu to J16 and NTC1.
+  - The Vsys/COM caps C89, C92, C94 and C88 sit in a row at y 148.95, each pad with its own via.
+- **I2C pair:** SDA/SCL vias under U18's bottom-right corner, then B.Cu east along y 145.5/146.2 and up
+  x 80.2/80.53. IRQ ends at a via (its run to U21 is outside this area).
+- **Vsys island** (VCC layer) widened east from x 81.3 to 85.0 for the east-side Vsys vias.
+- Everything in the area is connected except IRQ, which goes to U21 outside the area. J15's ground pin shows a
+  starved-thermal warning; it reaches the inner GND plane.
+
+## PoE / Ethernet line side, bottom right (5 Dec 2026)
+
+Script: `tools-scratch/poe_route.py`. DRC enforces the 2.5 mm barrier rule on every pass.
+
+- **Fixed, not moved:** J9, T1, U14, D5, D6, C59/C62 and C60/C63.
+  - C60/C63 and C68 keep their COM pads outside the "PoE isolation" no-pour area. That area has no pour on any
+    layer (the inner GND plane too), so a COM pad inside it would be cut off.
+- **J9 to T1:** TD_P, TD_N, RD_P and RD_N go up under T1's body (x 128.3-130.1), 2.5 mm clear of T1's logic-side pins.
+  They enter pins 16, 14, 11 and 9 from inside.
+- **Centre taps:** TXCM and RXCM go to D6.
+- **Spare pairs:**
+  - VN runs on F.Cu to D5 pin 3.
+  - VP drops through a via between J9 pins 4/5 and runs on B.Cu to D5 pin 4 and to R60, because it has to cross RD_N.
+- **Termination:**
+  - R59 and R60 sit between D6 and D5.
+  - TERM runs north under D6 to R61/R62, which sit above D6. TERM2 goes to C68, whose COM pad is at the board edge.
+  - TERM also runs south under D5 and between D7's pads to C65. C65 is upright, with its FGND pad at J9's right
+    shield tab.
+- **Bridge outputs:**
+  - BR_P goes from D6 straight down to D5 and C107, then to D7. It reaches U14 pins 5/6 on B.Cu.
+  - BR_N runs down a spine at x 146.0 from D6 and D5. It reaches U14 pins 7/8 on B.Cu, together with C107.
+  - D7 is turned round so its BR_N pad sits over U14 pin 8, with a via in the pad.
+- **Shield:**
+  - C65, C60 and C63 join J9's right tab. C59/C62 join the left tab.
+  - The two tabs are also linked on B.Cu along y 147.3.
+- **PoE 5 V:** U14 pins 1/2 (back) go through a via to C64, C61 and D11, and D11 to TST-R25. VBUS from TST-R25 leaves
+  the area.
+- **Moved:** R59, R60, R61, R62, C65 and C68 to the positions above. D7 is turned round in place.
+- **W5500 to T1 (logic side):** routed with a small local grid router, `tools-scratch/lrouter.py` (job file
+  `w5job.json`; extract.py and apply_routes.py read and write the board). No parts moved.
+  - U9's right-side power pins 3, 4, 8, 9 and 11 have vias just inside the pin row.
+  - TD_OUT_N crosses the receive lines on B.Cu (two vias). TD_OUT_P runs on F.Cu up x 121.95 to R46/T1 pin 1.
+  - RD_OUT_P goes to R49/C51. RD_OUT_N goes under U9's body and out at its corner to R48/C50. It is about 5 mm
+    longer than RD_OUT_P, which is harmless at 100 Mbit.
+  - Centre taps: C52 and R45 to T1 pin 2; R49, R48 and C53 to T1 pin 7.
+  - R36 to EXRES1. The passives' +3V3A and COM pads each have a via.
+
+## Microphones (5 Dec 2026)
+
+Routed with the local router (`tools-scratch/lrouter.py`, jobs `mic16_job.json`, `mic17_job.json`, `sck_job.json`).
+No parts moved.
+
+- **U16 (MIC.R) and U17 (MIC.L):**
+  - Each mic's supply runs through its TST-R (TST-R26, TST-R27) to C69/C70.
+  - The L/R select pin goes to JP7/JP8, and the jumper's other side to TST-R20/TST-R21.
+  - Each COM pad and +3V3 pad has a via.
+  - MIC.CLK and MIC.SD already reached both mics.
+  - A keep-out along the top board edge keeps the vias clear of it.
+- **ESP.MIC.SCK:** U7 pin 19 to R96 (the I2S clock series resistor), which was still open.
+
+## Top edge digital lines (5 Dec 2026)
+
+Routed with the local router (`tools-scratch/lrouter.py`). No parts moved. The final copper is in `top_final.json`.
+
+- **Display:** U11 (TM1637) to DISP1 (11 lines), with TM.CLK/TM.DIO, their pull-ups and caps, and the U11 supply
+  network. The display's pin order is crossed against TM1637's, so the lines swap layers under U11.
+  - The working order is in `disp_esc_7.json`; other orders leave one or two pads boxed in. Escape vias were
+    tried on the display pads, but the final routes don't use them, so they were removed.
+- **Servo lines:** U20 to R104-R107 and J5-J8 (RC.PAN, RC.TILT, RC.ROT, RC.OTHR), plus RC.PWR, PWM.OE, FLT.RC and
+  MISC.OUT2.
+- **Other lines:** the Q2 enable/input, LORA_CS (R115), LORA_RST and LORA_IRQ to U19, the volume-button lines, and
+  the USB CC pins.
+- **Ground pads:** the new tracks cut several COM pads off the pour (U20 pins 24/25, U21 pins 2/3/21, C47, C120).
+  Each got its own via; `fix_job.json` reroutes LORA_RST, LORA_IRQ, MISC.OUT2, PWM.OE and FLT.RC after them.
+  - The U11 supply link from R39/TST-R14 to C43 runs above TST-R14, which leaves room for C47's ground via.
+- **Not routed:** LORA_CS from U7 pin 18 up to U19 (outside this band). Power, LED and RF nets in the band were
+  left alone.
+
+## VBUS (5 Dec 2026)
+
+VBUS runs on the inner VCC layer (In2), 0.6 mm wide, round the outside of the board. This replaces the first
+F/B route (backup in `tools-scratch/before-vbus-20261205`).
+
+- **Path on In2:** from the USB end down the right edge, then along the bottom edge to the power area. About
+  152 mm on In2 (`tools-scratch/vbus_in2.json`). The +3V3 plane pulls back from it.
+- **Vias to the parts:** four, at (147.31, 80.39) by USB, (116.2, 144.1) by the PoE module, (98.59, 133.07) and
+  (69.3, 127.0) in the power area. Short F/B stubs join them to D1/R50/TST-R3, TST-R25, R114/J22 and R108
+  (`tools-scratch/vst_job.json`, 12 mm on F.Cu, 4 mm on B.Cu, 3 more vias).
+- **Via spots** were picked clear of copper on every layer. One early spot sat on an F.Cu INT_EXP track and KiCad
+  merged the two nets.
+- **Ground vias:** C54, C55 and C67 (by the amp U15) have their own COM vias from the first route; they stay.
+
+## Five longest open nets (5 Dec 2026)
+
+Routed with the local router after VBUS (`tools-scratch/five_job3.json`):
+
+| Net | F.Cu | B.Cu | Vias |
+|---|---|---|---|
+| PMU.IRQ (U21.15 to the AXP2101 via by U18) | 46 mm | 24 mm | 3 |
+| CAM.PWR (U21.5 to R15) | 49 mm | 7 mm | 2 |
+| BTN.VOL_DOWN (R119 to U22.4) | 45 mm | 3 mm | 4 |
+| RADAR.TX (U7.6 to J22 and R113) | 14 mm | 33 mm | 3 |
+| EXP.INT (U21.1 to U22.1) | 14 mm | 28 mm | 2 |
+
+- **PMU.IRQ:** U18 pin 38 is too boxed in to start from, so it goes to the via (75.4, 145.3) that already joins
+  that pin.
+- **Ground vias:** C39, R28, R79, R8 and U5 pin 1 got their own COM vias because the new tracks cut them off the
+  pour.
+
+## Vdrive on the inner VCC layer (5 Dec 2026)
+
+Vdrive runs on In2, 0.6 mm wide, about 222 mm, hugging the board edges (`tools-scratch/vd_in2_job2.json`).
+
+- **Path:** from the power area (via by TST-R1) up the left edge, across the top edge, then down at about x 138 to
+  the right-side group (R40, JP3, TST-R16, TST-R18). Short branches reach the left-middle group
+  (TST-R22/23/24/30/32/31) and TST-R17 at the top left.
+- **Vias:** nine, one per part or group, each joined to its pads by a short top/bottom stub (0.4 mm). The four
+  right-side parts are linked on F.Cu and share one via.
+- **Why the top edge:** the shortest way to the right-side group crossed the middle of the +3V3 plane at y 78 and
+  would have left a long slot under bottom-layer signals. A keep-out makes it go round the top instead.
+- **Router fixes:** a keep-out outside the routing box used to wrap round and block the whole grid. Square
+  through-hole pins on In2 are now treated by their corners.
+
+## Speaker amp block (5 Dec 2026)
+
+Routed with the local router on VM105 (`tools-scratch/spk_job4.json`).
+
+- **Routed:** SPK.OutP and SPK.OutN from U15 to C66/C67 and the jack CN1 (0.3 mm, the widest that leaves U15's
+  0.5 mm-pitch pins), the amp supply (C54, C55, TST-R18), the gain jumpers JP3–JP6 with R40/R41, MODE (R43,
+  TST-R16), the three test points and I2S.WS from U7 to R100.
+- **Placement:** C67 moved 0.5 mm right, and its old ground via (which sat across OutN's way out of U15) was
+  removed. C67's ground now goes to the via by C55.
+- **Ground:** U15 pins 11, 15 and the exposed pad share one ground via at (131.2, 85.25).
+- **Keep-out:** CN1 has a board-edge cut-out at 140.2–141.7 x 85.25–86.75; tracks keep 0.5 mm off it.
+- **Still open:**
+  - SPK.DIN from U7 pin 15. That pin is boxed in by the MIC.CLK escape from pin 16 and the Ethernet/I2S lines
+    above U7.
+- **J10/J20 fix (schematic):** a stray `SPK.OutPS` label sat on U15's OUTN wire and merged the two nets, so both
+  pins of J10 and J20 were on OutN. The label is removed. Now SPK.OutPS = CN1 pins 5/6 + J10.1 + J20.1 (the
+  speaker feed through the jack's contacts), and SPK.OutN = U15.10, C66, CN1.1, J10.2, J20.2. Both are routed
+  0.3 mm. CN1 pins 5/6 being the tip's normally-closed switch is taken from the schematic; check it against the
+  PJ-316C-6A drawing.
+
+## Batch routing, 5 Dec 2026 (evening)
+
+Routed with the local router on VM105 (job files and scripts in `tools-scratch/`). Open links went from 202 to 36,
+with DRC errors still at the original 15.
+
+- **Plane hookups:** every +3V3, +3V3A and COM pad now reaches its plane (KiCad connectivity check).
+  - +3V3 vias stay out of the two In2 islands; +3V3A vias stay inside its island.
+  - FPC1.15 and C21 needed room. CAM.PWR between y 90.9 and 104.4 was rerouted, and CAM.HREF's bend by C21 moved
+    by up to 0.9 mm.
+- **Q3–Q8 outputs:** IN/OUT and RC.VDD at 0.4 mm, EN and FLT lines at 0.2 mm.
+  - U21's bottom pins 19–21 have fixed straight escapes (FLT.M3, FLT.M2 and the pin 21 ground via straight below
+    its pin).
+  - 7SEG.SEG2/SEG3, I2C.SCL and LORA_IRQ were cut near U21 and reconnected.
+- **U22 buttons:** all lines routed. BTN.TALK10's via above U22 pin 12 moved so that pin reaches ground.
+- **Remaining power and signal nets** at 0.3 mm (power) or 0.2 mm (signals). U12's footprint asks for 0.2 mm
+  clearance, so BTN.UP keeps 0.21 mm from it.
+- **Still open:**
+  - CHIP_BOOT, CHIP_PU, OSC_OUT, CK_XTAL1, U9-TOCAP, +2V8 (FPC1 pins 4/11), Net-(C3-Pad1), Net-(D4-Pad1),
+    Net-(U3-VBUS), SPK.DIN and LORA_CS: pins boxed in round U7, U9 and FPC1.
+  - ANT1 and ANT3 feeds: left for impedance-controlled routing.
+  - 18 COM items: loose bits of ground fill, not pads.
+- **Router fixes in this pass:**
+  - Targets at track ends only count on layers that really have copper there.
+  - A blocked pad marks the net failed instead of stopping the run.
+  - Plane hookups can end at an existing via.
+  - Inner-layer tracks keep vias off them.
 
 ## USB and RF routing (4 Dec 2026)
 
