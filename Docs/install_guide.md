@@ -12,6 +12,14 @@ the roadmap but not in the units yet. Hardware bring-up of new boards is in [bri
 - **Addresses:** 10.42.<floor>.<room>, netmask 255.255.0.0, so room 214 is 10.42.2.14 and room 7 is 10.42.0.7.
   Keep 10.42.0.1 for the gateway. No DHCP: each unit takes its address from its room number.
 - **Wi-Fi** (portable units and failover): a WPA2/WPA3 network that only reaches the intercom VLAN.
+  Or no school Wi-Fi at all: any intercom can be the access point itself, so the system stays apart from every other
+  network. On that unit's USB console: `ap <name> <password>` (WPA2, channel 1, up to 8 portable units; `ap off`).
+  It passes calls between its Ethernet cable and its Wi-Fi units. One unit's radio covers the rooms near it, not the
+  whole building, so set up two or three (for example room 305 and the office), each with its own name.
+  A portable unit knows up to four networks in order of preference: `wifi 1 <name> <password>`, `wifi 2 <name>
+  <password>`, and so on. It uses the first one. When that one has been gone for 10 seconds it tries the next, and it
+  goes back to a better one within about 30 seconds of its return (not during a call). `wifi` lists them and shows
+  which is in use. *Not yet tried on hardware.*
 - **PoE:** 802.3af (class 0-3) switch ports.
 
 ## 2. Mounting

@@ -25,6 +25,8 @@
 
 #include "core/rns/RnsCrypto.h"
 #include <esp_netif.h>
+#include <lwip/sockets.h>
+#include <net/if.h>
 #include <esp_ota_ops.h>
 #include <esp_system.h>
 #include <esp_task_wdt.h>
@@ -423,21 +425,39 @@ public:
     // (10.42.<floor>.<room>); useLink() makes the active one lwIP's default interface, which is
     // where multicast goes out, and re-joins the group so IGMP is sent on it.
     // To check on hardware: unicast replies (web page) while both links are up.
+    // An access-point unit has a second socket, tied to its Wi-Fi side (apSock_). What it sends goes out on both sides,
+    // and what comes in on one side is passed on to the other, so portable units and wired rooms hear each other.
+    // To check on hardware: all of the access-point code (setAp, the passing on, wifiSees).
     void send(const uint8_t* d, size_t n) override {
-        gUdp.beginPacket(IPAddress(239, 255, 42, 1), ic::kAudioPort);
-        gUdp.write(d, n);
-        gUdp.endPacket();
+        if (apSock_ < 0 || link_ == ic::LinkType::Ethernet) wired(d, n);
+        apSend(d, n);
     }
     size_t recv(uint8_t* buf, size_t cap) override {
+        if (apSock_ >= 0) {
+            int n = ::recv(apSock_, buf, cap, 0);  // from a Wi-Fi client
+            if (n > 0) {
+                if (seenBefore(buf, size_t(n))) return 0;
+                if (link_ == ic::LinkType::Ethernet) wired(buf, size_t(n));
+                return size_t(n);
+            }
+        }
         int n = gUdp.parsePacket();
-        return n > 0 ? size_t(gUdp.read(buf, cap)) : 0;
+        if (n <= 0) return 0;
+        n = gUdp.read(buf, cap);
+        if (n <= 0) return 0;
+        if (apSock_ >= 0) {  // the main socket hears the Wi-Fi side too: a packet taken above is dropped here
+            if (seenBefore(buf, size_t(n))) return 0;
+            if (link_ == ic::LinkType::Ethernet) apSend(buf, size_t(n));
+        }
+        return size_t(n);
     }
     bool ethernetUp() override { return ETH.linkUp(); }
-    bool wifiUp() override { return wifiOn_ && WiFi.status() == WL_CONNECTED; }
+    bool wifiUp() override { return apSock_ >= 0 || (wifiOn_ && WiFi.status() == WL_CONNECTED); }
     void useLink(ic::LinkType link) override {
+        link_ = link;
         esp_netif_t* nif = nullptr;
         if (link == ic::LinkType::Ethernet) nif = esp_netif_get_handle_from_ifkey("ETH_DEF");
-        if (link == ic::LinkType::WiFi) nif = esp_netif_get_handle_from_ifkey("WIFI_STA_DEF");
+        if (link == ic::LinkType::WiFi) nif = esp_netif_get_handle_from_ifkey(apSock_ >= 0 ? "WIFI_AP_DEF" : "WIFI_STA_DEF");
         if (nif) esp_netif_set_default_netif(nif);
         gUdp.stop();
         gUdp.beginMulticast(IPAddress(239, 255, 42, 1), ic::kAudioPort);
@@ -450,6 +470,8 @@ public:
         if (wifiOn_) WiFi.config(me, gw, mask);
     }
     void setWifi(const std::string& ssid, const std::string& pass) override {
+        if (apSock_ >= 0 && ssid.empty()) return;  // the access point keeps the radio
+        WiFi.scanDelete();
         WiFi.disconnect(true);
         wifiOn_ = !ssid.empty();
         if (!wifiOn_) {
@@ -464,6 +486,92 @@ public:
         WiFi.config(IPAddress(ip[0], ip[1], ip[2], ip[3]), IPAddress(ip[0], ip[1], 0, 1), IPAddress(255, 255, 0, 0));
         WiFi.begin(ssid.c_str(), pass.c_str());  // stays connected in the background for fast failover
     }
+    // This unit as the access point: WPA2, channel 1, up to 8 clients. Its Wi-Fi side has the unit's address with the
+    // second number one higher (10.43.x.y), so the two sides are different networks; clients keep their own fixed
+    // addresses and need none from it.
+    void setAp(const std::string& ssid, const std::string& pass) override {
+        if (apSock_ >= 0) {
+            ::close(apSock_);
+            apSock_ = -1;
+            WiFi.softAPdisconnect(true);
+        }
+        if (ssid.empty()) return;
+        wifiOn_ = false;
+        WiFi.disconnect(true);
+        WiFi.mode(WIFI_AP);
+        WiFi.setSleep(false);
+        uint8_t ip[4];
+        ic::ipForUnit(gIntercomUnit, ip);
+        IPAddress me(ip[0], uint8_t(ip[1] + 1), ip[2], ip[3]);
+        WiFi.softAPConfig(me, me, IPAddress(255, 255, 0, 0));
+        if (!WiFi.softAP(ssid.c_str(), pass.c_str(), 1, 0, 8)) return;
+        int s = ::socket(AF_INET, SOCK_DGRAM, IPPROTO_UDP);
+        if (s < 0) return;
+        int one = 1;
+        ::setsockopt(s, SOL_SOCKET, SO_REUSEADDR, &one, sizeof(one));
+        struct ifreq ifr = {};
+        esp_netif_t* nif = esp_netif_get_handle_from_ifkey("WIFI_AP_DEF");
+        if (nif) esp_netif_get_netif_impl_name(nif, ifr.ifr_name);
+        ::setsockopt(s, SOL_SOCKET, SO_BINDTODEVICE, &ifr, sizeof(ifr));  // only what comes in on the Wi-Fi side
+        struct sockaddr_in a = {};
+        a.sin_family = AF_INET;
+        a.sin_port = htons(ic::kAudioPort);
+        a.sin_addr.s_addr = htonl(INADDR_ANY);
+        struct ip_mreq m = {};
+        m.imr_multiaddr.s_addr = inet_addr("239.255.42.1");
+        m.imr_interface.s_addr = uint32_t(me);
+        uint8_t loop = 0;
+        if (::bind(s, (struct sockaddr*)&a, sizeof(a)) < 0 || ::setsockopt(s, IPPROTO_IP, IP_ADD_MEMBERSHIP, &m, sizeof(m)) < 0) {
+            ::close(s);
+            return;
+        }
+        ::setsockopt(s, IPPROTO_IP, IP_MULTICAST_IF, &m.imr_interface, sizeof(m.imr_interface));
+        ::setsockopt(s, IPPROTO_IP, IP_MULTICAST_LOOP, &loop, sizeof(loop));
+        ::fcntl(s, F_SETFL, ::fcntl(s, F_GETFL, 0) | O_NONBLOCK);
+        apSock_ = s;
+    }
+    // Which of these networks is in range: answers from the last scan and starts the next one (in the background).
+    int wifiSees(const std::vector<std::string>& ssids) override {
+        if (!wifiOn_) return -1;
+        int found = -1, n = WiFi.scanComplete();
+        if (n == WIFI_SCAN_RUNNING) return -1;
+        for (size_t k = 0; n > 0 && k < ssids.size() && found < 0; k++)
+            for (int i = 0; i < n; i++)
+                if (WiFi.SSID(i) == ssids[k].c_str()) {
+                    found = int(k);
+                    break;
+                }
+        WiFi.scanDelete();
+        WiFi.scanNetworks(true, false, false, 120);
+        return found;
+    }
+    void wired(const uint8_t* d, size_t n) {
+        gUdp.beginPacket(IPAddress(239, 255, 42, 1), ic::kAudioPort);
+        gUdp.write(d, n);
+        gUdp.endPacket();
+    }
+    void apSend(const uint8_t* d, size_t n) {
+        if (apSock_ < 0) return;
+        struct sockaddr_in to = {};
+        to.sin_family = AF_INET;
+        to.sin_port = htons(ic::kAudioPort);
+        to.sin_addr.s_addr = inet_addr("239.255.42.1");
+        ::sendto(apSock_, d, n, 0, (struct sockaddr*)&to, sizeof(to));
+    }
+    // Was this very packet handled in the last 60 ms? (It reaches both sockets of an access-point unit.)
+    bool seenBefore(const uint8_t* d, size_t n) {
+        uint32_t h = 2166136261u, now = millis();
+        for (size_t i = 0; i < n; i++) h = (h ^ d[i]) * 16777619u;
+        for (auto& e : seen_)
+            if (e.hash == h && e.len == n && now - e.at < 60) return true;
+        seen_[seenAt_++ % (sizeof(seen_) / sizeof(seen_[0]))] = {h, uint16_t(n), now};
+        return false;
+    }
+    struct Seen { uint32_t hash; uint16_t len; uint32_t at; };
+    Seen seen_[32] = {};
+    unsigned seenAt_ = 0;
+    int apSock_ = -1;
+    ic::LinkType link_ = ic::LinkType::None;
     ic::UnitId gIntercomUnit;  // the unit's current id, for the Wi-Fi address
 
     ic::PowerState read() override { return gPmu.read(); }

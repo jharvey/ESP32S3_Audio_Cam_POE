@@ -476,6 +476,14 @@ private:
     int ethStable_ = 0;
     uint32_t linkLostAt_ = 0;
     bool everLinked_ = false;
+    // Wi-Fi: up to four networks in order of preference (portable units), or this unit as the access point
+    std::vector<std::pair<std::string, std::string>> wifiNets_;  // name, password
+    size_t wifiSlot_ = 0;        // the one in use (index into wifiNets_)
+    uint32_t wifiSeenAt_ = 0;    // frame it was last connected, or last switched
+    uint32_t wifiLookAt_ = 0;    // frame of the last look for a better network
+    bool apOn_ = false;
+    void loadWifi();             // from the store, and hand it to the radio
+    void pickWifi();             // every frame: move on when the network is gone, back when a better one returns
     bool transmitting_ = false;
     uint16_t seq_ = 0;
     int playing_ = 0;

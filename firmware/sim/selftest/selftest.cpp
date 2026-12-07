@@ -7,6 +7,7 @@
 #include <cstring>
 #include <deque>
 #include <functional>
+#include <algorithm>
 #include <map>
 #include <memory>
 #include <string>
@@ -330,7 +331,15 @@ struct FakeUnit : INet, ILinks, IPower, IPanel, IStore, ILog, ILamps, IDiag, IFi
         return n;
     }
     bool ethernetUp() override { return eth; }
-    bool wifiUp() override { return wifi; }
+    // Wi-Fi as the core sets it. With wifiAuto the link is up when the chosen network is "in range" (or this unit is the access point).
+    bool wifiAuto = false;
+    std::string wifiSsid, wifiPass, apSsid;
+    std::vector<std::string> inRange;
+    bool sees(const std::string& n) const { return std::find(inRange.begin(), inRange.end(), n) != inRange.end(); }
+    bool wifiUp() override { return wifiAuto ? !apSsid.empty() || (!wifiSsid.empty() && sees(wifiSsid)) : wifi; }
+    void setWifi(const std::string& n, const std::string& pw) override { wifiSsid = n; wifiPass = pw; }
+    void setAp(const std::string& n, const std::string&) override { apSsid = n; }
+    int wifiSees(const std::vector<std::string>& v) override { for (size_t i = 0; i < v.size(); i++) if (sees(v[i])) return int(i); return -1; }
     void useLink(LinkType l) override { used = l; }
     PowerState read() override { return pw; }
     uint8_t buttons() override { return held; }
@@ -3428,6 +3437,49 @@ static void testLoraRepeater() {
     g_clock0 = clock0;
 }
 
+static void testWifiChoice() {
+    printf("Wi-Fi: networks in order of preference, and any unit as the access point\n");
+    const std::string::size_type npos = std::string::npos;
+    Bus bus;
+    FakeUnit m(&bus, {150, 0}, 140);
+    m.eth = false;
+    m.wifiAuto = true;
+    auto run = [&](int n) { for (int i = 0; i < n; i++) m.step(); };
+    CHECK(m.ic->command("wifi").find("wifi off") != npos, "no Wi-Fi until it is set");
+    m.ic->command("wifi 1 IC-305 password-one");
+    m.ic->command("wifi 2 IC-OFFICE password-two");
+    CHECK(m.ic->command("wifi 3 IC-GYM short").find("too short") != npos && m.kv["wifi_ssid3"].empty(), "a short password is refused");
+    CHECK(m.kv["wifi_ssid"] == "IC-305" && m.kv["wifi_ssid2"] == "IC-OFFICE", "two networks saved in order");
+    m.inRange = {"IC-305", "IC-OFFICE"};
+    run(5);
+    CHECK(m.wifiSsid == "IC-305" && m.wifiPass == "password-one" && m.used == LinkType::WiFi, "the first choice is used when it is there [%s]", m.wifiSsid.c_str());
+    m.inRange = {"IC-OFFICE"};  // room 305 goes down
+    run(450);
+    CHECK(m.wifiSsid == "IC-305" && m.used == LinkType::None, "9 s without it: still waiting for the first choice");
+    run(60);
+    CHECK(m.wifiSsid == "IC-OFFICE" && m.wifiPass == "password-two" && m.used == LinkType::WiFi, "gone 10 s: the second choice is used [%s]", m.wifiSsid.c_str());
+    CHECK(m.ic->command("wifi").find("2 \"IC-OFFICE\" connected") != npos, "wifi says which one is in use [%s]", m.ic->command("wifi").c_str());
+    run(2000);
+    CHECK(m.wifiSsid == "IC-OFFICE", "it stays there while the first choice is away");
+    m.inRange = {"IC-305", "IC-OFFICE"};  // room 305 is back
+    run(1600);
+    CHECK(m.wifiSsid == "IC-305" && m.used == LinkType::WiFi, "the first choice is back: it returns to it within 30 s [%s]", m.wifiSsid.c_str());
+    m.inRange.clear();
+    run(520);
+    CHECK(m.wifiSsid == "IC-OFFICE", "nothing in range: it goes round the list");
+    run(520);
+    CHECK(m.wifiSsid == "IC-305", "and round again to the first");
+    CHECK(m.ic->command("backup").find("password-") == npos && m.ic->command("backup").find("IC-OFFICE") == npos, "the backup carries no Wi-Fi name or password");
+    // any unit as the access point
+    CHECK(m.ic->command("ap IC-150 short").find("too short") != npos && m.apSsid.empty(), "an access point needs a password of 8 characters");
+    CHECK(m.ic->command("ap IC-150 password-ap").find("access point") != npos && m.apSsid == "IC-150" && m.wifiSsid.empty(), "ap: this unit is the access point, and joins no other network");
+    run(600);
+    CHECK(m.apSsid == "IC-150" && m.wifiSsid.empty() && m.used == LinkType::WiFi, "as access point it does not hunt through the list, and its radio is its link");
+    CHECK(m.ic->command("ap off").find("off") != npos && m.apSsid.empty() && m.wifiSsid == "IC-305", "ap off: back to the list");
+    m.ic->command("wifi off");
+    CHECK(m.wifiSsid.empty() && m.kv["wifi_ssid2"].empty() && m.kv["wifi_pass2"].empty(), "wifi off forgets every network");
+}
+
 static void testSetupExtras() {
     printf("Setup extras: volume limits, parts of an emergency sequence, a group call answered at one unit\n");
     const std::string::size_type npos = std::string::npos;
@@ -3544,6 +3596,7 @@ static void testSetupExtras() {
 
 int main() {
     testSetupExtras();
+    testWifiChoice();
     testLora();
     testLoraRepeater();
     testLoraRelay();

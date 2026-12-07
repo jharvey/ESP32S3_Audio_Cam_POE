@@ -4,6 +4,7 @@
 #include <cstddef>
 #include <cstdint>
 #include <string>
+#include <vector>
 
 #include "Packet.h"
 
@@ -29,6 +30,12 @@ public:
     virtual void setAddress(const UnitId& id) { (void)id; }
     // Wi-Fi network for portable units and Ethernet failover (empty ssid = Wi-Fi off).
     virtual void setWifi(const std::string& ssid, const std::string& pass) { (void)ssid; (void)pass; }
+    // This unit as the Wi-Fi access point of the intercom network (empty ssid = off). Portable units join it; the unit
+    // passes intercom packets between its Ethernet and its Wi-Fi clients. While it is on, wifiUp() is true.
+    virtual void setAp(const std::string& ssid, const std::string& pass) { (void)ssid; (void)pass; }
+    // Which of these networks is in range now: the index of the first one seen, or -1. May start a scan and answer
+    // from the one before, so the core asks only now and then, and not during a call.
+    virtual int wifiSees(const std::vector<std::string>& ssids) { (void)ssids; return -1; }
 };
 
 struct PowerState {

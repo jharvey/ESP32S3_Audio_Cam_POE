@@ -120,6 +120,12 @@ std::string talkerText(uint8_t flags, uint16_t room) {
 const char* kGroupKey = "group";
 const char* kWifiSsidKey = "wifi_ssid";
 const char* kWifiPassKey = "wifi_pass";
+const char* kApSsidKey = "ap_ssid";
+const char* kApPassKey = "ap_pass";
+constexpr int kWifiNets = 4;                              // networks a unit can know, in order of preference
+constexpr uint32_t kWifiGiveUpFrames = 10000 / kFrameMs;  // not connected for 10 s: try the next one
+constexpr uint32_t kWifiLookFrames = 30000 / kFrameMs;    // on a lower one: look for a better one every 30 s
+std::string wifiKey(const char* base, int n) { return n ? std::string(base) + char('1' + n) : std::string(base); }  // wifi_ssid, wifi_ssid2 ..
 const char* kTuneKey = "tune";
 const char* kTunePrevKey = "tune_prev";
 
@@ -193,6 +199,8 @@ const char* kHelp =
     "  netkey <key>         set the network command key (USB only; \"netkey off\" refuses all network commands)\n"
     "  webpass <password>   set the web interface password (USB only; \"webpass off\" turns it off)\n"
     "  wifi <ssid> <pass>   Wi-Fi for failover and portable units (USB only; \"wifi off\"; same IP as Ethernet)\n"
+    "  wifi <1-4> <ssid> <pass>  up to four networks, 1 = first choice; the next is tried when one is gone 10 s (\"wifi 2 off\")\n"
+    "  ap <ssid> <pass>     this unit is the Wi-Fi access point of the intercom network (USB only; \"ap off\")\n"
     "parameters:\n";
 }  // namespace
 
@@ -776,7 +784,7 @@ void Intercom::begin() {
     loadFeatures();
     if (!opt_.bootNote.empty())
         event(opt_.bootFault ? EventKind::Fault : EventKind::Info, unit_.room, "room %u started: %s", unsigned(unit_.room), opt_.bootNote.c_str());
-    hal_.links->setWifi(hal_.store->loadText(kWifiSsidKey), hal_.store->loadText(kWifiPassKey));
+    loadWifi();
     lastNonce_ = nonceFloor_ = netauth::loadNonce(*hal_.store);
     nonceBy_.clear();
     params_ = TuneParams();
@@ -1220,23 +1228,63 @@ std::string Intercom::command(const std::string& line, CmdSource src) {
     }
     if (c == "wifi") {
         if (src != CmdSource::Local) return "wifi only works from the USB console";
+        int slot = a.size() >= 3 && a[1].size() == 1 && a[1][0] >= '1' && a[1][0] < '1' + kWifiNets && (a.size() == 4 || a[2] == "off") ? a[1][0] - '1' : -1;
         if (a.size() == 2 && a[1] == "off") {
-            hal_.store->saveText(kWifiSsidKey, "");
-            hal_.store->saveText(kWifiPassKey, "");
-            hal_.links->setWifi("", "");
+            for (int n = 0; n < kWifiNets; n++) {
+                hal_.store->saveText(wifiKey(kWifiSsidKey, n).c_str(), "");
+                hal_.store->saveText(wifiKey(kWifiPassKey, n).c_str(), "");
+            }
+            loadWifi();
             return "wifi off";
+        }
+        if (slot >= 0 && a.size() == 3) {  // wifi 2 off
+            hal_.store->saveText(wifiKey(kWifiSsidKey, slot).c_str(), "");
+            hal_.store->saveText(wifiKey(kWifiPassKey, slot).c_str(), "");
+            loadWifi();
+            return "wifi " + a[1] + " off";
+        }
+        if (a.size() == 3 || slot >= 0) {
+            if (slot < 0) slot = 0;
+            const std::string& ssid = a[a.size() - 2];
+            const std::string& pass = a[a.size() - 1];
+            if (pass.size() < 8) return "password too short (WPA2 needs at least 8 characters)";
+            hal_.store->saveText(wifiKey(kWifiSsidKey, slot).c_str(), ssid);
+            hal_.store->saveText(wifiKey(kWifiPassKey, slot).c_str(), pass);
+            loadWifi();
+            logf("Wi-Fi %d set to \"%s\"", slot + 1, ssid.c_str());
+            return "wifi " + std::to_string(slot + 1) + " set to \"" + ssid + "\"" + (apOn_ ? "; not used while this unit is the access point" : "; it connects in the background");
+        }
+        if (wifiNets_.empty()) return "wifi off (usage: wifi [1-4] <ssid> <password>; names with spaces are not supported)";
+        std::string r = "wifi";
+        for (int n = 0, k = 0; n < kWifiNets; n++) {
+            std::string ssid = hal_.store->loadText(wifiKey(kWifiSsidKey, n).c_str());
+            if (ssid.empty()) continue;
+            r += std::string(k ? "; " : " ") + std::to_string(n + 1) + " \"" + ssid + "\"";
+            if (!apOn_ && size_t(k) == wifiSlot_) r += hal_.links->wifiUp() ? " connected" : " not connected";
+            k++;
+        }
+        return apOn_ ? r + " (not used: this unit is the access point)" : r;
+    }
+    if (c == "ap") {
+        if (src != CmdSource::Local) return "ap only works from the USB console";
+        if (a.size() == 2 && a[1] == "off") {
+            hal_.store->saveText(kApSsidKey, "");
+            hal_.store->saveText(kApPassKey, "");
+            loadWifi();
+            return "access point off";
         }
         if (a.size() == 3) {
             if (a[2].size() < 8) return "password too short (WPA2 needs at least 8 characters)";
-            hal_.store->saveText(kWifiSsidKey, a[1]);
-            hal_.store->saveText(kWifiPassKey, a[2]);
-            hal_.links->setWifi(a[1], a[2]);
-            logf("Wi-Fi set to \"%s\"", a[1].c_str());
-            return "wifi set to \"" + a[1] + "\"; it connects in the background";
+            if (a[1].size() > 32) return "name too long (32 characters at most)";
+            hal_.store->saveText(kApSsidKey, a[1]);
+            hal_.store->saveText(kApPassKey, a[2]);
+            loadWifi();
+            logf("access point \"%s\" on", a[1].c_str());
+            return "this unit is now the Wi-Fi access point \"" + a[1] + "\"";
         }
-        std::string ssid = hal_.store->loadText(kWifiSsidKey);
-        if (ssid.empty()) return "wifi off (usage: wifi <ssid> <password>; names with spaces are not supported)";
-        return "wifi \"" + ssid + "\" " + (hal_.links->wifiUp() ? "connected" : "not connected");
+        std::string ssid = hal_.store->loadText(kApSsidKey);
+        if (ssid.empty()) return "access point off (usage: ap <ssid> <password>; names with spaces are not supported)";
+        return "access point \"" + ssid + "\" on";
     }
     if (c == "feature") {
         if (a.size() == 3 && (a[2] == "on" || a[2] == "off")) {
@@ -1684,7 +1732,53 @@ void Intercom::sendReply(const TextPacket& to, const std::string& text) {
 }
 
 // ---- network ---------------------------------------------------------------------------
+// The saved Wi-Fi setup, handed to the radio: the access point when one is set, or else the first network of the list.
+void Intercom::loadWifi() {
+    wifiNets_.clear();
+    for (int n = 0; n < kWifiNets; n++) {
+        std::string ssid = hal_.store->loadText(wifiKey(kWifiSsidKey, n).c_str());
+        if (!ssid.empty()) wifiNets_.push_back({ssid, hal_.store->loadText(wifiKey(kWifiPassKey, n).c_str())});
+    }
+    std::string ap = hal_.store->loadText(kApSsidKey);
+    apOn_ = !ap.empty();
+    wifiSlot_ = 0;
+    wifiSeenAt_ = wifiLookAt_ = frame_;
+    if (apOn_) {
+        hal_.links->setWifi("", "");
+        hal_.links->setAp(ap, hal_.store->loadText(kApPassKey));
+        return;
+    }
+    hal_.links->setAp("", "");
+    if (wifiNets_.empty()) hal_.links->setWifi("", "");
+    else hal_.links->setWifi(wifiNets_[0].first, wifiNets_[0].second);
+}
+
+// A unit with more than one network: when the one in use has been gone for 10 s the next in the list is tried, round
+// and round. On a lower one it looks every 30 s, not during a call, whether a better one is back and returns to it.
+void Intercom::pickWifi() {
+    if (apOn_ || wifiNets_.size() < 2) return;
+    if (hal_.links->wifiUp()) {
+        wifiSeenAt_ = frame_;
+        if (!wifiSlot_ || frame_ - wifiLookAt_ < kWifiLookFrames || transmitting_ || inCall()) return;
+        wifiLookAt_ = frame_;
+        std::vector<std::string> better;
+        for (size_t k = 0; k < wifiSlot_; k++) better.push_back(wifiNets_[k].first);
+        int k = hal_.links->wifiSees(better);
+        if (k < 0 || size_t(k) >= wifiSlot_) return;
+        logf("Wi-Fi \"%s\" is back: leaving \"%s\" for it", wifiNets_[k].first.c_str(), wifiNets_[wifiSlot_].first.c_str());
+        wifiSlot_ = size_t(k);
+    } else {
+        if (frame_ - wifiSeenAt_ < kWifiGiveUpFrames) return;
+        size_t next = (wifiSlot_ + 1) % wifiNets_.size();
+        logf("Wi-Fi \"%s\" not found for 10 s: trying \"%s\"", wifiNets_[wifiSlot_].first.c_str(), wifiNets_[next].first.c_str());
+        wifiSlot_ = next;
+    }
+    wifiSeenAt_ = wifiLookAt_ = frame_;
+    hal_.links->setWifi(wifiNets_[wifiSlot_].first, wifiNets_[wifiSlot_].second);
+}
+
 void Intercom::updateLink() {
+    pickWifi();
     bool eth = ethUp_ = hal_.links->ethernetUp();
     bool wifi = hal_.links->wifiUp();
     ethStable_ = eth ? ethStable_ + 1 : 0;

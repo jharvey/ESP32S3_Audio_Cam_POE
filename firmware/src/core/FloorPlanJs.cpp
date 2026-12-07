@@ -321,21 +321,27 @@ function holdButton(el,on,off){  // a button that acts while it is held
 // Under a unit's number: what its people sensor reports (u.ppl[0]: 0-3, 3 = three or more; u.radar[0]: 1 = presence only).
 // It goes below the dot, or where Setup put it for this unit (place[unit].t: "a" above, "l" left, "r" right), so that
 // the texts of units that sit close together do not cover each other.
+// Three or more (the most a sensor follows): a dark badge with a small group of people and "3+" instead, and no dots for
+// that unit: the sensor only reports the three nearest, so dots would show three where there may be a whole class.
 function pplTag(u,x,y,r,pos){if(!u.online||!u.ppl||!u.radar)return"";const n=u.ppl[0],k=u.radar[0];
-  const t=k===2?(n>=3?"3 or more":n?n+(n===1?" person":" people"):"no people"):(n?"someone":"no one");
-  const side=pos==="l"||pos==="r",tx=pos==="l"?x-r*1.35:pos==="r"?x+r*1.35:x,y1=pos==="a"?y-r*2.25:side?y-r*0.1:y+r*1.95;
-  const a=`text-anchor="${pos==="l"?"end":pos==="r"?"start":"middle"}" font-size="${r*0.92}" font-weight="${n?700:500}" fill="var(--${n?"ink":"mute"})" stroke="var(--bg)" stroke-width="${r*0.24}" paint-order="stroke" style="pointer-events:none"`;
-  return `<text x="${tx}" y="${y1}" ${a}>${t}</text><text x="${tx}" y="${y1+r*0.9}" ${a}>detected</text>`}
+  // a small badge, a person icon and the count ("0", "1", "2", "3+"; "1+" for a sensor that only says someone is there),
+  // in the middle of the unit's view wedge, or beside the dot when the unit has no direction
+  const t=k===2?(n>=3?"3+":String(n)):(n?"1+":"0"),w=r*(1.95+0.58*t.length),h=r*1.4,p=where(u),f=p?facing(u,p,p.f):null;
+  let bx,by;if(f){const d=r*(2.4+0.7*Math.abs(f.dx));bx=x+f.dx*d-w/2;by=y+f.dy*d-h/2}
+  else{bx=pos==="l"?x-r*1.35-w:pos==="r"?x+r*1.35:x-w/2;by=pos==="a"?y-r*1.3-h:pos==="l"||pos==="r"?y-h/2:y+r*1.2}
+  const P=(cx,cy,q)=>`<circle cx="${bx+cx*r}" cy="${by+cy*r}" r="${q*r}"/><path d="M${bx+(cx-q*1.65)*r} ${by+1.22*r}a${q*1.65*r} ${q*1.65*r} 0 0 1 ${q*3.3*r} 0z"/>`;
+  const tip=k===2?(n>=3?"3 or more people detected":n===1?"1 person detected":n+" people detected"):(n?"Someone detected":"No one detected");
+  return `<g style="pointer-events:none"${n?"":' opacity=".5"'}><title>${tip}</title><rect x="${bx}" y="${by}" width="${w}" height="${h}" rx="${h/2}" fill="var(--ink)" stroke="var(--bg)" stroke-width="${r*0.14}"/><g fill="var(--bg)" opacity=".75">${P(1.2,0.42,0.2)}</g><g fill="var(--bg)">${P(0.66,0.5,0.24)}</g><text x="${bx+r*1.72}" y="${by+r*1.07}" font-size="${r*1.05}" font-weight="700" fill="var(--bg)">${t}</text></g>`}
 // Which way a unit faces (its speaker, camera and people sensor): the direction set by hand in Setup (place[unit].a, degrees,
 // 0 = to the right on the plan, 90 = down), or else from its dot towards the middle of its room. n, c: its room and that room's
 // middle (none for a hall monitor turned by hand: it has no room to keep its people in).
 function facing(u,p,fi){const own=home(u),set=typeof p.a==="number",n=own||(set?0:roomAt(fi,p.x,p.y)),c=n?centre(fi,n):null;
   if(set){const t=p.a*Math.PI/180;return{dx:Math.cos(t),dy:Math.sin(t),n,c}}
   if(!c)return null;const dx=c.x-p.x,dy=c.y-p.y,l=Math.hypot(dx,dy);return l<1e-6?null:{dx:dx/l,dy:dy/l,n,c}}
-// The view wedge under a unit's dot: 60 degrees either side of where it faces, inside its room. Short and faint for every unit; for the picked
+// The view wedge under a unit's dot: 60 degrees either side of where it faces, inside its room. Faint for every unit, stronger for the picked
 // unit or room, as far as the people sensor reaches (about 6 m) when the plan's scale is set.
 function fan(u,p,fi,x,y,r){const f=facing(u,p,fi);if(!f)return"";
-  const big=sel===String(u.unit)||hotUs.includes(u)||(hot&&!hotUs.length&&hot===home(u)),len=big&&plan.upm?6*plan.upm:r*(big?5:3);
+  const big=sel===String(u.unit)||hotUs.includes(u)||(hot&&!hotUs.length&&hot===home(u)),len=plan.upm?6*plan.upm:r*(big?5:3);  // with the scale set: as far as the sensor reaches, 6 m (20 ft)
   // cut off at the room's walls (a unit with a room): each ray stops where it leaves the room's area
   const t=Math.atan2(f.dy,f.dx),h=Math.PI/3,g=regionsFor(fi),A=areas[u.unit],crop=A&&A.f===fi&&A.p&&A.p.length>2?A.p:null,  // an outline drawn for the device in Setup crops its wedge
     key=[u.unit,x,y,Math.round(t*100),Math.round(len),f.n,crop?JSON.stringify(crop):""].join("|");g.fans=g.fans||{};
@@ -353,7 +359,7 @@ function pplFloor(fi){const by={};let any=false,open=false;
     const k=home(u)||"u"+u.unit,n=u.radar[0]===2?u.ppl[0]:(u.ppl[0]?1:0);if(n&&(u.radar[0]!==2||n>=3))open=true;by[k]=Math.max(by[k]||0,n)}
   if(!any)return"";let t=0;for(const k in by)t+=by[k];
   return " - "+(open?(t>1?"more than "+(t-1)+(t===2?" person":" people"):"people present"):t?t+(t===1?" person present":" people present"):"no people present")}
-// The little window by a picked room ("Make call"): it opens beside the click, so a second click on the same spot does nothing.
+// The little window by a picked room ("Call room N? Place call / Cancel"): nothing is sent until a button in it is pressed; it opens beside the click, so a second click on the same spot does nothing.
 let popAt=null;
 function pactEl(){let e=document.getElementById("pact");if(!e){e=document.createElement("div");e.id="pact";document.body.appendChild(e)}return e}
 function unpick(){hot=0;hotUs=[];part();if(window.onPlanUnpick)window.onPlanUnpick()}
@@ -383,7 +389,8 @@ function part(){  // what changes every refresh: captions, hint, dots, highlight
     dots+=fans+ud;
     // people seen by a unit's mmWave sensor: small black dots. The sensor looks the way the unit faces (facing());
     // with the plan's scale set they are put where they stand, without it they line up in the middle of the room.
-    if(!drawing)for(const u of units){const R=u.radar;if(!R||R.length<3||!u.online)continue;const p=where(u);if(!p||p.f!==fi)continue;
+    if(!drawing)for(const u of units){const R=u.radar;if(!R||R.length<3||!u.online)continue;if(R[0]===2&&u.ppl&&u.ppl[0]>=3)continue;  // three or more: the "3+" badge says it, no dots
+      const p=where(u);if(!p||p.f!==fi)continue;
       const fc=facing(u,p,fi);if(!fc)continue;const n=fc.n,c=fc.c,dx=fc.dx,dy=fc.dy;
       const k=(R.length-1)/2,S=plan.upm?plan.upm/1000:0;if(!S&&!c)continue;
       for(let i=0;i<k;i++){let x,y;
@@ -400,7 +407,7 @@ function part(){  // what changes every refresh: captions, hint, dots, highlight
     const hl=document.getElementById("phl"+fi),href=hot&&hotF===fi?highlight(fi,hot):"";if(hl.getAttribute("href")!==href)hl.setAttribute("href",href)});
   // the picked room's own buttons (drawn only when they change, so a held button is never replaced)
   const who=hotUs.length>1?"all of "+esc((plan.rooms[hot]&&plan.rooms[hot].t||"room "+hot).toLowerCase())+" ("+hotUs.length+" intercoms)":hotUs.length?"intercom "+esc(lab(hotUs[0])):"room "+hot;
-  const a=hot&&window.onPlanHold&&!sel&&!moving?`<b>${who.charAt(0).toUpperCase()+who.slice(1)}</b><button id="pring" class="big">Make call</button><button id="ptalk">Hold to talk</button><button id="pclose" title="Close">×</button>`:"";
+  const a=hot&&window.onPlanHold&&!sel&&!moving?`<b>Call ${who}?</b><button id="pring" class="big">Place call</button><button id="ptalk">Hold to talk</button><button id="pclose">Cancel</button>`:"";
   if(a!==actHtml){actHtml=a;const e=pactEl();e.innerHTML=a;const n=hot,f=hotF,us=hotUs,inf=()=>({room:n,units:us.length?us:unitsIn(f,n),one:us.length===1});
     holdButton(document.getElementById("ptalk"),()=>window.onPlanHold(inf()),()=>{if(window.onPlanHoldEnd)window.onPlanHoldEnd(inf())});
     const pr=document.getElementById("pring");if(pr)pr.onclick=()=>{if(window.onPlanRing)window.onPlanRing(inf())};const pc=document.getElementById("pclose");if(pc)pc.onclick=unpick}
@@ -411,7 +418,7 @@ function part(){  // what changes every refresh: captions, hint, dots, highlight
         if(el){const b=(el.querySelector(".dot")||el).getBoundingClientRect();q={x:b.right-18,y:b.bottom-18}}else q={x:innerWidth*0.25,y:innerHeight*0.25}}
     e.style.left=Math.max(4,Math.min(q.x+18,innerWidth-e.offsetWidth-8))+"px";e.style.top=Math.max(4,Math.min(q.y+18,innerHeight-e.offsetHeight-8))+"px"}}
   const chips=un.map(u=>`<button class="chip ${sel===String(u.unit)?"sel":""}" data-u="${u.unit}">${esc(u.unit)}</button>`).join("");
-  const act=window.onPlanHold?"Click an intercom's dot or its room, then press Make call in the little window beside it.":"Click a room to pick it.";
+  const act=window.onPlanHold?"Click an intercom's dot or its room, then press Place call in the little window beside it, or Cancel.":"Click a room to pick it.";
   document.getElementById("phint").innerHTML=
     drawing&&drawing.flood?`<div class="hint"><b>Room areas.</b> Room <select id="paroom">${Object.keys(plan.rooms).map(Number).sort((a,b)=>a-b).map(n=>`<option value="${n}"${n===drawing.room?" selected":""}>${n}${roomAreas[n]?" ✓":""}</option>`).join("")}</select>
  (on ${esc(plan.floors[drawing.f].name)}, shown in blue). <b>Click inside the room on the plan:</b> the space fills up to its walls and is saved at once. Click more spaces to add them. ${drawing.p.length} filled.${roomAreas[drawing.room]&&roomAreas[drawing.room].out?" <b>The last click was not inside closed walls (the fill ran outdoors), so nothing was filled there: press Undo last, then Draw corners instead.</b>":""}
@@ -464,7 +471,7 @@ function hook(){
   if(window.onPlanAll)holdButton(b("pall"),()=>window.onPlanAll(true),()=>window.onPlanAll(false));
   box.querySelectorAll("svg[data-f]").forEach(svg=>{const fi=+svg.dataset.f;
   const at=ev=>{const pt=svg.createSVGPoint();pt.x=ev.clientX;pt.y=ev.clientY;return pt.matrixTransform(svg.getScreenCTM().inverse())};
-  // Gesture (not while placing or moving dots): a click picks the room and opens the little "Make call" window beside
+  // Gesture (not while placing or moving dots): a click picks the room and opens the little "Place call" window beside
   // the click. Nothing is called from the plan itself, so a slip of the mouse or a double click starts nothing.
   // The school page supplies onPlanPick / onPlanHold / onPlanHoldEnd / onPlanRing / onPlanUnpick.
   let down=null,holdT=0,holding=null,last=null;

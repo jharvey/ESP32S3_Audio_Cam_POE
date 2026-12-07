@@ -32,7 +32,7 @@ main{padding:14px;max-width:1300px;margin:0 auto}
 .floor{margin:0 0 6px;font-size:14px;color:var(--mute);font-weight:600}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:18px}
 .room{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:8px;padding:8px 10px;min-height:74px}
-.room{cursor:pointer}.room.plan{border-left-color:var(--mute);opacity:.75}.room.sel{outline:3px solid var(--call);outline-offset:1px}
+.room{cursor:pointer}.qans{display:block;margin-top:6px;width:100%;padding:8px 6px;font-weight:700;border:2px solid var(--call);border-radius:8px;background:#fff;color:var(--call);cursor:pointer;touch-action:none}.qans.hot{background:var(--call);color:#fff}.room.plan{border-left-color:var(--mute);opacity:.75}.room.sel{outline:3px solid var(--call);outline-offset:1px}
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px;border-bottom:2px solid var(--line)}
 .tabs button{font:600 14.5px system-ui,sans-serif;padding:9px 15px;border-radius:9px 9px 0 0;border:1px solid var(--line);border-bottom:0;background:var(--bg);color:var(--mute);cursor:pointer}
 .tabs button.on{background:var(--card);color:var(--ink);box-shadow:inset 0 3px 0 var(--call)}
@@ -74,7 +74,7 @@ body.setup.win #smenu{display:grid;grid-template-columns:repeat(auto-fit,minmax(
 body:not(.setup) .panels{display:none}body.hasplan:not(.setup) #rooms{display:none}body.setup #setuppw{display:none}
 @media(min-width:900px){
 body.hasplan main{max-width:none;padding:0}
-body.hasplan #quad{display:grid;gap:1px;background:var(--ink);grid-template-columns:1fr 1fr;grid-template-rows:calc(50% - 0.5px) auto minmax(0,1fr);grid-template-areas:"f1 f2" "f3 ps" "f3 x";height:100vh;min-height:520px;margin:0}
+body.hasplan #quad{display:grid;gap:1px;background:var(--ink);grid-template-columns:1fr 1fr;grid-template-rows:calc(50% - 0.5px) auto minmax(0,1fr);grid-template-areas:"f3 f1" "f2 ps" "f2 x";height:100vh;min-height:520px;margin:0}
 body.hasplan #plan .pside{grid-area:ps;background:var(--card);padding:7px 12px}body.hasplan:not(.setup) #plan .pside{display:none}
 body.hasplan #extras{grid-area:x;overflow:auto;min-height:0;margin:0;background:var(--bg);padding:8px;display:flex;flex-direction:column;gap:8px}
 body.hasplan #queue:empty{display:none}body.hasplan .setupbar{margin-top:auto}
@@ -558,9 +558,22 @@ function showScr(id){const me=SCR.find(x=>x[0]===id)||SCR[0];scr=me[0];document.
 document.getElementById("smenu").addEventListener("click",e=>{const b=e.target.closest("button");if(b&&b.dataset.go)showScr(b.dataset.go);});
 document.getElementById("swup").onclick=()=>showScr(scrUp(scr)||"S");
 document.querySelectorAll('[data-s="S.0"]').forEach(e=>e.classList.add("on"));  // without a plan the list of rooms is the page itself
-function drawQueue(q){
-  document.getElementById("queue").innerHTML=q.length?'<div class="floor">Waiting for the office</div><div class="grid">'+q.map((w,i)=>
-    `<div class="room ${w.silent||w.urgent?"bad":"call"}"><b>${i+1}. Room ${w.room}</b><div class="st">${w.silent?"SILENT HELP CALL":w.urgent?"HELP NEEDED":"question"}</div><div class="d">waiting ${w.wait_s} s</div></div>`).join("")+"</div>":"";}
+// The rooms waiting for the office. "Hold to answer" on a waiting room answers its call from this PC: the office speaks
+// while it is held (as "Hold to talk" for that room), the room's call is closed by the office's voice and the teacher
+// answers back with TALK, heard on the office unit. Not for a silent help call: nothing may be heard in that room.
+// The list is only built anew when the rooms in it change, so a held button is not taken away by the 2 s refresh.
+let qSig=null,ansHeld=false;
+function drawQueue(q){const e=document.getElementById("queue"),sig=q.map(w=>w.room+(w.silent?"s":w.urgent?"u":"q")).join(",");
+  if(sig!==qSig&&!ansHeld){qSig=sig;
+    e.innerHTML=q.length?'<div class="floor">Waiting for the office</div><div class="grid">'+q.map((w,i)=>
+      `<div class="room ${w.silent||w.urgent?"bad":"call"}" data-q="${w.room}"><b>${i+1}. Room ${w.room}</b><div class="st">${w.silent?"SILENT HELP CALL":w.urgent?"HELP NEEDED":"question"}</div><div class="d"></div>${w.silent?"":`<button class="qans" data-ans="${w.room}">Hold to answer</button>`}</div>`).join("")+"</div>":"";
+    e.querySelectorAll("[data-ans]").forEach(b=>{const room=+b.dataset.ans;
+      b.addEventListener("pointerdown",async ev=>{ev.preventDefault();try{b.setPointerCapture(ev.pointerId)}catch(x){}if(talking)return;ansHeld=true;b.classList.add("hot");
+        const c=document.querySelector('.room[data-room="'+room+'"]');if(c&&!c.classList.contains("sel"))c.click();
+        if(!selRoom||selRoom.room!==room)selRoom={room:room,group:0};planOne=true;planMany=false;document.getElementById("tkind").value="room";updTarget();
+        await startTalk();if(!ansHeld)stopTalk();});
+      for(const n of ["pointerup","pointercancel","lostpointercapture"])b.addEventListener(n,()=>{if(!ansHeld)return;ansHeld=false;b.classList.remove("hot");stopTalk();qSig=null;});});}
+  for(const w of q){const d=e.querySelector('[data-q="'+w.room+'"] .d');if(d)d.textContent="waiting "+w.wait_s+" s";}}
 function drawZones(zs){const sig=JSON.stringify(zs);if(sig===zoneSig)return;zoneSig=sig;const s=document.getElementById("tkind");
   [...s.querySelectorAll("option[data-z]")].forEach(o=>o.remove());
   for(const z of zs){const o=document.createElement("option");o.value="zone:"+z.n;o.dataset.z="1";o.textContent="Zone "+z.n+": "+z.name+" ("+z.rooms+")";s.appendChild(o);}
