@@ -92,15 +92,20 @@ def main():
     fps = footprints(open(pcb, encoding="utf-8").read())
     for f in fps:
         f["lcsc"] = f["lcsc"] or OVER["lcsc"].get(f["ref"], "")
-    placed = [f for f in fps if "exclude_from_bom" not in f["attr"] and "board_only" not in f["attr"] and f["side"] == "top"]
-    hand = [f for f in fps if f not in placed and f["lcsc"] and "dnp" not in f["attr"]]
+    # parts JLCPCB must not place although the board has them on top: {"ref": true to still buy from LCSC, false to skip}
+    skip = OVER.get("not_placed", {})
+    for f in fps:
+        if f["ref"] in OVER.get("turn", {}):   # turn seen wrong in JLCPCB's placement preview: replaces the board's own offset
+            f["off"] = float(OVER["turn"][f["ref"]])
+    placed = [f for f in fps if "exclude_from_bom" not in f["attr"] and "board_only" not in f["attr"] and f["side"] == "top" and f["ref"] not in skip]
+    hand = [f for f in fps if f not in placed and f["lcsc"] and "dnp" not in f["attr"] and skip.get(f["ref"], True)]
     info = lookup({f["lcsc"] for f in fps if f["lcsc"]} | {x["lcsc"] for x in OVER["hand_fit_extra"]}, a.refresh)
 
     # BOM
     grp = collections.defaultdict(list)
     for f in placed:
         grp[(f["lcsc"], f["val"], f["fp"])].append(f["ref"])
-    with open(os.path.join(OUT, "BOM_jlc.csv"), "w", newline="", encoding="utf-8") as fh:
+    with open(os.path.join(OUT, "BOM_jlc.csv"), "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh)
         w.writerow(["Comment", "Designator", "Footprint", "LCSC"])
         for (l, v, fp), refs in sorted(grp.items(), key=lambda kv: kv[1][0]):
