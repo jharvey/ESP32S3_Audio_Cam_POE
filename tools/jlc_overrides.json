@@ -12,28 +12,64 @@
  ],
  "printed": [
   {
-   "part": "Case front (clam_cover)",
+   "part": "Case front, room (clam_cover)",
    "file": "clam_cover.stl",
    "qty": 1,
-   "cm3": 82.77
+   "cm3": 86.9,
+   "for": "room"
   },
   {
-   "part": "Case back (clam_back)",
+   "part": "Case back, room (clam_back)",
    "file": "clam_back.stl",
    "qty": 1,
-   "cm3": 53.91
+   "cm3": 53.83,
+   "for": "room"
   },
   {
-   "part": "TALK / OFFICE button cap",
+   "part": "Case front, office desk case (clam_cover)",
+   "file": "clam_cover.stl",
+   "qty": 1,
+   "cm3": 64.24,
+   "for": "office"
+  },
+  {
+   "part": "Case front, mobile desk case (clam_cover)",
+   "file": "clam_cover.stl",
+   "qty": 1,
+   "cm3": 64.13,
+   "for": "mobile"
+  },
+  {
+   "part": "Case back, desk case (clam_back)",
+   "file": "clam_back.stl",
+   "qty": 1,
+   "cm3": 43.99,
+   "for": "office, mobile"
+  },
+  {
+   "part": "Inner plate (stands on the board, guides the button caps)",
+   "file": "inner_plate.stl",
+   "qty": 1,
+   "cm3": 6.37
+  },
+  {
+   "part": "Button cap (TALK, OFFICE, VOL+, VOL-)",
    "file": "clam_button.stl",
-   "qty": 2,
-   "cm3": 0.96
+   "qty": 4,
+   "cm3": 1.05
   },
   {
    "part": "Red lockdown button cap",
    "file": "clam_red_button.stl",
    "qty": 1,
-   "cm3": 0.73
+   "cm3": 1.16
+  },
+  {
+   "part": "QUIET button cap",
+   "file": "clam_quiet_button.stl",
+   "qty": 1,
+   "cm3": 0.31,
+   "for": "office"
   },
   {
    "part": "Lid clip, left",
@@ -51,11 +87,11 @@
    "part": "Camera shutter paddle",
    "file": "shutter_paddle.stl",
    "qty": 1,
-   "cm3": 0.42
+   "cm3": 0.34
   },
   {
-   "part": "Lockdown lid, clear 2 mm (laser cut from lid.dxf, or clear resin print)",
-   "file": "lid.stl",
+   "part": "Lockdown lid, clear 2 mm (laser cut from lid.dxf)",
+   "file": "lid.dxf",
    "qty": 1,
    "cm3": 0.7
   }
@@ -99,25 +135,62 @@
   },
   {
    "group": "Screws",
-   "item": "M3 x 8 self-tapping screw for plastic (board onto posts)",
-   "qty": 3,
-   "from": "not chosen yet: any supplier",
-   "note": "length to be checked on a printed case"
+   "item": "M3 x 8 pan-head thread-forming screw for plastic (board onto the four back-plate posts)",
+   "qty": 4,
+   "from": "screw supplier: any 'thread-forming screw for plastic', M3 x 8",
+   "note": "goes into a 2.6 mm printed pilot hole, no insert; three of the four heads sit inside the cover's clamp towers; length to be checked on a printed case"
   },
   {
    "group": "Screws",
-   "item": "M3 x 10 tamper-proof screw, pin Torx (closes the cover, from below)",
+   "item": "M3 x 10 button-head thread-forming screw for plastic, pin-Torx, head 6 mm or less (closes the cover, from below)",
    "qty": 1,
-   "from": "not chosen yet: any supplier",
-   "note": "length to be checked on a printed case"
+   "from": "security-screw supplier",
+   "note": "2.6 mm printed pilot hole 9 mm deep; needs a T10 pin-Torx driver; length to be checked on a printed case"
   },
   {
    "group": "Screws",
-   "item": "Wall screw 4 mm (#8) with anchor, or two 6-32 screws on a single-gang wall box",
+   "item": "Servo screw, about M2 x 8 (come in the SG90's bag)",
+   "qty": 2,
+   "from": "with the servo",
+   "note": "1.7 mm printed pilot holes"
+  },
+  {
+   "group": "Screws",
+   "item": "Wall screw No. 8 (4 mm) x 1-1/2 in pan head, head 9 mm or less, with a sheetrock anchor",
    "qty": 4,
    "from": "hardware store",
-   "for": "room",
-   "note": "back plate has four 4.5 mm holes and two wall-box holes"
+   "note": "four 4.5 mm round holes in the back plate; into a stud no anchor is needed",
+   "for": "room"
+  },
+  {
+   "group": "Screws",
+   "item": "6-32 x 1 in machine screw (instead of the wall screws, on a single-gang wall box)",
+   "qty": 2,
+   "from": "hardware store",
+   "note": "two 4.0 mm holes on the 83.3 mm wall-box pitch",
+   "for": "room"
+  },
+  {
+   "group": "Screws",
+   "item": "Stick-on rubber foot, 8 mm across, 1.5 to 2 mm high",
+   "qty": 4,
+   "from": "hardware store",
+   "note": "four marks on the desk case's back",
+   "for": "office, mobile"
+  },
+  {
+   "group": "Other",
+   "item": "Display window, clear 2 mm acrylic, laser cut from display_window.dxf, glued in",
+   "qty": 1,
+   "from": "laser cutter",
+   "note": "same sheet as the lockdown lid"
+  },
+  {
+   "group": "Other",
+   "item": "LED window, 4.6 mm disc of clear 1 mm acrylic, glued in",
+   "qty": 1,
+   "from": "laser cutter",
+   "note": ""
   },
   {
    "group": "Other",

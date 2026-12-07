@@ -1,6 +1,8 @@
 # Clam shell case for the intercom board (CadQuery). Draft to look at, not yet a tested print.
-#   1. The back plate is flat and is screwed to the wall (or to a single-gang wall box).
-#   2. The board is screwed to four posts on the back plate and the Ethernet cable is plugged in.
+#   1. The back plate is flat and is screwed to the wall through round holes (or to a single-gang wall box). The
+#      Ethernet cable comes out of the wall through an opening in the plate, just below the jack.
+#   2. The board is screwed to its posts on the back plate, the cable is plugged in and the spare cable is pushed
+#      back into the wall, so no cable shows when the case is shut.
 #   3. The front cover hangs on two hooks at the top, swings shut and is held by one screw from below.
 # Two loose button caps sit in the cover over TALK and OFFICE, and a red LOCKDOWN cap under a clear flip-up lid.
 #   python enclosure/case_clam.py     -> enclosure/out_clam/*.step, *.stl, preview_*.png
@@ -13,9 +15,13 @@ import cadquery as cq
 here = os.path.dirname(os.path.abspath(__file__))
 # Three versions of the case, chosen with the environment variable CASE_VARIANT:
 #   room    (default) a classroom unit on the wall                                        -> out_clam/
-#   office  the office unit: one more small button, QUIET, above the lockdown lid         -> out_clam_office/
-#   mobile  a unit that is carried about: the network cable plugs in from outside, into a
-#           coupler in the bottom wall, so it is charged and unplugged without opening it -> out_clam_mobile/
+#   office  the office unit: one more small button, QUIET, above TALK                     -> out_clam_office/
+#           It lies on a desk: the short "desk case" (DRAFT, NOT PRINTED), which ends right below the board. No
+#           wall-screw holes, no use card; the speaker is on the back plate and plays out of the back.
+#   mobile  a unit that is carried about: the same desk case as the office one, without QUIET. The network
+#           cable plugs straight into the board's jack from below, through the bottom wall,
+#           so it is charged and unplugged without opening the case                       -> out_clam_mobile/
+#           (CASE_KEYSTONE=1 gives the earlier mobile case: full length, a keystone coupler in the bottom wall)
 VARIANT = os.environ.get("CASE_VARIANT", "room")
 assert VARIANT in ("room", "office", "mobile"), VARIANT
 B = json.load(open(os.path.join(here, "board_features.json")))
@@ -28,8 +34,10 @@ WALL = 2.8
 FLOOR = 2.4      # back plate thickness
 FACE = 2.0       # front panel thickness
 BATTERY = True   # an 18650 in its holder BT1 on the back of the board (False: a thinner case without it)
-BT_H = 20.5      # holder with a cell in it, above the board. The holder alone is 14.96 mm (its 3D model); where the top
-                 # of the cell ends up is AN ESTIMATE, measure one
+BT_H = 21.0      # holder BT1 with a cell in it, behind the board. AN ESTIMATE, measure a real holder and cell: it comes from the
+                 # holder's 3D model (BH-18650-B1BA002; the holder alone is 14.96 mm), whose cradle lets an 18.5 mm cell sit with
+                 # its axis about 9.3 to 11.5 mm behind the board, so the cell's far side is 18.5 to 20.8 mm behind the board
+CELL_AXIS, CELL_D, CELL_L = 11.5, 18.4, 65.0   # the cell as drawn and checked: its axis behind the board's back (the far end of that range), diameter, length
 POE_H = 13.85    # PoE module U14, on the back of the board: 13.35 +/- 0.5 mm (SDAPO DP9900M drawing, page 7)
 BACK_H = (BT_H if BATTERY else POE_H) + 0.55    # room behind the board
 FRONT_H = 8.85 + 0.55   # room in front of the board: the RJ45 J9 (8.85 mm, HCTL drawing) is the tallest part there. With the
@@ -42,7 +50,8 @@ POST_D = 8.0     # posts under the board
 PILOT_D = 2.6    # M3 self-tapping screw (4.0 for a brass heat-set insert)
 SCREW_D = 3.4    # M3 clearance
 HEAD_D = 6.5     # screw head recess
-WALL_SCREW_D = 4.5
+WALL_SCREW_D = 4.5   # round holes for the four wall screws (the two wall-box holes are 4.0)
+WALL_HEAD_D, BOX_HEAD_D, HEAD_REC = 9.5, 8.5, 0.8   # a shallow recess for each screw's head, on the inside of the back plate
 BOX_PITCH = 83.3 # screw spacing of a US single-gang wall box
 HOOK_W = 12.0    # the two hooks at the top
 HOOK_X = (25.0, 75.0)
@@ -127,6 +136,32 @@ KEY_L = 35.0                # coupler length, for the fit check only (30 to 36 m
 MIC_D = 1.5      # microphone ports
 CAM_D = 10.0     # camera lens opening (10 mm: TALK's cap is 14 mm from the lens since Dec 2026)
 
+# ---- the desk case (office and mobile units). DRAFT, NOT PRINTED.
+# It lies on a desk or is carried, so no cable comes out of a wall behind it and nothing is below the board:
+#   - The bottom wall is right at the Ethernet jack (BAY = GAP), so the case is about 111 mm tall, not 156.
+#   - The jack looks down through an opening in the bottom wall. The plug goes in from below and stays in sight; its
+#     latch is reached through a notch in the bottom edge of the face. The cover's wall is open from the jack down to
+#     the back plate (it has to swing past the jack); a sill on the back plate fills that part.
+#   - The speaker lies flat on the inside of the back plate, behind the board, and plays out of the back through a
+#     grille. Its lead has to go round the board's edge to J20 on the front (LEAD LENGTH NOT CHECKED).
+#   - Four stick-on feet (8 mm bumpers, in shallow marks on the back) keep the back 1.5 mm off the desk so the sound
+#     gets out. They are not printed on: the back plate must lie flat on the printer's bed.
+#   - No use card, no card holder and no people sensor (RADAR): there is no room for them in front any more.
+#   - The back plate has no wall-screw holes and no cable opening.
+KEYSTONE = VARIANT == "mobile" and os.environ.get("CASE_KEYSTONE") == "1"
+DESK = VARIANT in ("office", "mobile") and not KEYSTONE
+KNOCK_OPEN = os.environ.get("CASE_KNOCK") == "1"   # the knock-out for a surface cable broken out (for pictures with the cable leaving through the bottom)
+SPKB_AT = (45.0, 52.0)    # desk case: middle of the speaker on the back plate (KiCad x, y). It lies landscape (35 mm across)
+                          # between the board posts at y 34.2 and y 69.5, right of the cell holder BT1, left of the PoE module U14
+FOOT_D, FOOT_H, FOOT_IN, FOOT_REC = 8.0, 1.5, 10.0, 0.4   # desk case feet: size, height, how far in from the edges, depth of their marks
+LATCH_W = 16.0            # desk case: width of the notch in the face's bottom edge, over the plug's latch (the plug is 11.7 mm wide)
+LOCK_BACK = FIT           # play between the cover-screw block and the cover's bottom wall
+if DESK:
+    BAY = GAP               # no bay: the bottom wall is GAP below the board, right at the jack's mouth
+    RADAR = False           # no room for the people sensor in front (it stood behind the lower face)
+    SNAP_X = (20.0, 50.0)   # the right snap tongue: clear of the post at (62, 94) and the plug opening
+    LOCK_BACK = 0.6         # the short cover swings on a tighter arc: a little more room at the screw block
+
 def Y(y): return -y  # KiCad y -> model y
 def part(r): return B["parts"].get(r)
 # Buttons: each cap is centred over its switch (board_features.json). Layout of 6 Dec 2026, one row under the display:
@@ -185,7 +220,7 @@ for hx in HOOK_X:                               # hooks at the top, pointing up 
     back = back.union(slab(hx - HOOK_W / 2, YT_IN - 1.5, hx + HOOK_W / 2, YT_IN + FIT + LIP_T, Z_FLOOR + 1.5, Z_FLOOR + LIP_H))
 # block at the bottom that takes the cover screw
 LOCK_Z = Z_FLOOR + 5.0
-back = back.union(slab(LOCK_X - 5, YB_IN - FIT - 10, LOCK_X + 5, YB_IN - FIT, Z_FLOOR, Z_FLOOR + 9.5))
+back = back.union(slab(LOCK_X - 5, YB_IN - LOCK_BACK - 10, LOCK_X + 5, YB_IN - LOCK_BACK, Z_FLOOR, Z_FLOOR + 9.5))
 back = back.cut(cyl_y(LOCK_X, LOCK_Z, PILOT_D, YB_IN - FIT - 9, YB + 1))
 # snap tongues at the bottom: free-standing strips with a round ridge that clicks into the cover wall
 for sx_ in SNAP_X:
@@ -193,23 +228,24 @@ for sx_ in SNAP_X:
     back = back.union(slab(sx_ - SNAP_W / 2, YB_IN - FIT - SNAP_T, sx_ + SNAP_W / 2, YB_IN - FIT, Z_FLOOR, Z_FLOOR + SNAP_H))
     back = back.union(cyl_x(YB_IN - FIT, Z_FLOOR + SNAP_Z, 2 * SNAP_R, sx_ - SNAP_W / 2 + 1, sx_ + SNAP_W / 2 - 1))
 # gap in the lip where a surface cable comes in through the knock-out
-back = back.cut(slab(KNOCK_X[0], YB_IN - FIT - LIP_T - 0.1, KNOCK_X[1], YB_IN, Z_FLOOR, Z_FLOOR + LIP_H + 1))
-# wall screws: slots for four anchors, and two holes on a single-gang wall box
-def slot(x, y, d, dx, dy):
-    s = cyl(x - dx, y - dy, d, Z_BACK - 1, Z_FLOOR + 1).union(cyl(x + dx, y + dy, d, Z_BACK - 1, Z_FLOOR + 1))
-    return s.union(slab(x - dx - (d / 2 if dy else 0), y - dy - (d / 2 if dx else 0), x + dx + (d / 2 if dy else 0), y + dy + (d / 2 if dx else 0), Z_BACK - 1, Z_FLOOR + 1))
-yb = YB_IN - 20
-for x, y, dx, dy in ((45, 20, 2, 0), (80, 20, 2, 0), (20, yb, 0, 2), (80, yb, 0, 2)):
-    back = back.cut(slot(x, y, WALL_SCREW_D, dx, dy))
-for y in (H / 2 - BOX_PITCH / 2, H / 2 + BOX_PITCH / 2):
-    back = back.cut(slot(W / 2, y, 4.0, 0, 1.5))
-# The cable comes through a wide opening in the bay: from behind the plug far over to the left (to CABLE_X0), so it can
-# come out of the wall on the left, behind the speaker side, and swing into the jack at an angle with a service
-# loop. Coming straight up behind the plug made it hard to plug in and pull out.
-CABLE_X0 = 26.0   # left end of the opening (KiCad x): 3.5 mm right of the lower left wall-screw slot
-if BAY >= 30 and VARIANT != "mobile":       # (a mobile unit has no wall behind it: its back is closed)
-    back = back.cut(slab(min(CABLE_X0, j9[0] - 1), H + 6, j9[2] + 1, H + 32, Z_BACK - 1, Z_FLOOR + 1).edges("|Z").fillet(4.0))
-if VARIANT == "mobile":                     # gap in the lip where the coupler sits in the cover's bottom wall
+if not DESK: back = back.cut(slab(KNOCK_X[0], YB_IN - FIT - LIP_T - 0.1, KNOCK_X[1], YB_IN, Z_FLOOR, Z_FLOOR + LIP_H + 1))
+# The cable opening: the cable comes out of the wall right behind it, just below the jack. It is big enough for an RJ45
+# plug with its boot to pass through (34 x 26 mm, rounded) and for the cable to bend up into the jack. The spare cable
+# is pushed back into the wall, so no cable is seen once the cover is on.
+CABLE_OPEN = (56.0, H + 6.0, 90.0, H + 32.0)   # KiCad x0, y0, x1, y1
+# Wall screws: plain round holes. Four for screws into the wall (with anchors) and two on the pitch of a single-gang
+# wall box, each with a shallow recess for the screw's head on the inside. The lower right one sits below the cable
+# opening, 5.7 mm of plastic between them.
+WALL_HOLES = ((45.0, 20.0), (80.0, 20.0), (20.0, YB_IN - 20.0), (80.0, YB_IN - 8.0))
+BOX_HOLES = ((W / 2, H / 2 - BOX_PITCH / 2), (W / 2, H / 2 + BOX_PITCH / 2))
+HAS_WALL_HOLES = not DESK                       # (a desk case has no holes in its back)
+HAS_CABLE_OPEN = BAY >= 30 and VARIANT != "mobile" and not DESK   # (a mobile or desk unit has no wall behind it: its back is closed)
+if HAS_WALL_HOLES:
+    for (x, y), d_, hd_ in [(q_, WALL_SCREW_D, WALL_HEAD_D) for q_ in WALL_HOLES] + [(q_, 4.0, BOX_HEAD_D) for q_ in BOX_HOLES]:
+        back = back.cut(cyl(x, y, d_, Z_BACK - 1, Z_FLOOR + 1)).cut(cyl(x, y, hd_, Z_FLOOR - HEAD_REC, Z_FLOOR + 0.1))
+if HAS_CABLE_OPEN:
+    back = back.cut(slab(CABLE_OPEN[0], CABLE_OPEN[1], CABLE_OPEN[2], CABLE_OPEN[3], Z_BACK - 1, Z_FLOOR + 1).edges("|Z").fillet(6.0))
+if KEYSTONE:                                # gap in the lip where the coupler sits in the cover's bottom wall
     back = back.cut(slab(KEY_X - KEY_W / 2 - 1.5, YB_IN - FIT - LIP_T - 0.1, KEY_X + KEY_W / 2 + 1.5, YB_IN, Z_FLOOR, Z_FLOOR + LIP_H + 1))
 
 # ---- camera shutter: a pocket in the back plate and two posts for the servo ----
@@ -240,7 +276,7 @@ if JACK_BUMP > 0:
     cover = cover.union(step).cut(slab(XL_IN, STEP_Y + FACE, XR_IN, YB_IN, Z_FACE - 1, Z_FACE + JACK_BUMP).edges("|Z").fillet(CORNER_R - WALL))
 Z_LOW = Z_TOP + JACK_BUMP                       # top of the raised lower part
 # knock-out for a surface cable: the bottom wall is left 0.6 mm thick here
-cover = cover.cut(slab(KNOCK_X[0], YB_IN - 0.1, KNOCK_X[1], YB - 0.6, Z_FLOOR - 0.1, Z_FLOOR + 7))
+if not DESK: cover = cover.cut(slab(KNOCK_X[0], YB_IN - 0.1, KNOCK_X[1], YB + 0.1 if KNOCK_OPEN else YB - 0.6, Z_FLOOR - 0.1, Z_FLOOR + 7))
 # display window
 d = box_of("DISP1", -2.0)
 cover = cover.cut(slab(d[0], d[1], d[2], d[3], Z_FACE - 1, Z_TOP + 1))
@@ -252,6 +288,20 @@ VOL_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB14", "PB13")]   # VOL-, V
 btn = [TALK_AT, OFFICE_AT] + VOL_AT
 FW, FH = BTN_W + 2 * BTN_FLANGE, BTN_H + 2 * BTN_FLANGE
 for bx, by in btn: cover = cover.union(rrect(FW + 2.8, FH + 2.8, BTN_R + 2.2, Z_FACE - GUIDE_H, Z_FACE, bx, by + CAP_DY))
+# Towers, so the board cannot rattle: at each board screw a tube stands on the inside of the face, round the screw's
+# head. With the cover shut it ends TOWER_GAP above the inner plate, whose collar stands on the board round the same
+# screw: the board is held between the post behind it and collar + tower in front of it. The towers are made before
+# the button bores are cut, so a bore takes its bite out of a tower that is beside a cap. A hole between two caps
+# (the one between VOL+ and VOL-) gets no tower: too little of it would be left.
+TOWER_OD, TOWER_ID, TOWER_GAP = 8.4, 6.6, 0.15   # tube (the inside clears an M3 pan head, 5.6 mm), play above the inner plate
+TOWER_Z0 = BODY_Z0 - 0.6 + TOWER_GAP             # its lower end (the inner plate's top is BODY_Z0 - 0.6, see PL_TOP below)
+TOWER_AT, towers = [], None
+for hx, hy in B["holes"]:
+    if BATTERY and under_back_part(hx, hy): continue
+    near_ = [1 for bx, by in btn if abs(hx - bx) < FW / 2 + 0.2 + TOWER_OD / 2 and abs(hy - by - CAP_DY) < FH / 2 + 0.2 + TOWER_OD / 2]
+    if len(near_) >= 2: print("NO TOWER at the board hole %.1f, %.1f: it is between two button caps" % (hx, hy)); continue
+    t_ = cyl(hx, hy, TOWER_OD, TOWER_Z0, Z_FACE + 0.1).cut(cyl(hx, hy, TOWER_ID, TOWER_Z0 - 1, Z_FACE - 0.01))
+    cover = cover.union(t_); TOWER_AT.append((hx, hy)); towers = t_ if towers is None else towers.union(t_)
 for bx, by in btn:
     cover = cover.cut(rrect(FW + 0.4, FH + 0.4, BTN_R + 1.0, Z_FACE - GUIDE_H - 1, Z_FACE - 0.01, bx, by + CAP_DY))
     cover = cover.cut(rrect(BTN_W + 0.4, BTN_H + 0.4, BTN_R + 0.2, Z_FACE - 1, Z_TOP + 1, bx, by + CAP_DY))
@@ -261,8 +311,8 @@ if VARIANT == "office":
     qbx, qby = QUIET_AT
     cover = cover.union(cyl(qbx, qby, QUIET_FL + 3.0, Z_FACE - GUIDE_H, Z_FACE))
     cover = cover.cut(cyl(qbx, qby, QUIET_FL + 0.4, Z_FACE - GUIDE_H - 1, Z_FACE - 0.01)).cut(cyl(qbx, qby, QUIET_D + 0.5, Z_FACE - 1, Z_TOP + 1))
-# mobile version: the opening for the keystone coupler in the bottom wall
-if VARIANT == "mobile":
+# earlier mobile version: the opening for the keystone coupler in the bottom wall
+if KEYSTONE:
     cover = cover.cut(slab(KEY_X - KEY_W / 2, YB_IN - 0.1, KEY_X + KEY_W / 2, YB + 0.1, KEY_ZC - KEY_H / 2, KEY_ZC + KEY_H / 2))
     cover = cover.cut(slab(KEY_X - KEY_W / 2, YB_IN - 0.1, KEY_X + KEY_W / 2, YB - KEY_SKIN, KEY_ZC - KEY_H_IN / 2, KEY_ZC + KEY_H_IN / 2))
 # red LOCKDOWN button. The clear lid lies flat ON the face (nothing between them), hanging from two hinge posts. The
@@ -345,15 +395,22 @@ for r in ("U16", "U17"):
 k = B["keepouts"].get("camera heatsink")
 if k: cover = cover.cut(cyl((k[0] + k[2]) / 2, (k[1] + k[3]) / 2, CAM_D, Z_FACE - 1, Z_TOP + 1))
 # status LED D9: light hole
-if part("D9"): cover = cover.cut(cyl(part("D9")["x"], part("D9")["y"], 3.0, Z_FACE - 1, Z_TOP + 1))
+# ... under a clear cover: a 4.6 mm disc of 1 mm clear acrylic (or a drop of clear resin) in a counterbore, flush with the
+# face, so nothing can be poked into the hole and the light is seen from the side as well
+LED_WIN_D, LED_WIN_T = 4.6, 1.0   # 4.6: clear of the lid's right clip
+led_window = None
+if part("D9"):
+    cover = cover.cut(cyl(part("D9")["x"], part("D9")["y"], 3.0, Z_FACE - 1, Z_TOP + 1))
+    cover = cover.cut(cyl(part("D9")["x"], part("D9")["y"], LED_WIN_D + 0.2, Z_TOP - LED_WIN_T, Z_TOP + 1))
+    led_window = cyl(part("D9")["x"], part("D9")["y"], LED_WIN_D, Z_TOP - LED_WIN_T, Z_TOP)
 # vents for the PoE module, which is on the back of the board: slots in the bottom wall behind the board to let
 # air in, slots in the top wall to let the warm air out. The face has none.
 if BACK_H > 9:
     for i in range(5):
         vx = u14[0] + 1 + i * 4.0
-        cover = cover.cut(slab(vx, YB_IN - 1, vx + 2.0, YB + 1, Z_FLOOR + 5, -PCB_T - 3))
+        if not DESK: cover = cover.cut(slab(vx, YB_IN - 1, vx + 2.0, YB + 1, Z_FLOOR + 5, -PCB_T - 3))   # (desk case: the slots are in the sill under the jack)
         cover = cover.cut(slab(41 + i * 4.0, YT - 1, 43 + i * 4.0, YT_IN + 1, Z_FLOOR + 5, -PCB_T - 3))
-if BAY < 30:  # no bay: the cable leaves through the bottom wall
+if BAY < 30 and not DESK:  # no bay: the cable leaves through the bottom wall
     cover = cover.cut(slab(j9[0], YB_IN - 1, j9[2], YB + 1, -1, 14.5))
 # side openings: USB-C (right, wide enough for the plug's body), microSD and audio jack (left)
 USB_OPEN = False  # USB-C is reached only with the cover off
@@ -363,7 +420,8 @@ if SD_OPEN and part("CARD1"):
     b1 = box_of("CARD1", 0.5); cover = cover.cut(slab(XL - 1, b1[1], XL_IN + 1, b1[3], -0.5, 3.0))
 if part("CN1"):
     # the audio jack is at the right edge of the board (Dec 2026): an opening in the right wall, big enough for the plug's body
-    b1 = box_of("CN1", 1.0); cover = cover.cut(slab(XR_IN - 1, b1[1], XR + 1, b1[3], -2.5, 6.9).edges("|X").fillet(2.0))
+    b1 = box_of("CN1", 1.0); cn_y1 = min(b1[3], part("CARD1")["box"][1] - 0.4) if part("CARD1") else b1[3]   # it stops short of the microSD slot just below
+    cover = cover.cut(slab(XR_IN - 1, b1[1], XR + 1, cn_y1, -2.5, 6.9).edges("|X").fillet(2.0))
 
 # ---- camera shutter: the slot in the left wall that the flag comes out of ----
 cover = cover.cut(slab(POD_X0 - WALL - 1, SLOT_Y0, POD_X0 + 0.1, SLOT_Y1, Z_FACE - SHUT_GAP, Z_FACE))
@@ -404,8 +462,9 @@ holder = holder.union(slab(cx1 - CARD_LIP, cy0, cx1, cy1, Z_LOW + CARD_SLOT, zt)
 holder = holder.union(slab(cx0, cy1 - CARD_LIP, cx1, cy1, Z_LOW + CARD_SLOT, zt))
 holder = holder.edges("|Z").fillet(0.9)
 holder = holder.cut(cyl(W / 2 + CARD_DX, cy1 + CARD_RAIL, 18.0, Z_LOW, zt + 1))   # finger gap in the bottom rail
-cover = cover.union(holder)
-use_card = slab(cx0 + 0.3, cy1 - 0.3 - CARD_H, cx1 - 0.3, cy1 - 0.3, Z_LOW + 0.1, Z_LOW + 0.6)   # the card itself, for the pictures only
+if DESK: use_card = None                        # the desk case has no card and no holder
+else: cover = cover.union(holder)
+if not DESK: use_card = slab(cx0 + 0.3, cy1 - 0.3 - CARD_H, cx1 - 0.3, cy1 - 0.3, Z_LOW + 0.1, Z_LOW + 0.6)   # the card itself, for the pictures only
 
 # ---- pockets that a part slides into, flat along the inside of the face. Rails hold the part against the face; a
 # stop wall ends the pocket; at the open end two thin posts with a small bump spring apart as the part passes and
@@ -425,26 +484,49 @@ sx0, sx1 = SPK2_AT[0] - SPK2_W / 2 - 0.2, SPK2_AT[0] + SPK2_W / 2 + 0.2
 sy0, sy1 = SPK2_AT[1] - SPK2_H / 2 - 0.2, SPK2_AT[1] + SPK2_H / 2 + 0.2
 Z_IN = Z_FACE + JACK_BUMP                       # inside of the raised lower face
 SPK_LIP, SPK_RAIL, SPK_POST_T, SPK_BUMP = 1.5, 1.6, 0.9, 0.6   # lip over the speaker's back, rail and post thickness, bump height
-zs = Z_IN - SPK2_T - 0.3                        # the speaker's back, with a little play
-pocket = slab(max(sx0 - 1.5, XL_IN), sy0 - SPK_RAIL, sx0, sy1 + SPK_RAIL, Z_IN - 5.0, Z_IN + 0.1)      # the stop, on the left
 bumps = []
-x_rail = sx1 - 4.6                              # the rails end here; the posts stand beyond
-for ye, sg in ((sy0, 1), (sy1, -1)):            # sg +1: the speaker lies below this rail (larger KiCad y)
-    pocket = pocket.union(slab(max(sx0 - 1.5, XL_IN), min(ye, ye - sg * SPK_RAIL), x_rail, max(ye, ye - sg * SPK_RAIL), zs - SPK_LIP, Z_IN + 0.1))
-    pocket = pocket.union(prism_x([(ye, zs), (ye + sg * SPK_LIP, zs - SPK_LIP), (ye, zs - SPK_LIP)], sx0, x_rail))
-    # the post, and its bump just past the speaker's right edge: a long slope on the way in, a steep face on the way out
-    pocket = pocket.union(slab(sx1 - 4.0, min(ye, ye - sg * SPK_POST_T), sx1 + 3.0, max(ye, ye - sg * SPK_POST_T), zs - 0.6, Z_IN + 0.1))
-    bump = prism_z([(sx1 + 0.1, ye), (sx1 + 0.3, ye + sg * SPK_BUMP), (sx1 + 2.8, ye)], zs - 0.6, zs + 1.6)
-    bump = bump.intersect(prism_x([(ye, zs + 1.6), (ye + sg * SPK_BUMP, zs + 1.6 - SPK_BUMP), (ye + sg * SPK_BUMP, zs - 0.6), (ye, zs - 0.6)], sx1, sx1 + 3.0))
-    pocket = pocket.union(bump); bumps.append(bump)
-cover = cover.union(pocket)
-g2 = None
-for i in range(-3, 4):
-    s_ = slab(SPK2_AT[0] - 9.5, SPK2_AT[1] + i * 4.0 - 1.0, SPK2_AT[0] + 9.5, SPK2_AT[1] + i * 4.0 + 1.0, Z_IN - 1, Z_LOW + 1).edges("|Z").fillet(0.9)
-    g2 = s_ if g2 is None else g2.union(s_)
-cover = cover.cut(g2)
-speaker2 = slab(sx0 + 0.2, sy0 + 0.2, sx1 - 0.2, sy1 - 0.2, Z_IN - SPK2_T, Z_IN)
-speaker_path = speaker2.union(speaker2.translate((SPK2_W - 1.0, 0, 0)))    # the room it needs on its way in
+if not DESK:
+    zs = Z_IN - SPK2_T - 0.3                    # the speaker's back, with a little play
+    pocket = slab(max(sx0 - 1.5, XL_IN), sy0 - SPK_RAIL, sx0, sy1 + SPK_RAIL, Z_IN - 5.0, Z_IN + 0.1)      # the stop, on the left
+    x_rail = sx1 - 4.6                              # the rails end here; the posts stand beyond
+    for ye, sg in ((sy0, 1), (sy1, -1)):            # sg +1: the speaker lies below this rail (larger KiCad y)
+        pocket = pocket.union(slab(max(sx0 - 1.5, XL_IN), min(ye, ye - sg * SPK_RAIL), x_rail, max(ye, ye - sg * SPK_RAIL), zs - SPK_LIP, Z_IN + 0.1))
+        pocket = pocket.union(prism_x([(ye, zs), (ye + sg * SPK_LIP, zs - SPK_LIP), (ye, zs - SPK_LIP)], sx0, x_rail))
+        # the post, and its bump just past the speaker's right edge: a long slope on the way in, a steep face on the way out
+        pocket = pocket.union(slab(sx1 - 4.0, min(ye, ye - sg * SPK_POST_T), sx1 + 3.0, max(ye, ye - sg * SPK_POST_T), zs - 0.6, Z_IN + 0.1))
+        bump = prism_z([(sx1 + 0.1, ye), (sx1 + 0.3, ye + sg * SPK_BUMP), (sx1 + 2.8, ye)], zs - 0.6, zs + 1.6)
+        bump = bump.intersect(prism_x([(ye, zs + 1.6), (ye + sg * SPK_BUMP, zs + 1.6 - SPK_BUMP), (ye + sg * SPK_BUMP, zs - 0.6), (ye, zs - 0.6)], sx1, sx1 + 3.0))
+        pocket = pocket.union(bump); bumps.append(bump)
+    cover = cover.union(pocket)
+    g2 = None
+    for i in range(-3, 4):
+        s_ = slab(SPK2_AT[0] - 9.5, SPK2_AT[1] + i * 4.0 - 1.0, SPK2_AT[0] + 9.5, SPK2_AT[1] + i * 4.0 + 1.0, Z_IN - 1, Z_LOW + 1).edges("|Z").fillet(0.9)
+        g2 = s_ if g2 is None else g2.union(s_)
+    cover = cover.cut(g2)
+    speaker2 = slab(sx0 + 0.2, sy0 + 0.2, sx1 - 0.2, sy1 - 0.2, Z_IN - SPK2_T, Z_IN)
+    speaker_path = speaker2.union(speaker2.translate((SPK2_W - 1.0, 0, 0)))    # the room it needs on its way in
+else:
+    # desk case: the same pocket, built on the inside of the BACK PLATE instead. The speaker lies flat, landscape, its
+    # front on the plate over a grille of slots, and slides in from the right (before the board goes on) between two
+    # rails until it meets the stop on the left; two thin posts with a bump close behind it. It prints without support
+    # with the back plate's outside on the bed. The rails run into the board posts above and below, which is fine.
+    sx0, sx1 = SPKB_AT[0] - SPK2_H / 2 - 0.2, SPKB_AT[0] + SPK2_H / 2 + 0.2
+    sy0, sy1 = SPKB_AT[1] - SPK2_W / 2 - 0.2, SPKB_AT[1] + SPK2_W / 2 + 0.2
+    zs = Z_FLOOR + SPK2_T + 0.3                 # the speaker's back (towards the board), with a little play
+    pocket = slab(sx0 - 1.5, sy0 - SPK_RAIL, sx0, sy1 + SPK_RAIL, Z_FLOOR - 0.1, Z_FLOOR + 5.0)      # the stop, on the left
+    x_rail = sx1 - 4.6                          # the rails end here; the posts stand beyond
+    for ye, sg in ((sy0, 1), (sy1, -1)):        # sg +1: the speaker lies below this rail (larger KiCad y)
+        pocket = pocket.union(slab(sx0 - 1.5, min(ye, ye - sg * SPK_RAIL), x_rail, max(ye, ye - sg * SPK_RAIL), Z_FLOOR - 0.1, zs + SPK_LIP))
+        pocket = pocket.union(prism_x([(ye, zs), (ye + sg * SPK_LIP, zs + SPK_LIP), (ye, zs + SPK_LIP)], sx0, x_rail))
+        pocket = pocket.union(slab(sx1 - 4.0, min(ye, ye - sg * SPK_POST_T), sx1 + 3.0, max(ye, ye - sg * SPK_POST_T), Z_FLOOR - 0.1, zs + 0.6))
+        bump = prism_z([(sx1 + 0.1, ye), (sx1 + 0.3, ye + sg * SPK_BUMP), (sx1 + 2.8, ye)], zs - 1.6, zs + 0.6)
+        bump = bump.intersect(prism_x([(ye, zs - 1.6), (ye + sg * SPK_BUMP, zs - 1.6 + SPK_BUMP), (ye + sg * SPK_BUMP, zs + 0.6), (ye, zs + 0.6)], sx1, sx1 + 3.0))
+        pocket = pocket.union(bump); bumps.append(bump)
+    back = back.union(pocket)
+    for i in range(-3, 4):                      # the grille: seven slots through the back plate
+        back = back.cut(slab(SPKB_AT[0] + i * 4.0 - 1.0, SPKB_AT[1] - 9.5, SPKB_AT[0] + i * 4.0 + 1.0, SPKB_AT[1] + 9.5, Z_BACK - 1, Z_FLOOR + 0.1).edges("|Z").fillet(0.9))
+    speaker2 = slab(sx0 + 0.2, sy0 + 0.2, sx1 - 0.2, sy1 - 0.2, Z_FLOOR, Z_FLOOR + SPK2_T)
+    speaker_path = speaker2.union(speaker2.translate((SPK2_H - 1.0, 0, 0)))    # the room it needs on its way in
 
 # ---- people sensor: it slides down from above, its two short edges in grooves, until it stands on the bottom wall.
 # The grooves hold its board RADAR_GAP off the face; the two posts at the top close over its upper corners. ----
@@ -515,7 +597,7 @@ if VARIANT == "office":   # the QUIET cap (print one): small and round, with the
     quiet_at = quiet.translate((QUIET_AT[0], Y(QUIET_AT[1]), 0))
     caps = caps.union(quiet_at)
 vol, vols, vol_at = cap, [None, None], None   # the volume buttons use the TALK cap (already in caps, through btn)
-if VARIANT == "mobile":   # the coupler with the inner lead's plug and boot above it, for the fit check and the pictures
+if KEYSTONE:              # the coupler with the inner lead's plug and boot above it, for the fit check and the pictures
     keystone = slab(KEY_X - 7.3, YB - KEY_L, KEY_X + 7.3, YB, KEY_ZC - 8.0, KEY_ZC + 8.0)
     keystone = keystone.union(slab(KEY_X - 6.0, YB - KEY_L - 26.0, KEY_X + 6.0, YB - KEY_L, KEY_ZC - 5.0, KEY_ZC + 5.0))
 
@@ -527,12 +609,13 @@ board = board.union(slab(j9[0] + 1, j9[1] + 1, j9[2] - 1, j9[3] - 1, jz[0], jz[1
 board = board.union(slab(u14[0], u14[1], u14[2], u14[3], -PCB_T - POE_H, -PCB_T))
 if BATTERY:
     bt = box_of("BT1"); board = board.union(slab(bt[0], bt[1], bt[2], bt[3], -PCB_T - BT_H, -PCB_T))
+cell = cyl_y(part("BT1")["x"], -PCB_T - CELL_AXIS, CELL_D, part("BT1")["y"] - CELL_L / 2, part("BT1")["y"] + CELL_L / 2) if BATTERY and part("BT1") else None   # the cell itself
 dd = box_of("DISP1"); board = board.union(slab(dd[0], dd[1], dd[2], dd[3], 0, DISP_TOP))
 UNDER_AT = [(part(r_)["x"], part(r_)["y"]) for r_ in ("PB1", "PB2", "PB5", "PB10", "PB12", "RST2") if part(r_)]   # switches with no cap: they must stay clear of the cover
 for bx, by in btn + [RED_AT] + VOL_AT + UNDER_AT: board = board.union(slab(bx - 2.0, by - 2.0, bx + 2.0, by + 2.0, 0, SW_TOP))
 if part("J20"): board = board.union(slab(*box_of("J20")[:2], *box_of("J20")[2:], 0, 3.6))   # speaker plug J20 (Molex PicoBlade, 3.4 mm tall)
 if part("J3"): board = board.union(slab(*box_of("J3")[:2], *box_of("J3")[2:], 0, 6.1))   # 2-pin header: HEIGHT ASSUMED (2.5 mm body + pins), check the part fitted
-if BAY >= 30:  # the RJ45 plug with its boot
+if BAY >= 30 and not DESK:  # the RJ45 plug with its boot (in a desk case it is outside, in the notch)
     board = board.union(slab(j9[0] + 4, j9[3] - 1, j9[2] - 4, j9[3] + 24, *((-PCB_T - 8.4, -PCB_T - 0.4) if J9_BACK else (0.5, 8.4))))
 
 # ---- a clear window over the display (so the LED digits cannot be poked) -----------------------------------
@@ -553,6 +636,7 @@ red_via_keep = cyl(rx + 3.9, ry + 0.65, 0.8, 0, 1.0).union(cyl(rx + 4.7, ry + 0.
 PL_T = 1.0
 PL_TOP = BODY_Z0 - 0.6          # under the button caps, also when they are pressed
 PL_BOT = PL_TOP - PL_T
+assert abs(TOWER_Z0 - (PL_TOP + TOWER_GAP)) < 1e-6
 plate = slab(0.4, 0.4, W - 0.4, H - 0.4, PL_BOT, PL_TOP)
 tall_f = os.path.join(here, "board_tall.json")   # from board_tall.py (the board's STEP export)
 TALL = json.load(open(tall_f))["boxes"] if os.path.exists(tall_f) else []
@@ -577,24 +661,70 @@ for txt_, r_, ldy_ in SETUP_KEYS:
 for hx, hy in B["holes"]:       # collars round the screw heads: the plate's feet
     if BATTERY and under_back_part(hx, hy): continue
     plate = plate.union(cyl(hx, hy, 7.6, 0.05, PL_BOT)).cut(cyl(hx, hy, 6.4, -1, PL_TOP + 1))
+# ---- desk case: the plug opening in the bottom wall, the sill under it, and the feet ----------------------------
+feet = plug = None
+FEET_AT = []
+if DESK:
+    j9r = part("J9")["box"]                       # the jack itself (KiCad x0, y0, x1, y1): its mouth is its lower edge,
+    JX_ = (j9r[0] + j9r[2]) / 2                   # 0.3 mm inside the bottom wall
+    MX0, MX1 = j9r[0] - 0.5, j9r[2] + 0.5         # the opening is as wide as the jack
+    MOUTH_Z0 = -PCB_T - 3.1                       # just below the jack's body (it reaches 2.7 mm below the board)
+    # the cover's wall is cut from the back plate up to the jack's top, so it can swing shut past the jack ...
+    cover = cover.cut(slab(MX0, YB_IN - 0.1, MX1, YB + 1, Z_FLOOR - 1, JACK_H + 0.6))
+    # ... and a notch in the face's bottom edge over the plug's latch, for the latch's lever and a fingertip
+    cover = cover.cut(slab(JX_ - LATCH_W / 2, YB_IN - 0.1, JX_ + LATCH_W / 2, YB + 1, JACK_H, Z_TOP + 3))
+    # the sill: stands on the back plate and fills the cut below the jack, flush with the outside of the wall
+    sill = slab(MX0 + FIT, YB_IN - FIT - LIP_T, MX1 - FIT, YB, Z_FLOOR - 0.1, MOUTH_Z0 - 0.2)
+    for i in range(4):                            # air slots for the PoE module, closed at the top
+        sill = sill.cut(slab(JX_ - 7.0 + i * 4.0, YB_IN - FIT - LIP_T - 1, JX_ - 5.0 + i * 4.0, YB + 1, Z_FLOOR + 5, -PCB_T - 6.0))
+    back = back.union(sill)
+    # the plug in the jack (body 11.7 x 8 mm, its latch lever on the room side), for the fit check and the pictures
+    plug = slab(JX_ - 5.85, j9r[3] - 13.0, JX_ + 5.85, j9r[3] + 9.0, 2.3 - 4.0, 2.3 + 4.0).union(slab(JX_ - 2.0, j9r[3] - 5.0, JX_ + 2.0, j9r[3] + 7.0, 6.3, 9.2))
+    # feet: stick-on bumpers. A shallow round mark in the back plate shows where each one goes.
+    FEET_AT = [(fx_, fy_) for fy_ in (YT + FOOT_IN, YB - FOOT_IN) for fx_ in (XL + FOOT_IN, XR - FOOT_IN)]
+    for fx_, fy_ in FEET_AT:
+        back = back.cut(cyl(fx_, fy_, FOOT_D + 0.6, Z_BACK - 0.1, Z_BACK + FOOT_REC))
+        f_ = cyl(fx_, fy_, FOOT_D, Z_BACK - FOOT_H, Z_BACK + FOOT_REC); feet = f_ if feet is None else feet.union(f_)
+    print("desk case: plug opening %.1f mm wide in the bottom wall; speaker on the back plate at KiCad %.1f, %.1f" % (MX1 - MX0, SPKB_AT[0], SPKB_AT[1]))
 out = os.path.join(here, "out_clam" if VARIANT == "room" else "out_clam_" + VARIANT); os.makedirs(out, exist_ok=True)
 for name, s in (("clam_back", back), ("clam_cover", cover), ("clam_button", cap), ("clam_buttons", caps), ("board_standin", board), ("use_card", use_card), ("paint", paint),
                 ("clam_red_button", red), ("red_at", red_at), ("lid", lid), ("lid_open", lid_open), ("lid_90", lid_90), ("lid_pre", lid_pre),
                 ("lid_clip_left", clip_parts[0]), ("lid_clip_right", clip_parts[1]), ("clips_at", clips), ("clips_pre", clips.translate((0, 0, 9.0))),
-                ("speaker_standin", speaker2), ("radar_standin", radar), ("clam_quiet_button", quiet), ("keystone_standin", keystone), ("inner_plate", plate), ("display_window", window), ("shutter_paddle", paddle), ("pad_closed", pad_closed), ("pad_open", pad_open), ("pad_flag", pad_flag), ("servo_standin", servo)):
+                ("speaker_standin", speaker2), ("feet_standin", feet), ("towers_at", towers.intersect(cover) if towers is not None else None), ("cell_standin", cell), ("plug_standin", plug), ("radar_standin", radar), ("clam_quiet_button", quiet), ("keystone_standin", keystone), ("inner_plate", plate), ("display_window", window), ("shutter_paddle", paddle), ("pad_closed", pad_closed), ("pad_open", pad_open), ("pad_flag", pad_flag), ("servo_standin", servo), ("led_window", led_window)):
     if s is None: continue
     if name not in ("clam_buttons", "use_card", "paint", "red_at", "lid_open", "lid_90", "lid_pre", "clips_at", "clips_pre", "pad_closed", "pad_open", "pad_flag"): cq.exporters.export(s, os.path.join(out, name + ".step"))
     cq.exporters.export(s, os.path.join(out, name + ".stl"), tolerance=0.05)
 cq.exporters.export(window2d.faces("<Z"), os.path.join(out, "display_window.dxf"))   # the display window, same sheet as the lid
 cq.exporters.export(lid2d.faces("<Z"), os.path.join(out, "lid.dxf"))   # the lid's outline, for the laser cutter (mm)
-cover_nb = cover
-for b_ in bumps: cover_nb = cover_nb.cut(b_)   # the cover without the bumps, to check that nothing else is in a part's way
+# positions the video script needs (render_video.py), in model coordinates: mm, y up
+json.dump({"variant": VARIANT, "desk": DESK, "z_back": Z_BACK, "z_floor": Z_FLOOR, "z_top": Z_TOP, "box": [XL, XR, Y(YB), Y(YT)],
+           "wall_screws": [[x_, Y(y_)] for x_, y_ in WALL_HOLES] if HAS_WALL_HOLES else [], "box_screws": [[x_, Y(y_)] for x_, y_ in BOX_HOLES] if HAS_WALL_HOLES else [],
+           "cable_opening": [CABLE_OPEN[0], CABLE_OPEN[2], Y(CABLE_OPEN[3]), Y(CABLE_OPEN[1])] if HAS_CABLE_OPEN else None,
+           "posts": [[hx, Y(hy)] for hx, hy in B["holes"] if not (BATTERY and under_back_part(hx, hy))],
+           "lock": [LOCK_X, LOCK_Z], "hinge": [Y(HINGE_Y), Z_AX], "card_top": [Y(CARD_TOP), Z_LOW], "hooks": [list(HOOK_X), Y(YT_IN), Z_FLOOR + LIP_H],
+           "jack": [(part("J9")["box"][0] + part("J9")["box"][2]) / 2, Y(part("J9")["box"][3]), (JACK_H - 2.7 - PCB_T) / 2],
+           "battery": [part("BT1")["x"], Y(part("BT1")["y"]), -PCB_T - CELL_AXIS, CELL_D / 2, CELL_L], "led": [part("D9")["x"], Y(part("D9")["y"])], "red": [rx, Y(ry)],
+           "speaker": [sx0, sx1, Y(sy1), Y(sy0)], "feet": [[x_, Y(y_)] for x_, y_ in FEET_AT], "foot_h": FOOT_H},
+          open(os.path.join(out, "points.json"), "w"), indent=1)
+# the towers: how much of each is left after the button bores, and whether a tall part of the board is under it
+for hx, hy in TOWER_AT:
+    ring_ = cyl(hx, hy, TOWER_OD, TOWER_Z0, Z_FACE - 0.01).cut(cyl(hx, hy, TOWER_ID, TOWER_Z0 - 1, Z_FACE + 1)); left_ = ring_.intersect(cover)
+    hit_ = [bx_ for bx_ in TALL if bx_[4] > TOWER_Z0 - 0.1 and bx_[0] < hx + TOWER_OD / 2 and bx_[2] > hx - TOWER_OD / 2 and bx_[1] < hy + TOWER_OD / 2 and bx_[3] > hy - TOWER_OD / 2]
+    print("tower at KiCad %.1f, %.1f: %.0f %% of the tube is there, from the face down to z %.2f (%.2f mm above the inner plate)%s" % (hx, hy, 100 * (left_.val().Volume() if left_.vals() else 0) / ring_.val().Volume(), TOWER_Z0, TOWER_GAP, "  WARNING: TALL PART UNDER IT %s" % hit_ if hit_ else ""))
+print("printed parts (%s): name, how many, volume, bounding box" % VARIANT)
+for name, s_, n_ in (("clam_back", back, 1), ("clam_cover", cover, 1), ("inner_plate", plate, 1), ("clam_button", cap, 4), ("clam_red_button", red, 1), ("clam_quiet_button", quiet, 1),
+                     ("lid_clip_left", clip_parts[0], 1), ("lid_clip_right", clip_parts[1], 1), ("shutter_paddle", paddle, 1)):
+    if s_ is None: continue
+    b_ = s_.val().BoundingBox(); print("  %-18s x%d  %6.2f cm3  %.1f x %.1f x %.1f mm" % (name, n_, sum(v_.Volume() for v_ in s_.vals()) / 1000.0, b_.xlen, b_.ylen, b_.zlen))
+cover_nb, back_nb = cover, back
+for b_ in bumps: cover_nb = cover_nb.cut(b_); back_nb = back_nb.cut(b_)   # cover and back plate without the bumps, to check that nothing else is in a part's way
 bb = back.union(cover).val().BoundingBox()
 print("outside: %.1f x %.1f x %.1f mm" % (bb.xlen, bb.ylen, bb.zlen))
 for name, a, b in (("cover/board", cover, board), ("cover/back", cover, back), ("back/board", back, board), ("caps/cover", caps, cover), ("caps/board", caps, board),
                    ("red/cover", red_at, cover), ("red/board", red_at, board), ("vol/cover", vol_at, cover), ("vol/board", vol_at, board), ("vol/vol", vol.translate((VOL_AT[0][0], Y(VOL_AT[0][1]), 0)), vol.translate((VOL_AT[1][0], Y(VOL_AT[1][1]), 0))), ("quiet/lid", quiet_at, lid), ("quiet/lid open", quiet_at, lid_open), ("quiet/clips", quiet_at, clips),
-                   ("coupler/cover", keystone, cover), ("coupler/back", keystone, back), ("coupler/board", keystone, board), ("coupler/radar", keystone, radar), ("coupler/speaker", keystone, speaker2), ("lid/cover", lid, cover), ("lid open/cover", lid_open, cover), ("lid/red", lid, red_at), ("clips/cover", clips, cover), ("clips/lid", clips, lid), ("clips/lid open", clips, lid_open),
-                   ("speaker/cover", speaker2, cover), ("speaker/back", speaker2, back), ("speaker/board", speaker2, board), ("speaker way in/cover", speaker_path, cover_nb), ("radar/cover", radar, cover), ("radar/back", radar, back), ("radar/board", radar, board), ("radar way in/cover", radar_path, cover_nb), ("servo/cover", servo, cover), ("servo/back", servo, back), ("servo/board", servo, board),
+                   ("led window/cover", led_window, cover), ("led window/clips", led_window, clips), ("led window/lid", led_window, lid), ("coupler/cover", keystone, cover), ("coupler/back", keystone, back), ("coupler/board", keystone, board), ("coupler/radar", keystone, radar), ("coupler/speaker", keystone, speaker2), ("lid/cover", lid, cover), ("lid open/cover", lid_open, cover), ("lid/red", lid, red_at), ("clips/cover", clips, cover), ("clips/lid", clips, lid), ("clips/lid open", clips, lid_open),
+                   ("speaker/cover", speaker2, cover), ("speaker/back", speaker2, back), ("speaker/board", speaker2, board), ("speaker way in/cover", speaker_path, cover_nb), ("speaker way in/back", speaker_path, back_nb), ("speaker/servo", speaker2, servo), ("speaker/caps", speaker2, caps),
+                   ("cell/back", cell, back), ("cell/cover", cell, cover), ("cell/speaker", cell, speaker2), ("cell/servo", cell, servo), ("plug/cover", plug, cover), ("plug/back", plug, back), ("feet/back", feet, back), ("feet/cover", feet, cover), ("radar/cover", radar, cover), ("radar/back", radar, back), ("radar/board", radar, board), ("radar way in/cover", radar_path, cover_nb), ("servo/cover", servo, cover), ("servo/back", servo, back), ("servo/board", servo, board),
                    ("cover/servo", cover, servo), ("caps/servo", caps, servo), ("red feet/vias", red_at, red_via_keep), ("plate/cover", plate, cover), ("plate/board", plate, board), ("plate/caps", plate, caps), ("plate/red", plate, red_at), ("window/cover", window, cover), ("window/board", window, board),
                    ("paddle closed/cover", pad_closed, cover), ("paddle open/cover", pad_open, cover), ("paddle flag/cover", pad_flag, cover),
                    ("paddle closed/board", pad_closed, board), ("paddle open/board", pad_open, board), ("paddle/servo", pad_closed, servo),
@@ -605,6 +735,14 @@ for name, a, b in (("cover/board", cover, board), ("cover/back", cover, back), (
     if v > 0.005:
         bb_ = i_.val().BoundingBox(); where = "  at KiCad x %.1f..%.1f, y %.1f..%.1f, z %.1f..%.1f" % (bb_.xmin, bb_.xmax, -bb_.ymax, -bb_.ymin, bb_.zmin, bb_.zmax)
     print("overlap %-22s %.2f mm3%s" % (name, v, where))
+# Side openings: the headphone jack CN1 has one in the right wall; microSD (CARD1) and USB-C (J1) have none (cover off to reach them).
+def wall_plastic(r_, z0, z1, inset):           # how much of the right wall in front of a part is plastic (0 = open, 1 = closed)
+    b_ = part(r_)["box"]; col_ = slab(XR_IN + 0.3, b_[1] + inset, XR - 0.3, b_[3] - inset, z0, z1)
+    i_ = col_.intersect(cover); return (i_.val().Volume() if i_.vals() else 0.0) / col_.val().Volume()
+if part("CN1"): print("headphone jack CN1: the wall in front of it is %.0f %% plastic (0 = open)%s" % (100 * wall_plastic("CN1", 0.0, 5.0, 1.5), "" if wall_plastic("CN1", 0.0, 5.0, 1.5) < 0.01 else "  WARNING: BLOCKED"))
+for r_, z1_ in (("CARD1", 2.0), ("J1", 3.3)):
+    if part(r_): print("%s: the wall in front of it is %.0f %% plastic (100 = closed)%s" % (r_, 100 * wall_plastic(r_, 0.0, z1_, 0.0), "" if wall_plastic(r_, 0.0, z1_, 0.0) > 0.97 else "  WARNING: OPEN"))
+if cell is not None: print("cell: far side %.2f mm behind the board, %.2f mm of air to the back plate" % (CELL_AXIS + CELL_D / 2, (-PCB_T - CELL_AXIS - CELL_D / 2) - Z_FLOOR))
 # SETUP is PB2: it must be out of reach with the cover on (no hole above it) and free to press with the cover off.
 if part("PB2"):
     sx_, sy_ = part("PB2")["x"], part("PB2")["y"]
@@ -648,12 +786,15 @@ def card_face():  # the card's printed front (make_card.py draws it) laid on the
 def black_paint():  # flat black, whatever the light
     a = actor("paint", black); a.GetProperty().LightingOff(); return a
 BOARD_COLOR = (0.08, 0.08, 0.09)   # black solder mask; green is (0.20, 0.50, 0.25)
-front = lambda: [clear("lid"), clear("display_window"), actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("clam_cover", beige), actor("clam_buttons", dark), actor("red_at", red_c), actor("use_card", white), card_face(), black_paint()]
+front = lambda: [clear("lid"), clear("display_window"), actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("clam_cover", beige), actor("clam_buttons", dark), actor("red_at", red_c), black_paint()] + ([actor("use_card", white), card_face()] if use_card is not None else [])
 shot("preview_front.png", front(), (60, -120, 240))
 shot("preview_face.png", front(), (0, -30, 300))
 shot("preview_step2.png", [actor("clam_back", grey), actor("board_standin", green)], (90, -200, 200), (0, 0, 1))
 shot("preview_exploded.png", [actor("clam_back", grey), actor("board_standin", green, 30), actor("clam_buttons", dark, 70), actor("red_at", red_c, 70), clear("lid", 95), actor("clam_cover", blue, 80)], (190, -260, 170), (0, 0, 1))
 shot("preview_inside.png", [actor("clam_cover", blue), actor("clam_buttons", dark), actor("red_at", red_c)], (-60, -160, -220))
+if towers is not None:   # the towers (red) on the inside of the cover, and standing on the inner plate round the board's screws
+    shot("preview_towers.png", [actor("clam_cover", beige), actor("towers_at", red_c), actor("clam_buttons", dark)], (-70, -150, -230))
+    shot("preview_towers_board.png", [actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("inner_plate", white), actor("towers_at", red_c), actor("clam_buttons", dark)], (70, -150, 220))
 def shot_at(fname, actors, focal, pos, up=(0, 0, 1)):
     ren = vtk.vtkRenderer(); ren.SetBackground(1, 1, 1)
     for a in actors: ren.AddActor(a)
@@ -664,7 +805,7 @@ def shot_at(fname, actors, focal, pos, up=(0, 0, 1)):
     p = vtk.vtkPNGWriter(); p.SetFileName(os.path.join(out, fname)); p.SetInputConnection(f.GetOutputPort()); p.Write()
 shot_at("preview_buttons.png", [actor("board_standin", green), actor("clam_buttons", dark), actor("red_at", red_c)], (28, -26, 6), (10, -60, 22))
 shot_at("preview_labels.png", [actor("clam_back", grey), actor("clam_cover", blue), actor("clam_buttons", dark), actor("red_at", red_c)], (50, -30, Z_TOP), (0, -40, 150), (0, 1, 0))
-shot_at("preview_card.png", [actor("clam_cover", beige), actor("use_card", white)], (50, -122, Z_LOW), (30, -70, 90), (0, 1, 0))
+if use_card is not None: shot_at("preview_card.png", [actor("clam_cover", beige), actor("use_card", white)], (50, -122, Z_LOW), (30, -70, 90), (0, 1, 0))
 shot_at("preview_red.png", [actor("clam_cover", beige), actor("clam_buttons", dark), actor("red_at", red_c), black_paint(), clear("lid")], (rx + 4, Y(ry + 2), Z_TOP), (-45, -60, 70), (0, 1, 0))
 for n_, l_, c_ in ((1, "lid_pre", None), (2, "lid_90", "clips_pre"), (3, "lid_90", "clips_at"), (4, "lid", "clips_at")):   # fitting the lid, in four steps
     shot_at("preview_lid_fit%d.png" % n_, [actor("clam_cover", beige), actor("clam_buttons", dark), actor("red_at", red_c), black_paint(), clear(l_)] + ([actor(c_, beige)] if c_ else []),
@@ -682,11 +823,12 @@ for tag in ("closed", "open", "flag"):
 # the whole case with a see-through front, to look at the inside and the outside together
 def seen(pad="pad_closed"):
     return [actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("servo_standin", blue), actor("speaker_standin", (0.15, 0.15, 0.17)), actor(pad, orange), actor("clam_buttons", dark),
-            actor("red_at", red_c), actor("use_card", white), glass("clam_cover"), clear("lid")]
+            actor("red_at", red_c), glass("clam_cover"), clear("lid")] + ([actor("use_card", white)] if use_card is not None else []) + ([actor("feet_standin", dark)] if feet is not None else [])
 shot("preview_glass_face.png", seen(), (0, -30, 300))
 shot("preview_glass_front.png", seen(), (60, -120, 240))
 shot("preview_glass_left.png", seen("pad_flag"), (-230, -40, 150), (0, 0, 1))
 shot("preview_glass_right.png", seen(), (230, -60, 150), (0, 0, 1))
 shot("preview_bottom.png", [actor("clam_back", grey), actor("clam_cover", blue)], (40, -260, 60), (0, 0, 1))
+shot("preview_back.png", [actor("clam_back", grey), actor("clam_cover", blue)] + ([actor("feet_standin", dark), actor("speaker_standin", (0.15, 0.15, 0.17))] if feet is not None else []), (-60, -80, -260))
 # the inner plate, as you see it with the cover off
 shot("preview_plate.png", [actor("clam_back", grey), actor("board_standin", BOARD_COLOR), actor("inner_plate", white), actor("clam_buttons", dark), actor("red_at", red_c)], (40, -90, 260))

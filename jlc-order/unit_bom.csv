@@ -10,16 +10,26 @@ Bought parts,"Servo, 9 g (SG90 size), with its two screws",1,not chosen yet: any
 Bought parts,18650 Li-ion cell,1,local or US battery seller (LCSC does not ship cells),,all,"must fit holder BH-18650-B1BA002; height in the case is an estimate, measure one"
 Bought parts,"Thermal pad under the camera, about 15 x 15 x 1 mm",1,not chosen yet: any supplier,,all,thickness to be checked with the camera fitted
 Bought parts,"Foam tape, 1 mm, round the speaker's front",1,not chosen yet: any supplier,,all,seals the speaker to its grille
-Screws,M3 x 8 self-tapping screw for plastic (board onto posts),3,not chosen yet: any supplier,,all,length to be checked on a printed case
-Screws,"M3 x 10 tamper-proof screw, pin Torx (closes the cover, from below)",1,not chosen yet: any supplier,,all,length to be checked on a printed case
-Screws,"Wall screw 4 mm (#8) with anchor, or two 6-32 screws on a single-gang wall box",4,hardware store,,room,back plate has four 4.5 mm holes and two wall-box holes
+Screws,M3 x 8 pan-head thread-forming screw for plastic (board onto the four back-plate posts),4,"screw supplier: any 'thread-forming screw for plastic', M3 x 8",,all,"goes into a 2.6 mm printed pilot hole, no insert; three of the four heads sit inside the cover's clamp towers; length to be checked on a printed case"
+Screws,"M3 x 10 button-head thread-forming screw for plastic, pin-Torx, head 6 mm or less (closes the cover, from below)",1,security-screw supplier,,all,2.6 mm printed pilot hole 9 mm deep; needs a T10 pin-Torx driver; length to be checked on a printed case
+Screws,"Servo screw, about M2 x 8 (come in the SG90's bag)",2,with the servo,,all,1.7 mm printed pilot holes
+Screws,"Wall screw No. 8 (4 mm) x 1-1/2 in pan head, head 9 mm or less, with a sheetrock anchor",4,hardware store,,room,four 4.5 mm round holes in the back plate; into a stud no anchor is needed
+Screws,"6-32 x 1 in machine screw (instead of the wall screws, on a single-gang wall box)",2,hardware store,,room,two 4.0 mm holes on the 83.3 mm wall-box pitch
+Screws,"Stick-on rubber foot, 8 mm across, 1.5 to 2 mm high",4,hardware store,,"office, mobile",four marks on the desk case's back
+Other,"Display window, clear 2 mm acrylic, laser cut from display_window.dxf, glued in",1,laser cutter,,all,same sheet as the lockdown lid
+Other,"LED window, 4.6 mm disc of clear 1 mm acrylic, glued in",1,laser cutter,,all,
 Other,"Use card, printed on card stock (enclosure/card)",1,office printer,,room,slides into the holder on the front
 Other,Ethernet patch cable,1,not chosen yet: any supplier,,"office, mobile",plugs in from below; room units use the building's cable
-Printed or cut,Case front (clam_cover),1,3D print / laser cut,enclosure/out_clam*/clam_cover.stl,all,"ASA, 82.77 cm3"
-Printed or cut,Case back (clam_back),1,3D print / laser cut,enclosure/out_clam*/clam_back.stl,all,"ASA, 53.91 cm3"
-Printed or cut,TALK / OFFICE button cap,2,3D print / laser cut,enclosure/out_clam*/clam_button.stl,all,"ASA, 0.96 cm3"
-Printed or cut,Red lockdown button cap,1,3D print / laser cut,enclosure/out_clam*/clam_red_button.stl,all,"ASA, 0.73 cm3"
+Printed or cut,"Case front, room (clam_cover)",1,3D print / laser cut,enclosure/out_clam*/clam_cover.stl,room,"ASA, 86.90 cm3"
+Printed or cut,"Case back, room (clam_back)",1,3D print / laser cut,enclosure/out_clam*/clam_back.stl,room,"ASA, 53.83 cm3"
+Printed or cut,"Case front, office desk case (clam_cover)",1,3D print / laser cut,enclosure/out_clam*/clam_cover.stl,office,"ASA, 64.24 cm3"
+Printed or cut,"Case front, mobile desk case (clam_cover)",1,3D print / laser cut,enclosure/out_clam*/clam_cover.stl,mobile,"ASA, 64.13 cm3"
+Printed or cut,"Case back, desk case (clam_back)",1,3D print / laser cut,enclosure/out_clam*/clam_back.stl,"office, mobile","ASA, 43.99 cm3"
+Printed or cut,"Inner plate (stands on the board, guides the button caps)",1,3D print / laser cut,enclosure/out_clam*/inner_plate.stl,all,"ASA, 6.37 cm3"
+Printed or cut,"Button cap (TALK, OFFICE, VOL+, VOL-)",4,3D print / laser cut,enclosure/out_clam*/clam_button.stl,all,"ASA, 1.05 cm3"
+Printed or cut,Red lockdown button cap,1,3D print / laser cut,enclosure/out_clam*/clam_red_button.stl,all,"ASA, 1.16 cm3"
+Printed or cut,QUIET button cap,1,3D print / laser cut,enclosure/out_clam*/clam_quiet_button.stl,office,"ASA, 0.31 cm3"
 Printed or cut,"Lid clip, left",1,3D print / laser cut,enclosure/out_clam*/lid_clip_left.stl,all,"ASA, 0.14 cm3"
 Printed or cut,"Lid clip, right",1,3D print / laser cut,enclosure/out_clam*/lid_clip_right.stl,all,"ASA, 0.14 cm3"
-Printed or cut,Camera shutter paddle,1,3D print / laser cut,enclosure/out_clam*/shutter_paddle.stl,all,"ASA, 0.42 cm3"
-Printed or cut,"Lockdown lid, clear 2 mm (laser cut from lid.dxf, or clear resin print)",1,3D print / laser cut,enclosure/out_clam*/lid.stl,all,"clear acrylic 2 mm, 0.70 cm3"
+Printed or cut,Camera shutter paddle,1,3D print / laser cut,enclosure/out_clam*/shutter_paddle.stl,all,"ASA, 0.34 cm3"
+Printed or cut,"Lockdown lid, clear 2 mm (laser cut from lid.dxf)",1,3D print / laser cut,enclosure/out_clam*/lid.dxf,all,"clear acrylic 2 mm, 0.70 cm3"
