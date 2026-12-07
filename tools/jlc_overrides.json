@@ -1,17 +1,139 @@
 {
-  "_note": "LCSC numbers for parts whose footprint has none yet. Move these into the schematic when the board is next edited.",
-  "lcsc": { "J20": "C177225" },
-  "hand_fit_extra": [
-    { "item": "Speaker 35x25 mm box, 4 ohm 3 W, 1.25 mm 2-pin plug", "lcsc": "C49247004", "qty": 1 }
-  ],
-  "printed": [
-    { "part": "Case front (clam_cover)", "file": "clam_cover.stl", "qty": 1, "cm3": 82.77 },
-    { "part": "Case back (clam_back)", "file": "clam_back.stl", "qty": 1, "cm3": 53.91 },
-    { "part": "TALK / OFFICE button cap", "file": "clam_button.stl", "qty": 2, "cm3": 0.96 },
-    { "part": "Red lockdown button cap", "file": "clam_red_button.stl", "qty": 1, "cm3": 0.73 },
-    { "part": "Lid clip, left", "file": "lid_clip_left.stl", "qty": 1, "cm3": 0.14 },
-    { "part": "Lid clip, right", "file": "lid_clip_right.stl", "qty": 1, "cm3": 0.14 },
-    { "part": "Camera shutter paddle", "file": "shutter_paddle.stl", "qty": 1, "cm3": 0.42 },
-    { "part": "Lockdown lid, clear 2 mm (laser cut from lid.dxf, or clear resin print)", "file": "lid.stl", "qty": 1, "cm3": 0.70 }
-  ]
+ "_note": "LCSC numbers for parts whose footprint has none yet. Move these into the schematic when the board is next edited.",
+ "lcsc": {
+  "J20": "C177225"
+ },
+ "hand_fit_extra": [
+  {
+   "item": "Speaker 35x25 mm box, 4 ohm 3 W, 1.25 mm 2-pin plug",
+   "lcsc": "C49247004",
+   "qty": 1
+  }
+ ],
+ "printed": [
+  {
+   "part": "Case front (clam_cover)",
+   "file": "clam_cover.stl",
+   "qty": 1,
+   "cm3": 82.77
+  },
+  {
+   "part": "Case back (clam_back)",
+   "file": "clam_back.stl",
+   "qty": 1,
+   "cm3": 53.91
+  },
+  {
+   "part": "TALK / OFFICE button cap",
+   "file": "clam_button.stl",
+   "qty": 2,
+   "cm3": 0.96
+  },
+  {
+   "part": "Red lockdown button cap",
+   "file": "clam_red_button.stl",
+   "qty": 1,
+   "cm3": 0.73
+  },
+  {
+   "part": "Lid clip, left",
+   "file": "lid_clip_left.stl",
+   "qty": 1,
+   "cm3": 0.14
+  },
+  {
+   "part": "Lid clip, right",
+   "file": "lid_clip_right.stl",
+   "qty": 1,
+   "cm3": 0.14
+  },
+  {
+   "part": "Camera shutter paddle",
+   "file": "shutter_paddle.stl",
+   "qty": 1,
+   "cm3": 0.42
+  },
+  {
+   "part": "Lockdown lid, clear 2 mm (laser cut from lid.dxf, or clear resin print)",
+   "file": "lid.stl",
+   "qty": 1,
+   "cm3": 0.7
+  }
+ ],
+ "_note_other": "Things a finished unit needs that are not on the board and not from LCSC. No part numbers are invented here: where 'pn' is empty, the part is not chosen yet.",
+ "other": [
+  {
+   "group": "Bought parts",
+   "item": "Camera module OV2640, 24-pin 0.5 mm flat cable (plugs into FPC1)",
+   "qty": 1,
+   "from": "not chosen yet: any supplier",
+   "note": "cable length and lens angle not chosen; must reach the lens opening above TALK"
+  },
+  {
+   "group": "Bought parts",
+   "item": "Servo, 9 g (SG90 size), with its two screws",
+   "qty": 1,
+   "from": "not chosen yet: any supplier",
+   "note": "turns the camera shutter; case sizes are the usual SG90 ones, not measured"
+  },
+  {
+   "group": "Bought parts",
+   "item": "18650 Li-ion cell",
+   "qty": 1,
+   "from": "local or US battery seller (LCSC does not ship cells)",
+   "note": "must fit holder BH-18650-B1BA002; height in the case is an estimate, measure one"
+  },
+  {
+   "group": "Bought parts",
+   "item": "Thermal pad under the camera, about 15 x 15 x 1 mm",
+   "qty": 1,
+   "from": "not chosen yet: any supplier",
+   "note": "thickness to be checked with the camera fitted"
+  },
+  {
+   "group": "Bought parts",
+   "item": "Foam tape, 1 mm, round the speaker's front",
+   "qty": 1,
+   "from": "not chosen yet: any supplier",
+   "note": "seals the speaker to its grille"
+  },
+  {
+   "group": "Screws",
+   "item": "M3 x 8 self-tapping screw for plastic (board onto posts)",
+   "qty": 3,
+   "from": "not chosen yet: any supplier",
+   "note": "length to be checked on a printed case"
+  },
+  {
+   "group": "Screws",
+   "item": "M3 x 10 tamper-proof screw, pin Torx (closes the cover, from below)",
+   "qty": 1,
+   "from": "not chosen yet: any supplier",
+   "note": "length to be checked on a printed case"
+  },
+  {
+   "group": "Screws",
+   "item": "Wall screw 4 mm (#8) with anchor, or two 6-32 screws on a single-gang wall box",
+   "qty": 4,
+   "from": "hardware store",
+   "for": "room",
+   "note": "back plate has four 4.5 mm holes and two wall-box holes"
+  },
+  {
+   "group": "Other",
+   "item": "Use card, printed on card stock (enclosure/card)",
+   "qty": 1,
+   "from": "office printer",
+   "for": "room",
+   "note": "slides into the holder on the front"
+  },
+  {
+   "group": "Other",
+   "item": "Ethernet patch cable",
+   "qty": 1,
+   "from": "not chosen yet: any supplier",
+   "for": "office, mobile",
+   "note": "plugs in from below; room units use the building's cable"
+  }
+ ]
 }

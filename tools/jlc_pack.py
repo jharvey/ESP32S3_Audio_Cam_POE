@@ -1,6 +1,6 @@
 """JLCPCB order pack for the intercom board. Never writes the board: it works on a temporary copy.
 
-    python tools/jlc_pack.py                 BOM, placement, hand-fit list, printed parts, cost report
+    python tools/jlc_pack.py                 BOM, placement, hand-fit list, LCSC order, printed parts, full unit list, cost report
     python tools/jlc_pack.py --gerbers       also gerbers + drill files, zipped
     python tools/jlc_pack.py --refresh       look the LCSC numbers up again (type, price)
     python tools/jlc_pack.py --qty 5,45      order sizes for the cost report
@@ -132,14 +132,38 @@ def main():
             w.writerow([it, wh, l, q, "%.4f" % unit(info.get(l, {}).get("price"), q * qtys[0]), info.get(l, {}).get("mfr", "")])
     with open(os.path.join(OUT, "printed_parts.csv"), "w", newline="", encoding="utf-8") as fh:
         w = csv.writer(fh)
-        w.writerow(["Part", "File", "Qty per unit", "Volume cm3 each", "Material"])
+        w.writerow(["Part", "File", "Qty per unit", "Volume cm3 each", "Material", "For"])
         for p in OVER["printed"]:
-            w.writerow([p["part"], p["file"], p["qty"], p["cm3"], "clear acrylic 2 mm" if p["file"].startswith("lid.") else "ASA"])
+            w.writerow([p["part"], p["file"], p["qty"], p["cm3"], p.get("material") or ("clear acrylic 2 mm" if p["file"].startswith("lid.") else "ASA"), p.get("for", "all")])
+
+    # LCSC order: what JLCPCB does not place and LCSC sells (upload to LCSC's BOM tool and pick the two columns)
+    lc = collections.OrderedDict()
+    for it, wh, l, q in hrows:
+        lc.setdefault(l, [it, 0]); lc[l][1] += q
+    with open(os.path.join(OUT, "lcsc_order.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["LCSC Part Number", "Part", "Qty per unit"] + ["Qty for %d units" % q for q in qtys] + ["Unit price USD"])
+        for l, (it, q) in lc.items():
+            w.writerow([l, it, q] + [q * n_ for n_ in qtys] + ["%.4f" % unit(info.get(l, {}).get("price"), q * qtys[0])])
+
+    # everything one finished unit needs, in one list
+    with open(os.path.join(OUT, "unit_bom.csv"), "w", newline="", encoding="utf-8") as fh:
+        w = csv.writer(fh)
+        w.writerow(["Group", "Item", "Qty per unit", "Buy from", "Part number or file", "For", "Note"])
+        w.writerow(["Board", "Intercom board R0.1, top side assembled (%d parts placed)" % len(placed), 1, "JLCPCB", "GERBER_jlc.zip + BOM_jlc.csv + CPL_jlc.csv", "all", "4 layers, 100 x 100 mm"])
+        for it, wh, l, q in hrows:
+            w.writerow(["Hand-fit", it, q, "LCSC", l, "all", "solder or plug in by hand: " + wh])
+        for x in OVER.get("other", []):
+            w.writerow([x["group"], x["item"], x["qty"], x.get("from", ""), x.get("pn", ""), x.get("for", "all"), x.get("note", "")])
+        for p in OVER["printed"]:
+            w.writerow(["Printed or cut", p["part"], p["qty"], "3D print / laser cut", "enclosure/out_clam*/" + p["file"], p.get("for", "all"),
+                        "%s, %.2f cm3" % (p.get("material") or ("clear acrylic 2 mm" if p["file"].startswith("lid.") else "ASA"), p["cm3"])])
 
     if a.gerbers:
         gd = os.path.join(tmp, "gerber")
         os.makedirs(gd)
-        subprocess.run([cli, "pcb", "export", "gerbers", "--no-protel-ext", "-o", gd + os.sep, pcb], check=True, capture_output=True)
+        # only the layers the board house needs (no courtyard, comment or drawing layers)
+        subprocess.run([cli, "pcb", "export", "gerbers", "--no-protel-ext", "--layers", "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.SilkS,B.SilkS,F.Mask,B.Mask,Edge.Cuts", "-o", gd + os.sep, pcb], check=True, capture_output=True)
         subprocess.run([cli, "pcb", "export", "drill", "--format", "excellon", "--excellon-separate-th", "-o", gd + os.sep, pcb], check=True, capture_output=True)
         with zipfile.ZipFile(os.path.join(OUT, "GERBER_jlc.zip"), "w", zipfile.ZIP_DEFLATED) as z:
             for p in sorted(glob.glob(os.path.join(gd, "*"))):
@@ -161,7 +185,7 @@ def main():
         fee = kinds["extended"] * EXT_FEE / q
         su = (SETUP["economic"] + STENCIL) / q
         L.append("| %d | $%.2f | $%.2f | $%.2f | $%.2f | **$%.2f** |" % (q, parts, fee, su, hp, parts + fee + su + hp))
-    vol = sum(p["cm3"] * p["qty"] for p in OVER["printed"])
+    vol = sum(p["cm3"] * p["qty"] for p in OVER["printed"] if p.get("for", "all") in ("all", "room"))
     L += ["", "## Extended parts (each adds a one-time fee per order, about $%.0f)" % EXT_FEE, "", "| LCSC | Part | Qty | Used at |", "|---|---|---|---|"]
     for l, k in sorted(uniq.items(), key=lambda kv: -unit(info.get(kv[0], {}).get("price"), 5) * kv[1]):
         if kind(info.get(l, {})) == "extended":

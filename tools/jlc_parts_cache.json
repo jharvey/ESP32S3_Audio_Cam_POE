@@ -669,11 +669,13 @@
   "mfr": "SLS0563DBA1GD",
   "package": "SMD",
   "description": "-20℃~+60℃ 0.56 125mcd 19mm 3 3.85mm 37.8mm 3V 7 Segment Blue Common Anode SMD LED Segment Displays ROHS",
-  "price": 1.6367,
+  "price": 1.6487,
   "category": "Displays",
   "subcategory": "LED Segment Displays",
   "is_basic": false,
-  "is_preferred": false
+  "is_preferred": false,
+  "is_standard_only": false,
+  "stock_checked_at": "2026-11-27T17:28:41.000Z"
  },
  "C2913194": {
   "lcsc": 2913194,
@@ -704,11 +706,13 @@
   "mfr": "SDCL1608C2N2STDF",
   "package": "0603",
   "description": "100mΩ 2.2nH 500mA 6GHz 8@100MHz Multilayer inductor 0603 Inductors (SMD) ROHS",
-  "price": 0.0196,
+  "price": 0.0142,
   "category": "Inductors, Coils, Chokes",
   "subcategory": "Inductors (SMD)",
   "is_basic": false,
-  "is_preferred": false
+  "is_preferred": false,
+  "is_standard_only": false,
+  "stock_checked_at": "2026-11-27T17:28:40.000Z"
  },
  "C2984869": {
   "lcsc": 2984869,
@@ -716,11 +720,13 @@
   "package": "SOT-23",
   "description": "-40℃~+85℃ 1 1.5V 300mA 30uVrms 50dB@(1kHz) 5uA 680mV@(100mA) 8V Fixed Over Current Protection、Short Circuit Protection Positive SOT-23 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
   "stock": 5422,
-  "price": 0.014,
+  "price": 0.0141,
   "category": "Power Management (PMIC)",
   "subcategory": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
   "is_basic": false,
-  "is_preferred": false
+  "is_preferred": false,
+  "is_standard_only": false,
+  "stock_checked_at": "2026-11-27T17:28:39.000Z"
  },
  "C2988620": {
   "lcsc": 2988620,
@@ -753,11 +759,13 @@
   "package": "0402",
   "description": "-55℃~+125℃ 0.5mm 10kΩ 150mW 1mm 2.5mW/℃ 3380K 3435K 3455K 3s ±1% ±1% 0402 NTC Thermistors ROHS",
   "stock": 5009,
-  "price": 0.0472,
+  "price": 0.0476,
   "category": "Sensors",
   "subcategory": "NTC Thermistors",
   "is_basic": false,
-  "is_preferred": false
+  "is_preferred": false,
+  "is_standard_only": false,
+  "stock_checked_at": "2026-11-27T17:28:38.000Z"
  },
  "C3036461": {
   "lcsc": 3036461,
@@ -838,11 +846,13 @@
   "package": "SOT-23-3L",
   "description": "-40℃~+85℃@(Ta) 1 100mV@(30mA) 150mA 1uA 2.8V 40dB@(1kHz) 6.5V Fixed Over Current Protection、Short Circuit Protection Positive SOT-23-3L Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
   "stock": 185,
-  "price": 0.0453,
+  "price": 0.0459,
   "category": "Power Management (PMIC)",
   "subcategory": "Voltage Regulators - Linear, Low Drop Out (LDO) Regulators",
   "is_basic": false,
-  "is_preferred": false
+  "is_preferred": false,
+  "is_standard_only": false,
+  "stock_checked_at": "2026-11-27T17:28:37.000Z"
  },
  "C4275": {
   "lcsc": 4275,
@@ -1008,11 +1018,13 @@
   "package": "SMD",
   "description": "-20℃~+70℃ 3.5mm Headphone Jack 30V 500mA SMD Audio Connectors ROHS",
   "stock": 899,
-  "price": 0.2372,
+  "price": 0.2588,
   "category": "Connectors",
   "subcategory": "Audio Connectors (Headphones)",
   "is_basic": false,
-  "is_preferred": false
+  "is_preferred": false,
+  "is_standard_only": false,
+  "stock_checked_at": "2026-11-27T17:28:31.000Z"
  },
  "C82584": {
   "lcsc": 82584,

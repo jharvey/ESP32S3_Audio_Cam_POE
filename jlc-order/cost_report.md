@@ -8,8 +8,8 @@ Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; s
 
 | Order size | Placed parts, each | Extended fees, each | Setup + stencil, each | Hand-fit parts, each | Electronics, each (no bare board, no shipping) |
 |---|---|---|---|---|---|
-| 5 | $44.57 | $21.00 | $1.90 | $9.24 | **$76.71** |
-| 45 | $44.57 | $2.33 | $0.21 | $9.24 | **$56.35** |
+| 5 | $44.60 | $21.00 | $1.90 | $9.24 | **$76.74** |
+| 45 | $44.60 | $2.33 | $0.21 | $9.24 | **$56.38** |
 
 ## Extended parts (each adds a one-time fee per order, about $3)
 
@@ -31,8 +31,8 @@ Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; s
 | C82584 | MB6S | 2 | D5 D6 |
 | C435392 | DFE252012F-1R0M=P2 | 5 | L5 L6 L7 L8 L9 |
 | C18584 | H1102NLT | 1 | T1 |
-| C5337160 | TM1637(TA2007) | 1 | U11 |
 | C707223 | PJ-316C-6A | 1 | CN1 |
+| C5337160 | TM1637(TA2007) | 1 | U11 |
 | C177225 | 532610271 | 1 | J20 |
 | C262276 | AFC01-S24FCC-00 | 1 | FPC1 |
 | C9010 | X322540MPB4SI | 1 | Y1 |
