@@ -2,14 +2,14 @@
 
 Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; stock is not checked. Confirm in JLCPCB's quote.
 
-- Parts placed by JLCPCB (top side): **310**, 87 different part numbers: 45 basic, 9 preferred, 33 extended.
+- Parts placed by JLCPCB (top side): **311**, 88 different part numbers: 45 basic, 9 preferred, 34 extended.
 - Placed parts with no LCSC number: none
-- Fitted by hand: 5 items (see `hand_fit_lcsc.csv`).
+- Fitted by hand: 4 items (see `hand_fit_lcsc.csv`).
 
 | Order size | Placed parts, each | Extended fees, each | Setup + stencil, each | Hand-fit parts, each | Electronics, each (no bare board, no shipping) |
 |---|---|---|---|---|---|
-| 5 | $39.15 | $19.80 | $1.90 | $14.59 | **$75.44** |
-| 45 | $39.15 | $2.20 | $0.21 | $14.59 | **$56.15** |
+| 5 | $39.41 | $20.40 | $1.90 | $14.33 | **$76.04** |
+| 45 | $39.41 | $2.27 | $0.21 | $14.33 | **$56.22** |
 
 ## Extended parts (each adds a one-time fee per order, about $3)
 
@@ -31,6 +31,7 @@ Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; s
 | C435392 | DFE252012F-1R0M=P2 | 5 | L5 L6 L7 L8 L9 |
 | C18584 | H1102NLT | 1 | T1 |
 | C707223 | PJ-316C-6A | 1 | CN1 |
+| C3000211 | HC-RJ45-055-4 | 1 | J9 |
 | C5337160 | TM1637(TA2007) | 1 | U11 |
 | C177225 | 532610271 | 1 | J20 |
 | C262276 | AFC01-S24FCC-00 | 1 | FPC1 |
@@ -61,4 +62,4 @@ Total 154 cm3 per room unit (at most 165 g in ASA, printed solid); the two case 
 
 ## Check these turns in JLCPCB's placement preview
 
-ANT1 ANT3 BOOT1 CARD1 CN1 D1 D10 D11 D12 D13 D14 D15 D16 D17 D18 D3 D4 D5 D6 D7 D8 D9 DISP1 FPC1 J1 J20 PB1 PB10 PB11 PB12 PB13 PB14 PB2 PB3 PB4 PB5 PB7 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 T1 U1 U11 U12 U13 U15 U16 U17 U18 U19 U20 U21 U22 U3 U5 U6 U7 U9 X1 Y1
+ANT1 ANT3 BOOT1 CARD1 CN1 D1 D10 D11 D12 D13 D14 D15 D16 D17 D18 D3 D4 D5 D6 D7 D8 D9 DISP1 FPC1 J1 J20 J9 PB1 PB10 PB11 PB12 PB13 PB14 PB2 PB3 PB4 PB5 PB7 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 T1 U1 U11 U12 U13 U15 U16 U17 U18 U19 U20 U21 U22 U3 U5 U6 U7 U9 X1 Y1

@@ -97,7 +97,8 @@ def main():
     for f in fps:
         if f["ref"] in OVER.get("turn", {}):   # turn seen wrong in JLCPCB's placement preview: replaces the board's own offset
             f["off"] = float(OVER["turn"][f["ref"]])
-    placed = [f for f in fps if "exclude_from_bom" not in f["attr"] and "board_only" not in f["attr"] and f["side"] == "top" and f["ref"] not in skip]
+    force = set(OVER.get("force_place", []))   # placed by JLCPCB although the footprint says "exclude from BOM"
+    placed = [f for f in fps if ("exclude_from_bom" not in f["attr"] or f["ref"] in force) and "board_only" not in f["attr"] and f["side"] == "top" and f["ref"] not in skip]
     hand = [f for f in fps if f not in placed and f["lcsc"] and "dnp" not in f["attr"] and skip.get(f["ref"], True)]
     info = lookup({f["lcsc"] for f in fps if f["lcsc"]} | {x["lcsc"] for x in OVER["hand_fit_extra"]}, a.refresh)
 

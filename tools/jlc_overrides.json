@@ -231,5 +231,9 @@
  "not_placed": {
   "J21": true,
   "J22": false
- }
+ },
+ "_note_force_place": "Parts JLCPCB places although their footprint is ticked \"exclude from BOM\" in the board. J9 (RJ45): asked for on 2026-12-07.",
+ "force_place": [
+  "J9"
+ ]
 }
