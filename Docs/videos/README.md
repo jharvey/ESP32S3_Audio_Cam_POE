@@ -33,3 +33,11 @@ All 13 were re-recorded on 6 Dec 2026 from firmware 0.5.8.
 |---|---|
 | [10-school-status-page.mp4](10-school-status-page.mp4) | The school page on the office PC: every unit by floor, talking (yellow), calling the office (blue), offline (red) |
 | [11-talking-from-the-pc.mp4](11-talking-from-the-pc.mp4) | Talking to the school from the office PC microphone; room 214 hears it |
+
+## Case (3D renders of the printed case, 720p)
+
+| Video | Shows |
+|---|---|
+| [case-wall-install.mp4](case-wall-install.mp4) | Fitting a room unit on the wall: back plate over the cable, wall screws, cell, board, plug, cover on its hooks, screw from below |
+| [case-finished.mp4](case-finished.mp4) | The finished room case on the wall, lid opening, then the back and the inside of the back plate |
+| [case-desk.mp4](case-desk.mp4) | The shorter desk case (office and mobile units) beside the room case; cable from below, speaker grille and feet on the back |
