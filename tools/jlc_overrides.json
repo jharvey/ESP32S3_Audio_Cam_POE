@@ -230,7 +230,16 @@
  "_note_not_placed": "On the board's top side but not placed by JLCPCB. true: still bought from LCSC and fitted by hand. false: not bought.",
  "not_placed": {
   "J21": true,
-  "J22": false
+  "J22": false,
+  "U19": false
+ },
+ "_note_swap": "Parts fitted with a different value than the board and schematic name, to cut part numbers (7 Dec 2026). Same footprint. Put these values into the schematic when it is next edited.",
+ "swap": {
+  "C89": {"lcsc": "C15525", "val": "10uF", "was": "4.7uF 0402 on PMU.Vsys; more bulk capacitance is fine"},
+  "C22": {"lcsc": "C32949", "val": "10pF", "was": "15pF 0402 filter on CAM.PCLK"},
+  "R34": {"lcsc": "C11702", "val": "1kΩ", "was": "680R, Ethernet link LED resistor; LED a little dimmer"},
+  "R35": {"lcsc": "C11702", "val": "1kΩ", "was": "680R, Ethernet activity LED resistor; LED a little dimmer"},
+  "D14": {"lcsc": "C2297", "val": "Green", "was": "Blue 0805 (extended part), charge LED"}
  },
  "_note_force_place": "Parts JLCPCB places although their footprint is ticked \"exclude from BOM\" in the board. J9 (RJ45): asked for on 2026-12-07.",
  "force_place": [

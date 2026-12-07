@@ -2,20 +2,19 @@
 
 Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; stock is not checked. Confirm in JLCPCB's quote.
 
-- Parts placed by JLCPCB (top side): **311**, 88 different part numbers: 45 basic, 9 preferred, 34 extended.
+- Parts placed by JLCPCB (top side): **310**, 83 different part numbers: 43 basic, 8 preferred, 32 extended.
 - Placed parts with no LCSC number: none
 - Fitted by hand: 4 items (see `hand_fit_lcsc.csv`).
 
 | Order size | Placed parts, each | Extended fees, each | Setup + stencil, each | Hand-fit parts, each | Electronics, each (no bare board, no shipping) |
 |---|---|---|---|---|---|
-| 5 | $39.41 | $20.40 | $1.90 | $14.33 | **$76.04** |
-| 45 | $39.41 | $2.27 | $0.21 | $14.33 | **$56.22** |
+| 5 | $28.72 | $19.20 | $1.90 | $14.33 | **$64.15** |
+| 45 | $28.72 | $2.13 | $0.21 | $14.33 | **$45.39** |
 
 ## Extended parts (each adds a one-time fee per order, about $3)
 
 | LCSC | Part | Qty | Used at |
 |---|---|---|---|
-| C2844473 | DL-RFM95-915M | 1 | U19 |
 | C2678753 | PCA9685PW,118 | 1 | U20 |
 | C2913194 | ESP32-S3R8 | 1 | U7 |
 | C32843 | W5500 | 1 | U9 |
@@ -48,7 +47,6 @@ Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; s
 | C2827654 | USBLC6-2SC6 | 1 | U3 |
 | C29682 | SDCL1608C2N2STDF | 1 | L2 |
 | C2984869 | XC6206-1.5NR | 1 | U5 |
-| C2293 | KT-0805B | 1 | D14 |
 
 ## Printed parts
 
@@ -62,4 +60,4 @@ Total 154 cm3 per room unit (at most 165 g in ASA, printed solid); the two case 
 
 ## Check these turns in JLCPCB's placement preview
 
-ANT1 ANT3 BOOT1 CARD1 CN1 D1 D10 D11 D12 D13 D14 D15 D16 D17 D18 D3 D4 D5 D6 D7 D8 D9 DISP1 FPC1 J1 J20 J9 PB1 PB10 PB11 PB12 PB13 PB14 PB2 PB3 PB4 PB5 PB7 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 T1 U1 U11 U12 U13 U15 U16 U17 U18 U19 U20 U21 U22 U3 U5 U6 U7 U9 X1 Y1
+ANT1 ANT3 BOOT1 CARD1 CN1 D1 D10 D11 D12 D13 D14 D15 D16 D17 D18 D3 D4 D5 D6 D7 D8 D9 DISP1 FPC1 J1 J20 J9 PB1 PB10 PB11 PB12 PB13 PB14 PB2 PB3 PB4 PB5 PB7 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 T1 U1 U11 U12 U13 U15 U16 U17 U18 U20 U21 U22 U3 U5 U6 U7 U9 X1 Y1

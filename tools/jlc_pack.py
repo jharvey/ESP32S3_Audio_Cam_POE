@@ -92,6 +92,8 @@ def main():
     fps = footprints(open(pcb, encoding="utf-8").read())
     for f in fps:
         f["lcsc"] = f["lcsc"] or OVER["lcsc"].get(f["ref"], "")
+        if f["ref"] in OVER.get("swap", {}):   # fitted with another part than the board names (same footprint)
+            f["lcsc"], f["val"] = OVER["swap"][f["ref"]]["lcsc"], OVER["swap"][f["ref"]]["val"]
     # parts JLCPCB must not place although the board has them on top: {"ref": true to still buy from LCSC, false to skip}
     skip = OVER.get("not_placed", {})
     for f in fps:

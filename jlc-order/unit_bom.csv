@@ -1,5 +1,5 @@
 Group,Item,Qty per unit,Buy from,Part number or file,For,Note
-Board,"Intercom board R0.1, top side assembled (311 parts placed)",1,JLCPCB,GERBER_jlc.zip + BOM_jlc.csv + CPL_jlc.csv,all,"4 layers, 100 x 100 mm"
+Board,"Intercom board R0.1, top side assembled (310 parts placed)",1,JLCPCB,GERBER_jlc.zip + BOM_jlc.csv + CPL_jlc.csv,all,"4 layers, 100 x 100 mm"
 Hand-fit,J21 HLK-LD2410C,1,LCSC,C19723500,all,solder or plug in by hand: top side
 Hand-fit,U14 DP9900M-5V,1,LCSC,C5380106,all,solder or plug in by hand: bottom side
 Hand-fit,BT1 BH-18650-B1BA002,1,LCSC,C2988620,all,solder or plug in by hand: bottom side
