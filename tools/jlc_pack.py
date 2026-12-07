@@ -206,6 +206,9 @@ def main():
           "MJF nylon PA12 (dyed black) $63.85 room. Shipping for one room set (0.48 kg): $13.70, 8 to 10 business days. "
           "JLC3DP marks the cover and the inner plate 'thin walls detected' (it wants walls over 1.2 mm); its FDM plastics refuse the small parts (smallest part 30 x 30 x 10 mm), "
           "so buttons, clips and paddle need resin or nylon there. Resin is cheap but brittle: the cover's snap tongues, hooks and screw pilots are safer in nylon or FDM.", "",
+          "**ASA (FDM, black, no finish), same day, one of each:** room back $21.98, room cover $35.44 ($57.42 for the two halves); desk back $16.01, office cover $23.38 ($39.39). "
+          "ASA is refused for the button caps and the inner plate (smallest part 30 x 30 x 10 mm), so those go in SLS nylon (+$9.97 room, +$11.02 office) or resin (+$3.46 room, +$3.78 office): "
+          "ASA room unit $67.39 with nylon small parts or $60.88 with resin ones; ASA office unit $50.41 or $43.17. White ASA was not priced.", "",
           "## Check these turns in JLCPCB's placement preview", "", " ".join(risk), ""]
     open(os.path.join(OUT, "cost_report.md"), "w", encoding="utf-8").write("\n".join(L))
     shutil.rmtree(tmp, ignore_errors=True)

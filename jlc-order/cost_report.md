@@ -57,6 +57,8 @@ Total 154 cm3 per room unit (at most 165 g in ASA, printed solid); the two case 
 
 **JLC3DP live quotes, 7 Dec 2026, one of each part, 3-day build, before shipping and tax** (room case: all eight part files uploaded; desk case: back, both covers and the QUIET cap uploaded, nylon figures for the desk case worked out from the same price per cm3): 9600 resin (SLA, white) $15.95 per room unit, $13.31 office, $12.97 mobile; SLS nylon 3201PA-F (grey-black) $44.73 room, about $38 office, about $37 mobile; MJF nylon PA12 (dyed black) $63.85 room. Shipping for one room set (0.48 kg): $13.70, 8 to 10 business days. JLC3DP marks the cover and the inner plate 'thin walls detected' (it wants walls over 1.2 mm); its FDM plastics refuse the small parts (smallest part 30 x 30 x 10 mm), so buttons, clips and paddle need resin or nylon there. Resin is cheap but brittle: the cover's snap tongues, hooks and screw pilots are safer in nylon or FDM.
 
+**ASA (FDM, black, no finish), same day, one of each:** room back $21.98, room cover $35.44 ($57.42 for the two halves); desk back $16.01, office cover $23.38 ($39.39). ASA is refused for the button caps and the inner plate (smallest part 30 x 30 x 10 mm), so those go in SLS nylon (+$9.97 room, +$11.02 office) or resin (+$3.46 room, +$3.78 office): ASA room unit $67.39 with nylon small parts or $60.88 with resin ones; ASA office unit $50.41 or $43.17. White ASA was not priced.
+
 ## Check these turns in JLCPCB's placement preview
 
 ANT1 ANT3 BOOT1 CARD1 CN1 D1 D10 D11 D12 D13 D14 D15 D16 D17 D18 D3 D4 D5 D6 D7 D8 D9 DISP1 FPC1 J1 J20 PB1 PB10 PB11 PB12 PB13 PB14 PB2 PB3 PB4 PB5 PB7 Q1 Q2 Q3 Q4 Q5 Q6 Q7 Q8 T1 U1 U11 U12 U13 U15 U16 U17 U18 U19 U20 U21 U22 U3 U5 U6 U7 U9 X1 Y1
