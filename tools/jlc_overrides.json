@@ -239,6 +239,7 @@
   "C22": {"lcsc": "C32949", "val": "10pF", "was": "15pF 0402 filter on CAM.PCLK"},
   "R34": {"lcsc": "C11702", "val": "1kΩ", "was": "680R, Ethernet link LED resistor; LED a little dimmer"},
   "R35": {"lcsc": "C11702", "val": "1kΩ", "was": "680R, Ethernet activity LED resistor; LED a little dimmer"},
+  "U13": {"lcsc": "C190801", "val": "MX25L6433FM2I-08G", "was": "W25Q128JVSIQ 16 MB; 8 MB is enough (firmware 2.4 MB, slots 3.3 MB), same SOIC-8 208 mil pinout"},
   "D14": {"lcsc": "C2297", "val": "Green", "was": "Blue 0805 (extended part), charge LED"}
  },
  "_note_force_place": "Parts JLCPCB places although their footprint is ticked \"exclude from BOM\" in the board. J9 (RJ45): asked for on 2026-12-07.",

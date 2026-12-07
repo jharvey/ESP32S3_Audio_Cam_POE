@@ -20,7 +20,7 @@
 namespace ic {
 
 constexpr size_t kFwMinBytes = 64 * 1024;
-constexpr size_t kFwMaxBytes = 0x640000;  // one firmware slot of default_16MB.csv
+constexpr size_t kFwMaxBytes = 0x330000;  // one firmware slot of default_8MB.csv
 constexpr size_t kFwMaxChunk = 8192;
 constexpr uint8_t kFwMagic = 0xE9;        // first byte of every ESP32 application image
 extern const char* const kFwTag;          // text every image of this firmware contains

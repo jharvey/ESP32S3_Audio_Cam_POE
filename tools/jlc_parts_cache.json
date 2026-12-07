@@ -1158,5 +1158,18 @@
   "is_basic": true,
   "is_preferred": false,
   "stock_checked_at": "2026-11-03T22:33:33.000Z"
+ },
+ "C190801": {
+  "lcsc": 190801,
+  "mfr": "MX25L6433FM2I-08G",
+  "package": "SOP-8-208mil",
+  "description": "-40℃~+85℃ 100,000 cycles 133MHz 2.65V~3.6V 20 Years 330us 64Mbit SPI SOP-8-208mil NOR FLASH ROHS",
+  "price": 1.4418,
+  "category": "",
+  "subcategory": "",
+  "is_basic": false,
+  "is_preferred": false,
+  "is_standard_only": false,
+  "stock_checked_at": "2026-12-02T07:39:57.000Z"
  }
 }

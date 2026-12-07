@@ -2,14 +2,14 @@
 
 Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; stock is not checked. Confirm in JLCPCB's quote.
 
-- Parts placed by JLCPCB (top side): **310**, 83 different part numbers: 43 basic, 8 preferred, 32 extended.
+- Parts placed by JLCPCB (top side): **310**, 83 different part numbers: 42 basic, 8 preferred, 33 extended.
 - Placed parts with no LCSC number: none
 - Fitted by hand: 4 items (see `hand_fit_lcsc.csv`).
 
 | Order size | Placed parts, each | Extended fees, each | Setup + stencil, each | Hand-fit parts, each | Electronics, each (no bare board, no shipping) |
 |---|---|---|---|---|---|
-| 5 | $28.72 | $19.20 | $1.90 | $14.33 | **$64.15** |
-| 45 | $28.72 | $2.13 | $0.21 | $14.33 | **$45.39** |
+| 5 | $27.70 | $19.80 | $1.90 | $14.33 | **$63.73** |
+| 45 | $27.70 | $2.20 | $0.21 | $14.33 | **$44.44** |
 
 ## Extended parts (each adds a one-time fee per order, about $3)
 
@@ -21,6 +21,7 @@ Made by `tools/jlc_pack.py`. Prices are list prices from a public parts index; s
 | C48227730 | MSM261DGT003 | 2 | U16 U17 |
 | C2913085 | SLS0563DBA1GD | 1 | DISP1 |
 | C3036461 | AXP2101 | 1 | U18 |
+| C190801 | MX25L6433FM2I-08G | 1 | U13 |
 | C465732 | TCA9555PWR | 2 | U21 U22 |
 | C910544 | MAX98357AETE+T | 1 | U15 |
 | C111829 | SY6288AAAC | 7 | Q2 Q3 Q4 Q5 Q6 Q7 Q8 |

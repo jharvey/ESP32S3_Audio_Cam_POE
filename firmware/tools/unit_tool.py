@@ -36,7 +36,7 @@ FW = os.path.dirname(HERE)
 BUILD = os.path.join(FW, ".pio", "build", "intercom")
 DEFAULT_RELEASES = r"M:\ESP32S3_Audio_Cam_POE\releases"
 
-# ESP32-S3 flash layout (default_16MB.csv). NVS (settings) at 0x9000 is never written.
+# ESP32-S3 flash layout (default_8MB.csv). NVS (settings) at 0x9000 is never written.
 IMAGES = [
     (0x0000, "bootloader.bin"),
     (0x8000, "partitions.bin"),

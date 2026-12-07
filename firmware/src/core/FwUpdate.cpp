@@ -33,7 +33,7 @@ void FwUpdate::tick(uint32_t frame) {
 std::string FwUpdate::begin(size_t size, const std::string& shaHex, uint32_t frame) {
     if (!fw_) return "firmware updates are not available on this unit";
     if (state_ == State::Done) return "an update is already written; the unit is restarting";
-    if (size < kFwMinBytes || size > kFwMaxBytes) return "size must be 65536 to 6553600 bytes";
+    if (size < kFwMinBytes || size > kFwMaxBytes) return "size must be 65536 to 3342336 bytes";
     if (!shaHex.empty() && !isHex64(shaHex)) return "sha must be 64 lower-case hex digits";
     if (state_ == State::Receiving) fw_->finish(false);  // a new start replaces an unfinished transfer
     state_ = State::Idle;

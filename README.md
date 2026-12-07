@@ -69,7 +69,7 @@ The plan by release is in [Docs/roadmap.md](Docs/roadmap.md).
 
 <img src="Docs/images/board_top.png" width="420" align="right" alt="The board, top side">
 
-- **Processor:** ESP32-S3 with 8 MB PSRAM and 16 MB flash, Wi-Fi with chip antennas.
+- **Processor:** ESP32-S3 with 8 MB PSRAM and 8 MB flash, Wi-Fi with chip antennas.
 - **Network and power:** W5500 Ethernet, isolated 802.3af PoE module, USB-C, optional 18650
   cell with an AXP2101 charger.
 - **Audio:** two MEMS microphones, MAX98357A amplifier and a speaker connector.
